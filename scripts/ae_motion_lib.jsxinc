@@ -500,6 +500,190 @@ function createVoxMotionLib(W, H, FPS) {
         return out;
     }
 
+    // === v2.0 VARIATION HELPERS (Distilled from 5-Pack EarnEdits / Vox Reference Reels) ===
+
+    // 1. Animated Full-Color -> Selective-Color Desaturation Ramp (Dg2JFOSIKPd S04/S05)
+    // Surround layer ramps saturation 0 -> targetSat (e.g. -92) while masked hero copy stays vivid!
+    function addSelectiveColorRamp(comp, surroundLayer, startF, endF, targetSat) {
+        var hs = surroundLayer.property("ADBE Effect Parade").addProperty("ADBE HUE SATURATION");
+        var satProp = hs.property("ADBE HUE SATURATION-0005");
+        setKeys(satProp, [F(startF), F(endF)], [0, targetSat === undefined ? -92 : targetSat], 74, 74);
+        return hs;
+    }
+
+    // 2. Wave-Warp Exposure Vanish Transition (Dg2JFOSIKPd S07->S08)
+    // Crowded -> empty flash with sinusoidal vertical wave warp + vertical motion smear
+    function addWaveWarpVanish(comp, hitFrame, peakEV) {
+        var adj = addAdj(comp, "WaveWarp_Vanish_Adj", hitFrame - 1, hitFrame + 10);
+        addTile(adj, 135, 145);
+        var ex = addExposure(adj, 0);
+        frameK(ex.property("ADBE Exposure2-0003"), [hitFrame - 1, 0, hitFrame, peakEV || 1.55, hitFrame + 2, 0.65, hitFrame + 6, 0], 72);
+        var ww = adj.property("ADBE Effect Parade").addProperty("ADBE Wave Warp");
+        try {
+            frameK(ww.property("ADBE Wave Warp-0002"), [hitFrame - 1, 0, hitFrame, 42, hitFrame + 3, 18, hitFrame + 7, 0], 74);
+            ww.property("ADBE Wave Warp-0003").setValue(140);
+            ww.property("ADBE Wave Warp-0004").setValue(90);
+        } catch (e) {}
+        frameK(addDirBlur(adj, 0, 0).property(2), [hitFrame - 1, 0, hitFrame, 58, hitFrame + 3, 22, hitFrame + 6, 0], 74);
+        return adj;
+    }
+
+    // 3. 4-Frame Magenta/Cyan RGB Chromatic Split Burst (Dg2JFOSIKPd S12, DhIQx3QRPie S03)
+    function addRgbSplitFlash(comp, targetLayer, hitFrame, durFrames, offsetPx) {
+        var d = durFrames || 4;
+        var off = offsetPx || 14;
+        var rCopy = targetLayer.duplicate();
+        rCopy.name = targetLayer.name + "_RGB_R";
+        rCopy.inPoint = F(hitFrame);
+        rCopy.outPoint = F(hitFrame + d + 1);
+        rCopy.blendingMode = BlendingMode.ADD;
+        var scR = rCopy.property("ADBE Effect Parade").addProperty("ADBE Shift Channels");
+        try { scR.property(2).setValue(2); scR.property(3).setValue(9); scR.property(4).setValue(9); } catch (e) {}
+        var p0 = tr(targetLayer, "Position").valueAtTime(F(hitFrame), false);
+        setKeys(tr(rCopy, "Position"), [F(hitFrame), F(hitFrame + d)], [[p0[0] - off, p0[1]], [p0[0], p0[1]]], 78, 18);
+        setKeys(tr(rCopy, "Opacity"), [F(hitFrame), F(hitFrame + d)], [85, 0], 72, 72);
+
+        var bCopy = targetLayer.duplicate();
+        bCopy.name = targetLayer.name + "_RGB_B";
+        bCopy.inPoint = F(hitFrame);
+        bCopy.outPoint = F(hitFrame + d + 1);
+        bCopy.blendingMode = BlendingMode.ADD;
+        var scB = bCopy.property("ADBE Effect Parade").addProperty("ADBE Shift Channels");
+        try { scB.property(2).setValue(9); scB.property(3).setValue(3); scB.property(4).setValue(4); } catch (e) {}
+        setKeys(tr(bCopy, "Position"), [F(hitFrame), F(hitFrame + d)], [[p0[0] + off, p0[1]], [p0[0], p0[1]]], 78, 18);
+        setKeys(tr(bCopy, "Opacity"), [F(hitFrame), F(hitFrame + d)], [85, 0], 72, 72);
+        return { rLayer: rCopy, bLayer: bCopy };
+    }
+
+    // 4. Curved Circular Arc Wipe Mask Transition (Dg2JFOSIKPd S05, Dgm-Q8youTK S03/S07/S09/S11)
+    function addCurvedArcWipe(comp, targetLayer, startF, endF, fromBottom, featherPx) {
+        var matte = makeRectShape(comp, targetLayer.name + "_ArcMatte", W * 2.4, W * 2.4, W * 1.2, "#FFFFFF", mid, startF, Math.round(comp.duration * FPS));
+        var startY = fromBottom ? (H + W * 1.35) : (-W * 1.35);
+        setGalwayExpoOut(tr(matte, "Position"), F(startF), F(endF), [W / 2, startY], [W / 2, H / 2]);
+        if (featherPx && featherPx > 0) addGaussBlur(matte, featherPx);
+        targetLayer.setTrackMatte(matte, TrackMatteType.ALPHA);
+        return matte;
+    }
+
+    // 5. 5-Frame Jagged Vertical Drip Matte Transition (Dg2JFOSIKPd S06->S07)
+    function addDripMatteWipe(comp, targetLayer, startF, endF) {
+        var matte = makeRectShape(comp, targetLayer.name + "_DripMatte", W + 120, H + 400, 0, "#FFFFFF", [W / 2, -H / 2 - 200], startF, Math.round(comp.duration * FPS));
+        setKeys(tr(matte, "Position"), [F(startF), F(endF)], [[W / 2, -H / 2 - 180], [W / 2, H / 2 + 120]], 76, 22);
+        var td = matte.property("ADBE Effect Parade").addProperty("ADBE Turbulent Displace");
+        try {
+            td.property(2).setValue(115);
+            td.property(3).setValue(68);
+            td.property(5).setValue(2.2);
+            td.property(6).expression = "posterizeTime(15); time * 180;";
+        } catch (e) {}
+        targetLayer.setTrackMatte(matte, TrackMatteType.ALPHA);
+        return matte;
+    }
+
+    // 6. CC Page Turn Diagonal Corner-Fold Unroll (Dgm-Q8youTK S13, Dg2JFOSIKPd S10)
+    function addPageTurnReveal(layer, startF, endF, startXY, endXY, foldRadius) {
+        var pt = layer.property("ADBE Effect Parade").addProperty("CC Page Turn");
+        try {
+            setGalwayExpoOut(pt.property(3), F(startF), F(endF), startXY || [0, H], endXY || [W * 1.15, -H * 0.15]);
+            pt.property(4).setValue(foldRadius || 68);
+        } catch (e) {}
+        return pt;
+    }
+
+    // 7. Glowing Trim-Paths Comet Trail Border Around Evidence / Cipher Cards (Dgm-Q8youTK S13)
+    function addCometBorderGlow(comp, name, rectW, rectH, posXY, strokeHex, startF, endF, strokeW) {
+        var x0 = posXY[0] - rectW / 2, y0 = posXY[1] - rectH / 2;
+        var x1 = posXY[0] + rectW / 2, y1 = posXY[1] + rectH / 2;
+        var verts = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+        var obj = makeStrokePath(comp, name, verts, true, strokeHex || "#FF2A2A", strokeW || 6, startF, endF);
+        obj.layer.blendingMode = BlendingMode.ADD;
+        addGlow(obj.layer, 0.35, 22, 1.35);
+        setKeys(obj.trimEnd, [F(startF), F(endF)], [12, 100], 62, 62);
+        setKeys(obj.trimStart, [F(startF), F(endF)], [0, 88], 62, 62);
+        return obj;
+    }
+
+    // 8. Multiply-Blended Newspaper / Document Highlighter Stroke (keeps ink 100% legible underneath!)
+    function addMultiplyHighlighter(comp, name, startXY, endXY, widthPx, colorHex, startF, endF) {
+        var obj = makeStrokePath(comp, name, [startXY, endXY], false, colorHex || "#F1FF00", widthPx || 44, startF, Math.round(comp.duration * FPS));
+        obj.layer.blendingMode = BlendingMode.MULTIPLY;
+        setGalwayExpoOut(obj.trimEnd, F(startF), F(endF), 0, 100);
+        try {
+            var re = obj.layer.property("ADBE Effect Parade").addProperty("ADBE Roughen Edges");
+            re.property("ADBE Roughen Edges-0003").setValue(3.0);
+            re.property("ADBE Roughen Edges-0006").setValue(32);
+        } catch (e) {}
+        return obj;
+    }
+
+    // 9. Neon-Yellow Italic Text w/ Strictly Downward (+Y) Halftone Cast Plume (DhDGyiqSMKD S09)
+    function addDownwardHalftonePlume(comp, textStr, fontName, fontSize, posXY, inF, outF, halftoneDotsFtg) {
+        var plumeSrc = addTextLayer(comp, textStr + "_PlumeMatte", textStr, fontName, fontSize, "#F6FF01", -4, C, [posXY[0], posXY[1] + 22], inF, outF);
+        addDirBlur(plumeSrc, 180, 48);
+        crop(plumeSrc, [[0, posXY[1] - 4], [W, posXY[1] - 4], [W, posXY[1] + 180], [0, posXY[1] + 180]], 6);
+        var plumeFill = makeRectShape(comp, textStr + "_PlumeColor", W, 220, 0, "#F6FF01", [W / 2, posXY[1] + 85], inF, outF);
+        plumeFill.setTrackMatte(plumeSrc, TrackMatteType.ALPHA);
+        alpha(plumeFill, 62);
+        if (halftoneDotsFtg) {
+            var ht = fitImage(comp, halftoneDotsFtg, W, mid, inF, outF, textStr + "_PlumeHalftone");
+            ht.blendingMode = BlendingMode.MULTIPLY;
+            ht.setTrackMatte(plumeSrc, TrackMatteType.ALPHA);
+            alpha(ht, 55);
+        }
+        var mainTxt = addTextLayer(comp, textStr, textStr, fontName, fontSize, "#F6FF01", -4, C, posXY, inF, outF);
+        mainTxt.motionBlur = false;
+        return mainTxt;
+    }
+
+    // 10. Dual-Layer Ghost-to-Black Box Text Wipe (DhIQx3QRPie S05)
+    function addGhostBoxTextWipe(comp, textStr, fontName, fontSize, posXY, startF, endF, outF) {
+        var ghost = addTextLayer(comp, textStr + "_Ghost", textStr, fontName, fontSize, "#8B888D", -10, C, posXY, startF, outF);
+        addGaussBlur(ghost, 6.0);
+        alpha(ghost, 68);
+        var r = ghost.sourceRectAtTime(F(startF + 1), false);
+        var boxW = Math.max(200, r.width + 52);
+        var boxH = Math.max(70, r.height + 34);
+        var leftX = posXY[0] - boxW / 2.0;
+
+        var blkBox = makeRectShape(comp, textStr + "_BlackBox", boxW, boxH, 0, "#0C0C0E", [leftX, posXY[1]], startF, outF);
+        point(blkBox, [-boxW / 2.0, 0]);
+        setGalwayExpoOut(tr(blkBox, "Scale"), F(startF), F(endF), [2, 100], [100, 100]);
+
+        var crisp = addTextLayer(comp, textStr + "_Crisp", textStr, fontName, fontSize, "#FFFFFF", -10, C, posXY, startF, outF);
+        var lw = crisp.property("ADBE Effect Parade").addProperty("ADBE Linear Wipe");
+        try {
+            lw.property(2).setValue(-90);
+            lw.property(3).setValue(0);
+            setGalwayExpoOut(lw.property(1), F(startF), F(endF), 98, 0);
+        } catch (e) {}
+        return { ghost: ghost, box: blkBox, crisp: crisp };
+    }
+
+    // 11. Live Frosted-Glass Pill via Track-Matted Backdrop Blur Adjustment Layer (Dg2JFOSIKPd S14)
+    function addFrostedGlassPill(comp, name, w, h, posXY, startF, endF, blurPx) {
+        var pillMatte = makeRectShape(comp, name + "_Matte", w, h, h / 2.0, "#FFFFFF", posXY, startF, endF);
+        var adj = addAdj(comp, name + "_BlurGlass", startF, endF);
+        addGaussBlur(adj, blurPx || 24);
+        addExposure(adj, 0.25);
+        adj.setTrackMatte(pillMatte, TrackMatteType.ALPHA);
+        return { matte: pillMatte, glassAdj: adj };
+    }
+
+    // 12. Smooth CRT Green -> 2-Frame Amber -> Red Hue-Ramp Strobe (DhDGyiqSMKD S01)
+    function addCrtHueRampStrobe(greenLayer, redLayer, redWindows) {
+        var ts = [], rVals = [], gVals = [];
+        for (var i = 0; i < redWindows.length; i++) {
+            var s = redWindows[i][0], e = redWindows[i][1];
+            ts.push(F(s - 2), F(s), F(e - 1), F(e + 1));
+            rVals.push(0, 100, 100, 0);
+            gVals.push(100, 0, 0, 100);
+        }
+        if (ts.length > 0) {
+            setKeys(tr(redLayer, "Opacity"), ts, rVals, 60, 60);
+            setKeys(tr(greenLayer, "Opacity"), ts, gVals, 60, 60);
+        }
+    }
+
     return {
         stats: stats, F: F, rgb: rgb, tr: tr,
         smoothKeys: smoothKeys, setKeys: setKeys, setGalwayExpoOut: setGalwayExpoOut,
@@ -513,6 +697,12 @@ function createVoxMotionLib(W, H, FPS) {
         makeRectShape: makeRectShape, makeStrokePath: makeStrokePath, addTextLayer: addTextLayer,
         steadyPaper: steadyPaper, addPeripheralVignetteBlur: addPeripheralVignetteBlur,
         addImpactTurbulence: addImpactTurbulence, addGalwayPolarityWord: addGalwayPolarityWord,
-        screenSpacePortal: screenSpacePortal
+        screenSpacePortal: screenSpacePortal,
+        addSelectiveColorRamp: addSelectiveColorRamp, addWaveWarpVanish: addWaveWarpVanish,
+        addRgbSplitFlash: addRgbSplitFlash, addCurvedArcWipe: addCurvedArcWipe,
+        addDripMatteWipe: addDripMatteWipe, addPageTurnReveal: addPageTurnReveal,
+        addCometBorderGlow: addCometBorderGlow, addMultiplyHighlighter: addMultiplyHighlighter,
+        addDownwardHalftonePlume: addDownwardHalftonePlume, addGhostBoxTextWipe: addGhostBoxTextWipe,
+        addFrostedGlassPill: addFrostedGlassPill, addCrtHueRampStrobe: addCrtHueRampStrobe
     };
 }

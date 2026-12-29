@@ -9,6 +9,11 @@ Produces:
   - tex_halftone_dots_full.png(1080x1920 uniform 45-deg halftone dot pattern for text shadows)
   - tex_yellow_brush.png      (760x290 RGBA ragged organic dry-brush acrylic highlight)
   - tex_crt_aperture.png      (1080x1920 subtle RGB vertical aperture-grille / scanline overlay)
+  - tex_dotgrid_6px.png       (1080x1920 FFT-matched 6px radially-weighted square dot-matrix overlay)
+  - tex_grid_blueprint.png    (1280x2160 royal-blue #092398 retro architectural blueprint grid)
+  - tex_grid_dark.png         (1280x2160 matte charcoal #131313 editorial grid)
+  - tex_denim_woven.png       (1080x1920 mist-blue -> deep indigo ribbed woven denim gradient)
+  - tex_emerald_baize.png     (1280x2160 rich #278A60 forensic felt evidence table surface)
 """
 
 from __future__ import annotations
@@ -113,6 +118,54 @@ def make_crt_aperture(path: Path, w: int = 1080, h: int = 1920) -> None:
     Image.fromarray(arr, "RGB").save(path, "PNG")
 
 
+def make_dotgrid_6px(path: Path, w: int = 1080, h: int = 1920, pitch: int = 6) -> None:
+    """FFT-verified 6x6px radially-weighted square dot-matrix overlay (Zodiac Dgm-Q8youTK, Multiply 14-24%)."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    du = np.abs((xx % pitch) - pitch * 0.5)
+    dv = np.abs((yy % pitch) - pitch * 0.5)
+    dot = ((du <= 1.2) & (dv <= 1.2)).astype(np.float32)
+    nx = (xx - w * 0.5) / (w * 0.48)
+    ny = (yy - h * 0.5) / (h * 0.44)
+    rad = np.hypot(nx, ny)
+    weight = np.clip(1.0 - np.clip((rad - 0.35) / 0.70, 0.0, 1.0), 0.05, 1.0)
+    val = np.clip(255.0 * (1.0 - dot * 0.48 * weight), 0, 255).astype(np.uint8)
+    Image.fromarray(np.dstack([val, val, val]), "RGB").save(path, "PNG")
+
+
+def make_blueprint_grid(path: Path, center_rgb: tuple[int, int, int], edge_rgb: tuple[int, int, int], line_rgb: tuple[int, int, int], w: int = 1280, h: int = 2160, cell: int = 84, seed: int = 505) -> None:
+    """Subtle radial gradient grid with fine halftone paper tooth (CERN DgujeppoY3a blueprint & dark matte)."""
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    rad = np.clip(np.hypot((xx - w * 0.5) / (w * 0.55), (yy - h * 0.5) / (h * 0.55)), 0.0, 1.0)
+    c0 = np.array(center_rgb, dtype=np.float32)
+    c1 = np.array(edge_rgb, dtype=np.float32)
+    bg = c0 * (1.0 - rad[:, :, None]) + c1 * rad[:, :, None]
+    bg += rng.normal(0, 2.2, (h, w, 1)).astype(np.float32)
+    grid_mask = ((xx.astype(np.int32) % cell) == 0) | ((yy.astype(np.int32) % cell) == 0)
+    line_c = np.array(line_rgb, dtype=np.float32)
+    bg[grid_mask] = bg[grid_mask] * 0.72 + line_c * 0.28
+    Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8), "RGB").save(path, "PNG")
+
+
+def make_denim_woven(path: Path, w: int = 1080, h: int = 1920, seed: int = 606) -> None:
+    """Mist-blue #D7E7F0 -> deep indigo #182C63 ribbed woven denim gradient (Mary Celeste Dg2JFOSIKPd S11)."""
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    t = np.clip(yy / float(h - 1), 0.0, 1.0)
+    top_c = np.array([215, 231, 240], dtype=np.float32)
+    mid_c = np.array([94, 128, 172], dtype=np.float32)
+    bot_c = np.array([24, 44, 99], dtype=np.float32)
+    bg = np.where(t[:, :, None] < 0.45,
+                  top_c * (1.0 - t[:, :, None] / 0.45) + mid_c * (t[:, :, None] / 0.45),
+                  mid_c * (1.0 - (t[:, :, None] - 0.45) / 0.55) + bot_c * ((t[:, :, None] - 0.45) / 0.55))
+    # Fine vertical warp + subtle curved diagonal weft ribs
+    warp = np.sin(xx * (2.0 * np.pi / 7.0)) * 5.5
+    weft = np.sin((yy + np.sin(xx / 180.0) * 14.0) * (2.0 * np.pi / 9.0)) * 3.2
+    grain = rng.normal(0, 2.5, (h, w)).astype(np.float32)
+    bg += (warp + weft + grain)[:, :, None]
+    Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8), "RGB").save(path, "PNG")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Generate Vox/EarnEdits editorial print & CRT textures.")
     ap.add_argument("--out-dir", required=True, help="Output folder for generated PNG textures.")
@@ -128,7 +181,12 @@ def main() -> None:
     make_halftone(out / "tex_halftone_dots_full.png", radial_oval=False)
     make_yellow_brush(out / "tex_yellow_brush.png")
     make_crt_aperture(out / "tex_crt_aperture.png")
-    print(f"OK generated 7 editorial textures in {out}")
+    make_dotgrid_6px(out / "tex_dotgrid_6px.png")
+    make_blueprint_grid(out / "tex_grid_blueprint.png", (9, 35, 152), (7, 16, 68), (110, 155, 255), seed=505)
+    make_blueprint_grid(out / "tex_grid_dark.png", (22, 22, 24), (11, 11, 13), (78, 78, 84), seed=506)
+    make_denim_woven(out / "tex_denim_woven.png")
+    make_paper(out / "tex_emerald_baize.png", (39, 138, 96), grain_amp=7.5, vignette=0.18, specks=45, speck_alpha_max=120, seed=707)
+    print(f"OK generated 12 editorial textures in {out}")
 
 
 if __name__ == "__main__":

@@ -42,7 +42,9 @@ When an asset cannot be photographed or downloaded cleanly (isolated airliners, 
 | **Left Placement Hand (B&W)** | Solid `#00FF00` chroma green | *"Top-down overhead real photograph of human left hand palm open placing a paper cutout, crisp high-contrast B&W lighting, flat #00FF00 green screen, forearm exiting bottom-left"* | `chroma-key --bw` | `Normal` |
 | **Right Marker Hand (Selective Color Yellow)** | Solid `#00FF00` chroma green | *"Overhead real photograph of human right hand holding a bright neon-yellow chisel-tip highlighter marker pointing UP-LEFT, crisp B&W skin and sleeve, vivid yellow marker, flat #00FF00 green screen"* | `marker-hand` (chroma key + selective-color yellow lock + **auto-detects exact chisel tip `[tip_x, tip_y]` into `hand_tip.json`**!) | `Normal` (`Anchor Point = [tip_x, tip_y]`) |
 | **4-Pose Tactical / Character Stickers** | Pure `#FFFFFF` white | *"2x2 grid of 4 distinct solid black tactical soldier silhouettes with rifles (kneeling, advancing, aiming, breaching), crisp clean edges on pure #FFFFFF white background, generous margin between poses"* | `sticker-grid` (slices 2x2 into 4 RGBA PNGs with `~6px` crisp white sticker border + subtle 1–2px green/cyan chromatic edge fringe!) | `Normal` |
-| **Multi-Plane Depth Scenes (e.g. Bunker, Conference, Street)** | Full-bleed photographic + separate `#00FF00` foreground cutouts | Always separate into **3 depth planes**: (1) Background room/environment, (2) Hero subject cutout (`#00FF00`), (3) Blurred foreground occlusion silhouettes (heads/shoulders/desk props) for parallax & wipe reveals! | `chroma-key` on Planes 2 & 3 | `Normal` |
+| **Multi-Plane Depth Scenes (Bunker, Conference, Street)** | Full-bleed photographic + separate `#00FF00` foreground cutouts | Always separate into **3 depth planes**: (1) Background room/environment + overhead/gooseneck lamp, (2) Hero subject cutout (`#00FF00`), (3) **Blurred foreground occlusion silhouettes** (heads/shoulders/desk props) for parallax & wipe reveals! | `chroma-key` on Planes 2 & 3 | `Normal` |
+| **Vintage CRT Monitor / Sideboard / Newspaper Flatlay** | Clean full-bleed photographic with blank phosphor / neutral paper slot | *"Vintage beige 1990s CRT monitor on wooden desk / antique sideboard, blank neutral white screen (ZERO text, ZERO logos), dramatic studio lighting"* — composite live AE precomps or Playwright `2x` HTML pages onto the blank screen! | Direct plate + AE `Corner Pin` / 2D Precomp | `Normal` |
+| **Stitched Panoramic Dual-Room Plate** | Wide `2160x1920` photographic | Stitch two adjacent zones side-by-side (e.g. radar console left → server rack & officer desk right) so camera executes a continuous `16f` lateral pan with zero cut seam (`DhDGyiqSMKD S11→S12`). | Direct wide plate | `Normal` |
 
 ### Critical Extraction Guardrails
 1. **Never draw boxy fake sleeve patches** onto hand cutouts — frame the generated hand photo naturally so the wrist/forearm exits off the bottom edge of the `1080x1920` canvas cleanly.
@@ -66,6 +68,11 @@ Generates:
 - `tex_halftone_dots_full.png` (`1080x1920`, uniform 45° halftone dots for text drop-shadow track mattes — always `Multiply` blend!)
 - `tex_yellow_brush.png` (`760x290` RGBA, ragged organic dry-brush acrylic highlight stroke with tapered bristles)
 - `tex_crt_aperture.png` (`1080x1920`, fine RGB vertical aperture-grille / scanline overlay for retro monitor & browser scenes — `Multiply` `18–35%`)
+- `tex_dotgrid_6px.png` (`1080x1920`, FFT-matched `6x6 px` radially-weighted square dot-matrix overlay from Zodiac `Dgm-Q8youTK` — place *above* captions at `Multiply` `14–24%`)
+- `tex_grid_blueprint.png` (`1280x2160`, royal-blue `#092398 → #071044` architectural grid with paper tooth from CERN `DgujeppoY3a`)
+- `tex_grid_dark.png` (`1280x2160`, matte charcoal `#131313` fine grid from CERN `DgujeppoY3a`)
+- `tex_denim_woven.png` (`1080x1920`, mist-blue `#D7E7F0 → #182C63` indigo ribbed woven denim gradient from Mary Celeste `Dg2JFOSIKPd S11`)
+- `tex_emerald_baize.png` (`1280x2160`, `#278A60` forensic felt evidence table backdrop from Zodiac `Dgm-Q8youTK S08`)
 
 ### Mandatory Zero-Jitter Texture Law
 - Never animate `random()` position/rotation boil on paper backgrounds (causes severe motion sickness on mobile vertical video).

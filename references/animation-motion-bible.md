@@ -68,29 +68,31 @@ Place `S11`'s `Portal matte` & glowing `Portal edge` at those exact screen-space
 
 ---
 
-## 5. Complete 16-Archetype Visual Catalog (Synthesized Across All 6 Studied Reels)
+## 5. Expanded 28-Archetype Catalog, 12 Transitions & v2.0 `ae_motion_lib.jsxinc` Helpers
 
-Pick 6–12 archetypes per reel to prevent visual monotony:
-1. **Atmospheric Skyline Dive-Out + Impact Turbulence** (`DhfXhSQuWc5 S01`): Cloud curtain pull-back → real skyline plate → L→R vehicle approach → structural turbulence + crimson flash + tight fireball + mid-tower feathered smoke + upward crane exit.
-2. **Warm Cloud Title Bridge** (`DhfXhSQuWc5 S02`, `DhDGyiqSMKD S01`): Fast cool→warm cloud temperature swap + glowing red/white title drop + red underline trim + WhipOut down.
-3. **Graphite Typewriter + Dry Highlighter Oval** (`DhfXhSQuWc5 S03`, `DhDGyiqSMKD S03`): Steady light paper + letter-by-letter stamp + hand-drawn oval highlighter (`Trim Paths` + `Turbulent Displace 2.5`).
-4. **10fps Editorial Dossier Contact Sheet** (`DhfXhSQuWc5 S04`): Center-out 12–19 archival mugshot/card grid popping vertically with Galway `ExpoOut` (zero dizzy wobble) + dry-brush yellow acrylic header + WhipOut left.
-5. **Esri Satellite Route Map + Aerial PiP Pop-Ins** (`DhfXhSQuWc5 S05`, `DhDGyiqSMKD S06`): Dark Esri mosaic (`3200x2400`) + Catmull-Rom glowing yellow paths + auto-oriented vehicles + white-bordered aerial PiPs wiping in at `45°` + blazing impacts + smooth 14-waypoint Bezier camera.
-6. **Kinetic Counter + 1-Frame Polarity Flash + Split Exit** (`DhfXhSQuWc5 S06`): Exponentially decelerating `Slider Control` counter + white paper flash + exact 1-frame `#140DFA` cobalt-blue flash + center number shooting up while top/bottom serif lines drift apart.
-7. **Galway Slit-Mask Polarity Flips** (`DhfXhSQuWc5 S07`, `DhDGyiqSMKD S08–S09`): Instant yellow ↔ charcoal paper flips + pure-vertical slit-reveal italic serif words + halftone shadows + rough ink brush finish.
-8. **Photographic Hand Placement + Tip-Locked Marker Circle** (`DhfXhSQuWc5 S08`): Left B&W hand sweeps torn-paper portrait sticker into frame → right selective-color hand (anchor locked to `hand_tip.json`) physically traces double-pass yellow grease-pencil circle + wipes yellow name ribbon.
-9. **Pre-Frame Overlapping Decade Timeline** (`DhfXhSQuWc5 S09`): Transparent-BG timeline glides in across top 14f *before* previous scene exits → fast horizontal whip pan across years (`Direct Blur 18–44px` keeping digits legible) → dead-calm center settle (`2011`) with yellow date box pop and peripheral blur softening neighbors (`2010`/`2012`).
-10. **Orbiting White-Outlined Sticker Squad + Portal Zoom** (`DhfXhSQuWc5 S10–S11`): 4 distinct sticker silhouettes orbiting a tilted polaroid → glowing yellow polygon outline + mono location tag → coordinate-locked trapezoid iris zoom into monochrome reconstruction interior.
-11. **Selective-Color Animated Desaturation Ramp** (`Dg2JFOSIKPd S04–S05`, `DgujeppoY3a S06`): Scene enters in **full color**, then ramps surrounding `ADBE HUE SATURATION` down (`0 → -90`) over `24–30f` while masked hero subject (cargo/table/person) stays richly saturated!
-12. **3-Depth-Plane Chiaroscuro Bunker / Crowd Occlusion** (`DhDGyiqSMKD S07/S12`, `DgujeppoY3a S06–S07`): Separate BG room + rim-lit hero cutout + blurred foreground head/shoulder silhouettes sweeping diagonally to wipe-reveal lower-third callout bars.
-13. **CRT Green→Amber→Red Hue-Ramp Strobe & Aperture Grille** (`DhDGyiqSMKD S01/S11`, `DgujeppoY3a S08`): Smooth 2-frame amber hue transition between phosphor green and crimson alert (never harsh binary toggle), paired with `tex_crt_aperture.png` and radar sweep/blips.
-14. **Jagged Drip Matte / Curved Arc Wipe / CC Page Turn** (`Dg2JFOSIKPd S05/S07/S10`, `Dgm-Q8youTK S03/S11`): High-energy transitions using `ADBE Turbulent Displace` vertical drip Track Mattes (`5f`), curved top-down circular arc wipes (`8–10f`), and diagonal `CC Page Turn` newspaper corner-folds.
-15. **Forensic Corkboard + Trim-Paths Comet Glows & Horizontal Carousel** (`Dgm-Q8youTK S07/S13`, `DhIQx3QRPie S04–S05`): Bell-curve horizontal card whip carousel (`10` cards), black-box vertical matte cursor revealing crisp text over blurred ghost text, and sequentially cycling glowing `Trim Paths` comet trails across evidence sheets.
-16. **Live-Preview Software UI Demo → Left-Anchored Monochrome CTA** (`DhfXhSQuWc5 S12`, `DhDGyiqSMKD S14`, `DhIQx3QRPie S07–S12`): Dark fade-in → green card select & drag ghost to green timeline drop zone → cascading white-flash → pastel timeline bars + live playing precomp monitor + live timecode → left-anchored monochrome blurred zoom + `Linear Wipe` CTA bar (`CC Light Sweep`) + staggered `GET / THE / LINK.`.
+For the complete **28-archetype visual library** across 5 distinct visual worlds (`DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`), the **12 signature transition mechanics**, **5 cadence flavors (`10/12/15/18/20/30 fps`)**, and **6 sampled color palettes**, read **[Scene Variation Cookbook](./scene-variation-cookbook.md)**.
+
+### Drop-In v2.0 Helpers Inside `scripts/ae_motion_lib.jsxinc`
+| Helper | Purpose | Source Reel |
+|---|---|---|
+| `addSelectiveColorRamp(comp, surroundL, sF, eF, sat)` | Animated full-color → B&W surround ramp while masked hero stays vivid | `Dg2JFOSIKPd S04/S05` |
+| `addWaveWarpVanish(comp, hitF, peakEV)` | Exposure flash + sinusoidal vertical `ADBE Wave Warp` + motion smear vanish | `Dg2JFOSIKPd S07→S08` |
+| `addRgbSplitFlash(comp, targetL, hitF, durF, offPx)` | 4f magenta/cyan `ADBE Shift Channels` chromatic split burst | `Dg2JFOSIKPd S12`, `DhIQx3QRPie S03` |
+| `addCurvedArcWipe(comp, targetL, sF, eF, fromBot, fth)` | Smooth circular curved arc wipe mask (bottom-up or top-down) | `Dg2JFOSIKPd S05`, `Dgm-Q8youTK` |
+| `addDripMatteWipe(comp, targetL, sF, eF)` | 5f jagged vertical `ADBE Turbulent Displace` drip Track Matte | `Dg2JFOSIKPd S06→S07` |
+| `addPageTurnReveal(layer, sF, eF, sXY, eXY, rad)` | `CC Page Turn` diagonal corner-fold unroll for newspapers/ciphers | `Dgm-Q8youTK S13`, `Dg2JFOSIKPd S10` |
+| `addCometBorderGlow(comp, name, w, h, pos, hex, sF, eF)` | Glowing `ADBE Trim Paths` traveling comet trail around evidence cards | `Dgm-Q8youTK S13` |
+| `addMultiplyHighlighter(comp, name, p0, p1, w, hex, sF, eF)` | `MULTIPLY`-blended yellow/scarlet stroke keeping document ink legible | `Dg2JFOSIKPd S10`, `DgujeppoY3a S15`, `Dgm-Q8youTK S08` |
+| `addDownwardHalftonePlume(comp, txt, font, sz, pos, ...)` | Neon-yellow italic text w/ strictly `+Y` downward halftone cast plume | `DhDGyiqSMKD S09` |
+| `addGhostBoxTextWipe(comp, txt, font, sz, pos, sF, eF)` | Blurred light-gray ghost text swept left-to-right by pure-black box | `DhIQx3QRPie S05` |
+| `addFrostedGlassPill(comp, name, w, h, pos, sF, eF, blur)` | Live backdrop-blur frosted-glass rounded pill via Track-Matted Adj Layer | `Dg2JFOSIKPd S14` |
+| `addCrtHueRampStrobe(greenL, redL, redWindows)` | Smooth 2-frame amber hue-ramp transition between CRT green & red alert | `DhDGyiqSMKD S01` |
 
 ---
 
-## 6. Sound Design & Broadcast Mastering Architecture
+## 6. Sound Design, Voice-Over & Broadcast Mastering Architecture
+
+For the complete **Block Hammer ID × Vox 4-Engine Voice-Over Pipeline** (`elevenlabs-v3`, `elevenlabs-v2`, `gemini-puck`, `gemini-charon`), Whisper prompt-leak/tail-click auto-trimming, and ElevenLabs Free-Tier API rules, see **[Voice Production Bible](./voice-production-bible.md)** and **`scripts/generate_vox_voice.py`**.
 
 Measured across all 6 reference stems:
 - **Spectral Balance:** Documentary music beds are **sub-bass dominant (`75–92%` energy `< 200 Hz`, RMS `-21` to `-19 dBFS`)**, leaving the `200 Hz–3 kHz` midrange clean for narration (`66–75%` vocal energy, RMS `-19` to `-16 dBFS`).

@@ -1,8 +1,6 @@
-# Vox Documentary Reel (`vox-documentary-reel`)
+# Vox Documentary Reel (`vox-documentary-reel` v2.0)
 
-Agent skill for producing studio-grade **`9:16` (`1080x1920`) Vox / EarnEdits vertical documentary-collage reels** end-to-end in **headless Adobe After Effects 2024** (no GUI) — covering authentic 4-path asset generation, Esri satellite map stitching, chroma/cutout/marker-tip extraction, `10–15 fps` editorial collage animation, radial peripheral vignette blur, structural impact turbulence, Galway slit-mask kinetic typography, 100% Easy Ease In/Out speed graphs, and fast MFR + GPU NVENC mastering (`< 20 MB`).
-
-Distilled from forensic pixel audits of 6 vertical documentary reels and 7 real headless After Effects 2024 build iterations (`rev01`–`rev07`).
+Agent skill for producing studio-grade **`9:16` (`1080x1920`) Vox / EarnEdits vertical documentary-collage reels** end-to-end in **headless Adobe After Effects 2024** (no GUI) — now powered by the **Block Hammer ID × Vox 4-Engine Voice-Over Pipeline** (`ElevenLabs v3/v2` + `Gemini 3.8 Flash TTS Puck/Charon` + Whisper auto-trim & word sync) and a **28-Archetype, 12-Transition Visual Variation System** distilled across **6 studied EarnEdits / Vox reference reels** and **7 headless AE 2024 build iterations** (`rev01`–`rev07`).
 
 ![Vox Documentary Reel R7 Showcase](examples/showcase_grid.jpg)
 
@@ -12,20 +10,24 @@ Distilled from forensic pixel audits of 6 vertical documentary reels and 7 real 
 - **Complete Reproducible AE 2024 Headless Build Script (`0` errors, `1846` smooth Bezier keys, `0` linear keys):** [`examples/Build_R7.jsx`](examples/Build_R7.jsx)
 - **Full Example Breakdown & Metrics:** [`examples/README.md`](examples/README.md)
 
-## What This Skill Teaches the Agent
+## What's Inside (v2.0)
 
-1. **4-Path Authentic Asset Generation (Zero Cartoon Vectors):**
-   - **Real Esri World Imagery Satellite Maps & Aerial PiPs** (`scripts/fetch_esri_satellite_map.py`) — stitches real satellite tiles for any `(lon, lat)` bounding box with monochrome slate grading, crisp labels, and exact pixel `coords.json`.
-   - **Photorealistic Cutouts, VFX & Tip-Locked Marker Hands** (`scripts/process_cutouts_and_vfx.py`) — green-screen keying + despill, black-background fireball cleanup, white-background volumetric smoke RGBA, torn-paper B&W stickers, 2×2 white-outlined character sticker slicing, and automatic yellow chisel-tip anchor detection (`hand_tip.json`).
-   - **Rock-Steady Editorial Textures** (`scripts/generate_editorial_textures.py`) — light/dark/yellow paper fibers, 45° halftone dot screens, ragged dry-brush highlights, and CRT aperture grille.
-   - **Native AE Vector & UI Elements** — sharp shapes, Catmull-Rom glowing routes, Trim Paths underlines, and live precomp-embedded UI mockups.
-2. **Cinema-Grade Headless AE 2024 Motion Engine (`scripts/ae_motion_lib.jsxinc`):**
-   - **100% Smooth Easy Ease In/Out (`linear_keys = 0`):** `68–92%` Easy Ease on stops, `52%` velocity-continuous flow on pass-throughs, plus Galway `ExpoOut` (`12%` out / `92%` in).
-   - **Zero-Jitter Paper & Zero-Flicker Grain:** Steady slow-drifting archival substrates without dizzy `random()` boil or per-frame `ADBE Noise2` flicker.
-   - **Cohesive `15 fps` Cadence (`10 fps` Collage) Inside `30 fps CFR`:** Smooth `172°` shutter motion blur rendered inside precomps before posterizing, with captions on exact spoken beats.
-   - **Radial Peripheral Lens Blur Vignette:** Inverted 4-point Bezier oval masks (`Gaussian Blur 15–24px` + optical exposure falloff) keeping the focal center tack-sharp while perimeter corners melt into shallow-DOF bokeh.
-   - **Structural Impact Turbulence & Galway Slit-Mask Polarity Type:** Large-wavelength `ADBE Turbulent Displace` (`Size 145–175`, `Amount 18–24`) for organic impact buckling, plus pure bottom-to-top vertical slit-masked serif words with halftone shadows and rough ink brush underlines.
-   - **16 Verified Scene Archetypes** distilled across 6 studied vertical documentary reels.
+1. **Block Hammer ID × Vox 4-Engine Voice-Over Pipeline (`scripts/generate_vox_voice.py`):**
+   - **`elevenlabs-v3` (`Liam`, `stability: 0.0`):** Cinematic Indonesian/English delivery with inline acting tags (`[serious]`, `[whispers]`, `[excited]`, `[surprised]`, `[laughs]`).
+   - **`elevenlabs-v2` (`Liam`, `/with-timestamps`):** Exact Block Hammer ID Ep 1–5 classic punchy settings + native character timestamps.
+   - **`gemini-puck` (`Gemini 3.8 Flash TTS`):** Block Hammer ID Ep 6–25 production educator voice (**0 ElevenLabs quota**).
+   - **`gemini-charon` (`Gemini 3.8 Flash TTS`):** Deep serious Vox / Johnny Harris investigative documentary voice (**0 ElevenLabs quota**).
+   - Built-in **Pass-1 raw Whisper `difflib` auto-trimmer** (eliminates spoken director-prompt leaks & tail breath clicks), broadcast mastering (`highpass 75Hz`, `loudnorm -16 LUFS`, `alimiter <= -1.0 dB`, `48 kHz` stereo WAV + MP3), and exact `whisper_words.json` export.
+2. **28 Scene Archetypes × 12 Transitions × 5 Cadence Flavors (`references/scene-variation-cookbook.md`):**
+   - Synthesized from full forensic frame-by-frame & audio-stem studies of **6 EarnEdits / Vox reels** (`DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`).
+   - Covers **5 Visual Worlds** (Archival Investigation, Cold War Chiaroscuro Bunker, Historical Selective-Color Mystery, Retro 90s Tech & Blueprint Grids, Modern Kinetic Carousel & Meta UI) with an enforced **Scene Diversity Contract** so reels never look repetitive.
+   - **12 Signature Transition Mechanics:** WhipOut→WhipIn, Curved Circular Arc Wipe, 5f Jagged Drip Matte, Foreground Crowd-Occlusion Silhouette Wipe, Wave-Warp Exposure Vanish, Coordinate-Locked Portal / Cursor Iris, 1f Cobalt-Blue / 2f Layered Hue-Luma Remap Flash, 4f RGB Split Slam, 1f Hard Polarity Flip, Words-Only Blur Exit, Asymmetric 60%-Jump Slide Wipe, and Horizontal Blur-Wipe Pill Reveal.
+3. **4-Path Authentic Asset Generation (Zero Cartoon Vectors):**
+   - **Real Esri World Imagery Satellite Maps & Aerial PiPs** (`scripts/fetch_esri_satellite_map.py`)
+   - **Photorealistic Cutouts, VFX & Tip-Locked Marker Hands** (`scripts/process_cutouts_and_vfx.py`)
+   - **12 Rock-Steady Editorial Substrates** (`scripts/generate_editorial_textures.py`) — light/dark/yellow paper, 45° halftones, dry brush, CRT aperture grille, `6px` radial dot-matrix, blueprint & dark grids, ribbed woven denim, and emerald baize.
+4. **Cinema-Grade Headless AE 2024 Motion Engine (`scripts/ae_motion_lib.jsxinc` v2.0):**
+   - `100%` smooth Easy Ease In/Out (`linear_keys = 0`), radial peripheral lens blur vignette, large-wavelength impact turbulence, Galway slit-mask polarity type, plus **12 new drop-in ES3 helpers** (`addSelectiveColorRamp`, `addWaveWarpVanish`, `addRgbSplitFlash`, `addCurvedArcWipe`, `addDripMatteWipe`, `addPageTurnReveal`, `addCometBorderGlow`, `addMultiplyHighlighter`, `addDownwardHalftonePlume`, `addGhostBoxTextWipe`, `addFrostedGlassPill`, `addCrtHueRampStrobe`).
 
 ## Install
 
@@ -43,12 +45,25 @@ python -m pip install -r "$skill/scripts/requirements.txt"
 
 ## Quick Usage
 
-### 1. Generate Editorial Print & CRT Textures
+### 1. Generate Broadcast Voice-Over + Word Timestamps
+```powershell
+# ElevenLabs v3 expressive (requires ELEVENLABS_API_KEY)
+python "$skill/scripts/generate_vox_voice.py" `
+  --engine elevenlabs-v3 `
+  --text "[serious] Sebelas September dua ribu satu. [whispers] Dari satu peristiwa itu, [excited] perburuan paling mahal dimulai!" `
+  --out-dir ./audio
+
+# Or Gemini 3.8 Flash TTS (requires GEMINI_API_KEY, 0 ElevenLabs quota)
+python "$skill/scripts/generate_vox_voice.py" `
+  --engine gemini-charon --text-file ./script.txt --out-dir ./audio
+```
+
+### 2. Generate 12 Editorial Print, Grid, Denim, Baize & CRT Textures
 ```powershell
 python "$skill/scripts/generate_editorial_textures.py" --out-dir ./assets
 ```
 
-### 2. Stitch a Real Esri Satellite Map & Aerial PiP
+### 3. Stitch Real Esri Satellite Maps & Process Cutouts / VFX
 ```powershell
 python "$skill/scripts/fetch_esri_satellite_map.py" map `
   --bbox -81.2,36.6,-69.5,43.3 --zoom 7 `
@@ -56,18 +71,8 @@ python "$skill/scripts/fetch_esri_satellite_map.py" map `
   --city "Washington:-77.0369:38.9072:major" `
   --out-img ./assets/map_satellite.png --out-coords ./assets/map_coords.json
 
-python "$skill/scripts/fetch_esri_satellite_map.py" pip `
-  --lon -77.0563 --lat 38.8719 --zoom 16 --size 440 --out ./assets/pip_site.png
-```
-
-### 3. Process Photorealistic Cutouts, VFX & Marker Hands
-```powershell
-python "$skill/scripts/process_cutouts_and_vfx.py" chroma-key   --in raw_plane.jpg   --out assets/plane.png --trim
-python "$skill/scripts/process_cutouts_and_vfx.py" fire-black   --in raw_fire.jpg    --out assets/fireball.png --size 1024
-python "$skill/scripts/process_cutouts_and_vfx.py" smoke-white  --in raw_smoke.jpg   --out assets/smoke.png
-python "$skill/scripts/process_cutouts_and_vfx.py" torn-cutout  --in portrait.jpg    --out assets/portrait_sticker.png
-python "$skill/scripts/process_cutouts_and_vfx.py" marker-hand  --in raw_hand.jpg    --out assets/hand_marker.png --tip-json assets/hand_tip.json
-python "$skill/scripts/process_cutouts_and_vfx.py" sticker-grid --in poses_2x2.jpg   --out-dir assets --prefix operator
+python "$skill/scripts/process_cutouts_and_vfx.py" marker-hand --in raw_hand.jpg --out assets/hand_marker.png --tip-json assets/hand_tip.json
+python "$skill/scripts/process_cutouts_and_vfx.py" sticker-grid --in poses_2x2.jpg --out-dir assets --prefix operator
 ```
 
 ### 4. Compile & Render Headlessly (After Effects 2024 + NVENC `< 20 MB`)
@@ -92,9 +97,11 @@ python "$skill/scripts/audit_vertical_reel.py" --ref ref.mp4 --ours Master.mp4 -
 
 ## Skill Layout
 
-- [`SKILL.md`](SKILL.md) — 6-phase agent workflow & 10-point release gate
+- [`SKILL.md`](SKILL.md) — 6-phase workflow, Scene Diversity Contract & 10-point release gate
+- [`references/voice-production-bible.md`](references/voice-production-bible.md) — Block Hammer ID × Vox 4-engine voice guide, ElevenLabs v3 tags, Gemini auto-trim & broadcast audio stem rules
+- [`references/scene-variation-cookbook.md`](references/scene-variation-cookbook.md) — 28 scene archetypes across 5 visual worlds, 12 transition mechanics, 5 cadence flavors & 6 sampled palettes
 - [`references/asset-generation-bible.md`](references/asset-generation-bible.md) — 4-path asset hierarchy, ImageGen prompt contracts, extraction rules, Windows font stack
-- [`references/animation-motion-bible.md`](references/animation-motion-bible.md) — speed-graph recipes, 15fps/10fps cadence, radial vignette blur, Galway polarity type, impact turbulence, 16 scene archetypes, and sound design
+- [`references/animation-motion-bible.md`](references/animation-motion-bible.md) — speed-graph physics (`linear_keys = 0`), radial vignette blur, Galway polarity type, impact turbulence & v2.0 ES3 helper catalog
 - [`references/ae-headless-guardrails.md`](references/ae-headless-guardrails.md) — AE 2024 headless flags, `setParentWithJump` coordinate math, property-index traps, and safe effects allowlist
-- [`scripts/`](scripts/) — reusable Python asset/QA CLIs and pure-ASCII ES3 ExtendScript motion library (`ae_motion_lib.jsxinc`)
+- [`scripts/`](scripts/) — reusable Python voice/asset/QA CLIs and pure-ASCII ES3 ExtendScript motion library (`ae_motion_lib.jsxinc` v2.0)
 - [`examples/`](examples/) — full rendered R7 showcase video (`vox_r7_example.mp4`), showcase grid, and complete `Build_R7.jsx` blueprint
