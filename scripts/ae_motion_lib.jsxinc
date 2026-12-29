@@ -503,12 +503,12 @@ function createVoxMotionLib(W, H, FPS) {
     // === v2.0 VARIATION HELPERS (Distilled from 5-Pack EarnEdits / Vox Reference Reels) ===
 
     // 1. Animated Full-Color -> Selective-Color Desaturation Ramp (Dg2JFOSIKPd S04/S05)
-    // Surround layer ramps saturation 0 -> targetSat (e.g. -92) while masked hero copy stays vivid!
+    // Uses headless-keyable ADBE Tint Amount (0 -> pct, default 94%) while masked hero copy stays vivid!
     function addSelectiveColorRamp(comp, surroundLayer, startF, endF, targetSat) {
-        var hs = surroundLayer.property("ADBE Effect Parade").addProperty("ADBE HUE SATURATION");
-        var satProp = hs.property("ADBE HUE SATURATION-0005");
-        setKeys(satProp, [F(startF), F(endF)], [0, targetSat === undefined ? -92 : targetSat], 74, 74);
-        return hs;
+        var tintPct = (targetSat === undefined) ? 94 : Math.min(100, Math.abs(targetSat));
+        var tn = addTint(surroundLayer, "#000000", "#FFFFFF", 0);
+        setKeys(tn.property("ADBE Tint-0003"), [F(startF), F(endF)], [0, tintPct], 74, 74);
+        return tn;
     }
 
     // 2. Wave-Warp Exposure Vanish Transition (Dg2JFOSIKPd S07->S08)
@@ -581,10 +581,11 @@ function createVoxMotionLib(W, H, FPS) {
     }
 
     // 6. CC Page Turn Diagonal Corner-Fold Unroll (Dgm-Q8youTK S13, Dg2JFOSIKPd S10)
+    // Exact CC Page Turn indices: property(2) = Fold Position [x,y], property(4) = Fold Radius
     function addPageTurnReveal(layer, startF, endF, startXY, endXY, foldRadius) {
         var pt = layer.property("ADBE Effect Parade").addProperty("CC Page Turn");
         try {
-            setGalwayExpoOut(pt.property(3), F(startF), F(endF), startXY || [0, H], endXY || [W * 1.15, -H * 0.15]);
+            setGalwayExpoOut(pt.property(2), F(startF), F(endF), startXY || [0, H], endXY || [W * 1.15, -H * 0.15]);
             pt.property(4).setValue(foldRadius || 68);
         } catch (e) {}
         return pt;
@@ -618,17 +619,19 @@ function createVoxMotionLib(W, H, FPS) {
 
     // 9. Neon-Yellow Italic Text w/ Strictly Downward (+Y) Halftone Cast Plume (DhDGyiqSMKD S09)
     function addDownwardHalftonePlume(comp, textStr, fontName, fontSize, posXY, inF, outF, halftoneDotsFtg) {
-        var plumeSrc = addTextLayer(comp, textStr + "_PlumeMatte", textStr, fontName, fontSize, "#F6FF01", -4, C, [posXY[0], posXY[1] + 22], inF, outF);
-        addDirBlur(plumeSrc, 180, 48);
-        crop(plumeSrc, [[0, posXY[1] - 4], [W, posXY[1] - 4], [W, posXY[1] + 180], [0, posXY[1] + 180]], 6);
-        var plumeFill = makeRectShape(comp, textStr + "_PlumeColor", W, 220, 0, "#F6FF01", [W / 2, posXY[1] + 85], inF, outF);
+        var plumeSrc = addTextLayer(comp, textStr + "_PlumeMatte", textStr, fontName, fontSize, "#F6FF01", -4, C, [posXY[0], posXY[1] + 24], inF, outF);
+        addDirBlur(plumeSrc, 180, 52);
+        var plumeFill = comp.layers.addSolid(rgb("#F6FF01"), textStr + "_PlumeColor", W, H, 1.0, comp.duration);
+        plumeFill.inPoint = F(inF); plumeFill.outPoint = F(outF);
+        crop(plumeFill, [[0, posXY[1] - 2], [W, posXY[1] - 2], [W, posXY[1] + 185], [0, posXY[1] + 185]], 8);
         plumeFill.setTrackMatte(plumeSrc, TrackMatteType.ALPHA);
-        alpha(plumeFill, 62);
+        alpha(plumeFill, 64);
         if (halftoneDotsFtg) {
             var ht = fitImage(comp, halftoneDotsFtg, W, mid, inF, outF, textStr + "_PlumeHalftone");
             ht.blendingMode = BlendingMode.MULTIPLY;
+            crop(ht, [[0, posXY[1] - 2], [W, posXY[1] - 2], [W, posXY[1] + 185], [0, posXY[1] + 185]], 8);
             ht.setTrackMatte(plumeSrc, TrackMatteType.ALPHA);
-            alpha(ht, 55);
+            alpha(ht, 56);
         }
         var mainTxt = addTextLayer(comp, textStr, textStr, fontName, fontSize, "#F6FF01", -4, C, posXY, inF, outF);
         mainTxt.motionBlur = false;
