@@ -1,0 +1,518 @@
+// ae_motion_lib.jsxinc - Reusable Pure-ASCII ES3 Motion & VFX Engine for Headless AE 2024
+// Distilled from 6 EarnEdits/Vox reels + 7 headless AE iterations (rev01..rev07).
+// Include via: #include "<SKILL_DIR>/scripts/ae_motion_lib.jsxinc"
+// Or call: var V = createVoxMotionLib(1080, 1920, 30.0);
+
+function createVoxMotionLib(W, H, FPS) {
+    W = W || 1080;
+    H = H || 1920;
+    FPS = FPS || 30.0;
+    var mid = [W / 2.0, H / 2.0];
+    var C = ParagraphJustification.CENTER_JUSTIFY;
+
+    var stats = { graphKeys: 0, graphMoving: 0, graphLinear: 0 };
+
+    function F(n) { return n / FPS; }
+
+    function rgb(hexStr) {
+        var h = hexStr.replace("#", "");
+        return [
+            parseInt(h.substr(0, 2), 16) / 255.0,
+            parseInt(h.substr(2, 2), 16) / 255.0,
+            parseInt(h.substr(4, 2), 16) / 255.0
+        ];
+    }
+
+    function tr(l, propName) {
+        return l.property("ADBE Transform Group").property("ADBE " + propName);
+    }
+
+    // Cinema Bezier Speed-Graph Engine: 100% smooth Easy Ease In/Out (0 linear keys!)
+    function smoothKeys(p, ts, vs, infIn, infOut, hold, openIn, openOut) {
+        if (!p) throw new Error("smoothKeys: missing property");
+        var len = vs.length, i, j, a = [], m = [], h = [], v = [], spatial = p.isSpatial;
+        if (!len) return;
+        for (i = 0; i < len; i++) {
+            p.setValueAtTime(ts[i], vs[i]);
+            var key = p.keyValue(p.nearestKeyIndex(ts[i]));
+            a.push(typeof key == "number" ? [key] : key);
+        }
+        if (len == 1) return;
+        if (hold) {
+            for (i = 0; i < len; i++) {
+                p.setInterpolationTypeAtKey(i + 1, KeyframeInterpolationType.HOLD, KeyframeInterpolationType.HOLD);
+            }
+            return;
+        }
+        var dim = a[0].length;
+        function norm(vec) {
+            var sq = 0;
+            for (var d = 0; d < vec.length; d++) sq += vec[d] * vec[d];
+            return Math.sqrt(sq);
+        }
+        for (i = 0; i < len - 1; i++) {
+            var dt = Math.max(0.00001, ts[i + 1] - ts[i]);
+            h.push(dt);
+            v[i] = [];
+            for (j = 0; j < dim; j++) v[i][j] = (a[i + 1][j] - a[i][j]) / dt;
+        }
+        for (i = 0; i < len; i++) {
+            m[i] = [];
+            for (j = 0; j < dim; j++) {
+                var speed = 0;
+                if (i == 0) speed = v[0][j] * (openIn === undefined ? 0 : openIn);
+                else if (i == len - 1) speed = v[len - 2][j] * (openOut === undefined ? 0 : openOut);
+                else {
+                    var u = v[i - 1][j], w = v[i][j], l = h[i - 1], r = h[i];
+                    if (spatial) speed = (u * r + w * l) / (l + r);
+                    else if (u * w > 0) speed = 3 * (l + r) / ((2 * r + l) / u + (r + 2 * l) / w);
+                }
+                m[i][j] = speed;
+            }
+            if (spatial && i > 0 && i < len - 1) {
+                var a1 = norm(v[i - 1]), b1 = norm(v[i]), q = norm(m[i]), dot = 0;
+                for (j = 0; j < dim; j++) dot += v[i - 1][j] * v[i][j];
+                var cosine = dot / Math.max(0.00001, a1 * b1), lim = Math.min(a1, b1) * 1.38;
+                var ratio = Math.min(1, lim / Math.max(0.00001, q)) * Math.min(1, Math.max(0, (cosine + 1) * 1.25));
+                for (j = 0; j < dim; j++) m[i][j] *= ratio;
+            }
+        }
+        for (i = 0; i < len; i++) {
+            var ki = i + 1;
+            p.setInterpolationTypeAtKey(ki, KeyframeInterpolationType.BEZIER, KeyframeInterpolationType.BEZIER);
+            p.setTemporalAutoBezierAtKey(ki, false);
+            p.setTemporalContinuousAtKey(ki, false);
+            var ti = [], to = [], ie = [], oe = [];
+            var isStop = (norm(m[i]) <= 0.01);
+            var ei = isStop ? 70 : 52;
+            var eo = isStop ? 70 : 52;
+            if (len == 2) {
+                if (typeof infIn == "number" && infIn >= 5 && typeof infOut == "number" && infOut >= 5) {
+                    eo = Math.min(92, Math.max(10, infOut));
+                    ei = Math.min(94, Math.max(10, infIn));
+                } else {
+                    ei = 74;
+                    eo = 74;
+                }
+            } else if (typeof infIn == "number" && infIn >= 40) {
+                ei = Math.min(84, infIn);
+                eo = Math.min(84, typeof infOut == "number" ? infOut : infIn);
+            }
+            for (j = 0; j < (spatial ? 1 : dim); j++) {
+                var vel = spatial ? norm(m[i]) : m[i][j];
+                ie.push(new KeyframeEase(vel, ei));
+                oe.push(new KeyframeEase(vel, eo));
+            }
+            if (spatial) {
+                for (j = 0; j < dim; j++) {
+                    ti.push(i > 0 ? -m[i][j] * h[i - 1] * ei * 0.0085 : 0);
+                    to.push(i < len - 1 ? m[i][j] * h[i] * eo * 0.0085 : 0);
+                }
+                p.setSpatialAutoBezierAtKey(ki, false);
+                p.setSpatialContinuousAtKey(ki, false);
+                p.setSpatialTangentsAtKey(ki, ti, to);
+            }
+            p.setTemporalEaseAtKey(ki, ie, oe);
+            stats.graphKeys++;
+            if (norm(m[i]) > 0.01) stats.graphMoving++;
+        }
+    }
+
+    function setKeys(prop, times, vals, inInf, outInf, isHold) {
+        var eIn  = (inInf === 0.1 || inInf === undefined) ? 68 : inInf;
+        var eOut = (outInf === 0.1 || outInf === undefined) ? 68 : outInf;
+        smoothKeys(prop, times, vals, eIn, eOut, isHold, 0, 0);
+    }
+
+    // Galway ExpoOut: snappy launch (12% out) -> velvet deceleration settle (92% in)
+    function setGalwayExpoOut(prop, t0, t1, v0, v1) {
+        smoothKeys(prop, [t0, t1], [v0, v1], 92, 12, false, 0, 0);
+    }
+
+    function frameK(p, v, easeInf, isHold) {
+        var t = [], a = [];
+        for (var j = 0; j < v.length; j += 2) { t.push(F(v[j])); a.push(v[j + 1]); }
+        setKeys(p, t, a, easeInf, easeInf, isHold);
+    }
+
+    function track(p, values, openIn, openOut) {
+        var a = [], b = [];
+        for (var i = 0; i < values.length; i += 2) { a.push(F(values[i])); b.push(values[i + 1]); }
+        smoothKeys(p, a, b, 70, 70, false, openIn, openOut);
+    }
+
+    function pan(l, x, openIn, openOut) { track(tr(l, "Position"), x, openIn, openOut); }
+    function zoom(l, x, openIn, openOut) {
+        var a = [];
+        for (var i = 0; i < x.length; i += 2) a.push(x[i], [x[i + 1], x[i + 1]]);
+        track(tr(l, "Scale"), a, openIn, openOut);
+    }
+    function alpha(l, x, e) {
+        if (typeof x == "number") tr(l, "Opacity").setValue(x);
+        else frameK(tr(l, "Opacity"), x, e);
+    }
+    function rot(l, x, e) {
+        if (typeof x == "number") tr(l, "Rotate Z").setValue(x);
+        else frameK(tr(l, "Rotate Z"), x, e);
+    }
+    function size(l, x, e) {
+        if (typeof x == "number") tr(l, "Scale").setValue([x, x]);
+        else {
+            var a = [];
+            for (var k = 0; k < x.length; k += 2) a.push(x[k], x[k + 1] instanceof Array ? x[k + 1] : [x[k + 1], x[k + 1]]);
+            frameK(tr(l, "Scale"), a, e);
+        }
+    }
+    function point(l, p) { tr(l, "Anchor Point").setValue(p); return l; }
+    function bind(l, rigL) { l.setParentWithJump(rigL); return l; }
+
+    function makeNull(comp, name, is3D, inF, outF) {
+        var n = comp.layers.addNull(comp.duration);
+        n.name = name;
+        n.threeDLayer = !!is3D;
+        tr(n, "Anchor Point").setValue(is3D ? [0, 0, 0] : [0, 0]);
+        tr(n, "Position").setValue(is3D ? [0, 0, 0] : [0, 0]);
+        if (inF !== undefined) n.inPoint = F(inF);
+        if (outF !== undefined) n.outPoint = F(outF);
+        return n;
+    }
+
+    function rig(c, name, anchorXY) {
+        var l = makeNull(c, name, false, 0, Math.round(c.duration * FPS));
+        point(l, anchorXY || mid);
+        tr(l, "Position").setValue(mid);
+        return l;
+    }
+
+    function addComp(name, durFrames, bgHex, folder) {
+        var c = app.project.items.addComp(name, W, H, 1.0, durFrames / FPS, FPS);
+        c.bgColor = rgb(bgHex || "#1B1B1B");
+        c.motionBlur = true;
+        c.shutterAngle = 172;
+        c.shutterPhase = -86;
+        c.motionBlurSamplesPerFrame = 8;
+        if (folder) c.parentFolder = folder;
+        return c;
+    }
+
+    function placePrecomp(master, pc, startF, endF, name) {
+        var lyr = master.layers.add(pc);
+        if (name) lyr.name = name;
+        lyr.startTime = F(startF);
+        lyr.inPoint = F(startF);
+        lyr.outPoint = F(endF);
+        return lyr;
+    }
+
+    function fitImage(comp, ftg, targetW, posXY, inF, outF, name) {
+        var lyr = comp.layers.add(ftg);
+        if (name) lyr.name = name;
+        var s = (targetW / ftg.width) * 100.0;
+        tr(lyr, "Scale").setValue([s, s]);
+        tr(lyr, "Position").setValue(posXY);
+        if (inF !== undefined) lyr.inPoint = F(inF);
+        if (outF !== undefined) lyr.outPoint = F(outF);
+        return lyr;
+    }
+
+    function addAdj(comp, name, inF, outF) {
+        var s = comp.layers.addSolid([1, 1, 1], name, comp.width, comp.height, 1.0, comp.duration);
+        s.adjustmentLayer = true;
+        if (inF !== undefined) s.inPoint = F(inF);
+        if (outF !== undefined) s.outPoint = F(outF);
+        return s;
+    }
+
+    function addTile(layer, wPct, hPct) {
+        var eff = layer.property("ADBE Effect Parade").addProperty("ADBE Tile");
+        try {
+            eff.property("ADBE Tile-0004").setValue(wPct || 135);
+            eff.property("ADBE Tile-0005").setValue(hPct || 135);
+            eff.property("ADBE Tile-0006").setValue(1);
+        } catch (e) {}
+        return eff;
+    }
+
+    function addDirBlur(layer, dirDeg, len) {
+        var eff = layer.property("ADBE Effect Parade").addProperty("ADBE Motion Blur");
+        eff.property("ADBE Motion Blur-0001").setValue(dirDeg);
+        eff.property("ADBE Motion Blur-0002").setValue(len);
+        return eff;
+    }
+
+    // Zero dark edge bleed: always stack ADBE Tile ABOVE directional blur!
+    function direct(c, a, b, angle, v) {
+        var l = addAdj(c, "Optical streak", a, b);
+        addTile(l);
+        frameK(addDirBlur(l, angle, 0).property(2), v);
+        return l;
+    }
+
+    function addGaussBlur(layer, amount) {
+        var eff = layer.property("ADBE Effect Parade").addProperty("ADBE Gaussian Blur 2");
+        eff.property("ADBE Gaussian Blur 2-0001").setValue(amount);
+        try { eff.property("ADBE Gaussian Blur 2-0003").setValue(1); } catch (e) {}
+        return eff;
+    }
+
+    function blur(l, v) {
+        if (typeof v === "number") addGaussBlur(l, v);
+        else frameK(addGaussBlur(l, 0).property(1), v);
+    }
+
+    function addExposure(layer, ev) {
+        var eff = layer.property("ADBE Effect Parade").addProperty("ADBE Exposure2");
+        eff.property("ADBE Exposure2-0003").setValue(ev);
+        return eff;
+    }
+
+    function addGlow(layer, thresh01, radius, intensity) {
+        var eff = layer.property("ADBE Effect Parade").addProperty("ADBE Glo2");
+        try {
+            var tp = eff.property("ADBE Glo2-0002");
+            var fullScale = (tp.value > 0) ? (tp.value / 0.60) : 255.0;
+            tp.setValue(thresh01 * fullScale);
+            eff.property("ADBE Glo2-0003").setValue(radius);
+            eff.property("ADBE Glo2-0004").setValue(intensity);
+        } catch (e) {}
+        return eff;
+    }
+
+    function addDropShadow(layer, opacity255, dir, dist, soft) {
+        var eff = layer.property("ADBE Effect Parade").addProperty("ADBE Drop Shadow");
+        try {
+            eff.property("ADBE Drop Shadow-0002").setValue(opacity255);
+            eff.property("ADBE Drop Shadow-0003").setValue(dir);
+            eff.property("ADBE Drop Shadow-0004").setValue(dist);
+            eff.property("ADBE Drop Shadow-0005").setValue(soft);
+        } catch (e) {}
+        return eff;
+    }
+
+    function addTint(layer, blackHex, whiteHex, amtPct) {
+        var eff = layer.property("ADBE Effect Parade").addProperty("ADBE Tint");
+        eff.property("ADBE Tint-0001").setValue(rgb(blackHex));
+        eff.property("ADBE Tint-0002").setValue(rgb(whiteHex));
+        eff.property("ADBE Tint-0003").setValue(amtPct);
+        return eff;
+    }
+
+    function addPosterize(comp, name, fpsVal, inF, outF) {
+        var adj = addAdj(comp, name, inF, outF);
+        adj.property("ADBE Effect Parade").addProperty("ADBE Posterize Time").property(1).setValue(fpsVal);
+        return adj;
+    }
+
+    // True 4-point Bezier ellipse mask (inverted=true keeps center sharp, blurs outer edges!)
+    function addOvalMask(layer, cx, cy, rx, ry, inverted, featherXY) {
+        var K = 0.55228475;
+        var m = layer.property("ADBE Mask Parade").addProperty("ADBE Mask Atom");
+        m.maskMode = MaskMode.ADD;
+        m.inverted = !!inverted;
+        var sh = new Shape();
+        sh.vertices = [[cx, cy - ry], [cx + rx, cy], [cx, cy + ry], [cx - rx, cy]];
+        sh.inTangents = [[-rx * K, 0], [0, -ry * K], [rx * K, 0], [0, ry * K]];
+        sh.outTangents = [[rx * K, 0], [0, ry * K], [-rx * K, 0], [0, -ry * K]];
+        sh.closed = true;
+        m.property("ADBE Mask Shape").setValue(sh);
+        if (featherXY) m.property("ADBE Mask Feather").setValue(featherXY);
+        return m;
+    }
+
+    function crop(l, vertices, feather) {
+        var m = l.property("ADBE Mask Parade").addProperty("Mask");
+        var shape = new Shape();
+        shape.vertices = vertices;
+        shape.closed = true;
+        m.property("ADBE Mask Shape").setValue(shape);
+        if (feather) m.property("ADBE Mask Feather").setValue([feather, feather]);
+        return m;
+    }
+
+    function makeRectShape(comp, name, w, h, roundR, fillHex, posXY, inF, outF) {
+        var sh = comp.layers.addShape();
+        sh.name = name;
+        var grp = sh.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+        var rc = grp.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect");
+        rc.property("ADBE Vector Rect Size").setValue([w, h]);
+        if (roundR > 0) rc.property("ADBE Vector Rect Roundness").setValue(roundR);
+        var fl = grp.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill");
+        fl.property("ADBE Vector Fill Color").setValue(rgb(fillHex));
+        tr(sh, "Position").setValue(posXY);
+        if (inF !== undefined) sh.inPoint = F(inF);
+        if (outF !== undefined) sh.outPoint = F(outF);
+        return sh;
+    }
+
+    function makeStrokePath(comp, name, verts, closed, strokeHex, strokeW, inF, outF) {
+        var sh = comp.layers.addShape();
+        sh.name = name;
+        var grp = sh.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+        var sp = grp.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Group");
+        var shapeObj = new Shape();
+        shapeObj.vertices = verts;
+        shapeObj.closed = !!closed;
+        sp.property("ADBE Vector Shape").setValue(shapeObj);
+        var st = grp.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Stroke");
+        st.property("ADBE Vector Stroke Color").setValue(rgb(strokeHex));
+        st.property("ADBE Vector Stroke Width").setValue(strokeW);
+        try { st.property("ADBE Vector Stroke Line Cap").setValue(2); } catch (e) {}
+        try { st.property("ADBE Vector Stroke Line Join").setValue(2); } catch (e) {}
+        var trim = grp.property("ADBE Vectors Group").addProperty("ADBE Vector Filter - Trim");
+        tr(sh, "Position").setValue([0, 0]);
+        tr(sh, "Anchor Point").setValue([0, 0]);
+        if (inF !== undefined) sh.inPoint = F(inF);
+        if (outF !== undefined) sh.outPoint = F(outF);
+        return { layer: sh, trimEnd: trim.property("ADBE Vector Trim End"), trimStart: trim.property("ADBE Vector Trim Start") };
+    }
+
+    function addTextLayer(comp, name, txtStr, fontName, fontSize, fillHex, tracking, just, posXY, inF, outF) {
+        var lyr = comp.layers.addText(txtStr);
+        lyr.name = name;
+        var sp = lyr.property("ADBE Text Properties").property("ADBE Text Document");
+        var td = sp.value;
+        td.resetCharStyle();
+        td.text = txtStr;
+        try { td.font = fontName; } catch (e) { td.font = "Arial-BoldMT"; }
+        td.fontSize = fontSize;
+        td.fillColor = rgb(fillHex);
+        td.applyFill = true;
+        td.applyStroke = false;
+        td.tracking = tracking || 0;
+        if (just !== undefined) td.justification = just;
+        sp.setValue(td);
+        try {
+            var r = lyr.sourceRectAtTime(F(Math.min(inF + 1, outF - 1)), false);
+            tr(lyr, "Anchor Point").setValue([r.left + r.width / 2.0, r.top + r.height / 2.0]);
+        } catch (e) {}
+        tr(lyr, "Position").setValue(posXY);
+        if (inF !== undefined) lyr.inPoint = F(inF);
+        if (outF !== undefined) lyr.outPoint = F(outF);
+        return lyr;
+    }
+
+    // Rock-steady archival paper backdrop (ZERO dizzy random jitter!)
+    function steadyPaper(comp, paperFtg, durFrames, isDark) {
+        var l = fitImage(comp, paperFtg, 1360, mid, 0, durFrames, "SteadyPaper");
+        zoom(l, [0, 103.0, durFrames, 105.0], 0, 0);
+        pan(l, [0, mid, durFrames, [mid[0] - 4, mid[1] - 6]], 0, 0);
+        if (isDark) { addTint(l, "#151416", "#646364", 50); addExposure(l, -0.20); }
+        return l;
+    }
+
+    // Radial Peripheral Lens Blur + Optical Vignette (Sharp center, creamy blurred edges!)
+    function addPeripheralVignetteBlur(mainComp, inF, outF, blurPx, vignetteEV) {
+        var pBlurAdj = addAdj(mainComp, "Global_Peripheral_Lens_Blur", inF, outF);
+        addGaussBlur(pBlurAdj, blurPx === undefined ? 22 : blurPx);
+        addOvalMask(pBlurAdj, W / 2, H / 2, 345, 550, true, [245, 290]);
+
+        var pVigAdj = addAdj(mainComp, "Global_Optical_Vignette", inF, outF);
+        addExposure(pVigAdj, vignetteEV === undefined ? -0.50 : vignetteEV);
+        addOvalMask(pVigAdj, W / 2, H / 2, 370, 600, true, [285, 340]);
+        return { blurLayer: pBlurAdj, vigLayer: pVigAdj };
+    }
+
+    // Large-wavelength structural impact turbulence (exact property indices 2, 3, 5, 6 - never 4!)
+    function addImpactTurbulence(comp, targetPlate, hitFrame, impactXY) {
+        addTile(targetPlate, 135, 152);
+        var ct = targetPlate.property("ADBE Effect Parade").addProperty("ADBE Turbulent Displace");
+        try {
+            frameK(ct.property(2), [hitFrame - 1, 0, hitFrame + 1, 24, hitFrame + 4, 15, hitFrame + 8, 6, hitFrame + 14, 0], 74);
+            ct.property(3).setValue(175);
+            ct.property(5).setValue(1.5);
+            ct.property(6).expression = "posterizeTime(15); time * 320;";
+        } catch (e) {}
+
+        var adj = addAdj(comp, "Impact_Turbulence_Shockwave", hitFrame - 1, hitFrame + 20);
+        addTile(adj);
+        var ix = impactXY ? impactXY[0] : W / 2;
+        var iy = impactXY ? impactXY[1] : H / 2;
+        addOvalMask(adj, ix, iy, 290, 350, false, [135, 135]);
+        var it = adj.property("ADBE Effect Parade").addProperty("ADBE Turbulent Displace");
+        try {
+            frameK(it.property(2), [hitFrame - 1, 0, hitFrame + 1, 18, hitFrame + 5, 10, hitFrame + 12, 3, hitFrame + 19, 0], 74);
+            it.property(3).setValue(145);
+            it.property(5).setValue(1.4);
+            it.property(6).expression = "posterizeTime(15); time * 360;";
+        } catch (e) {}
+        return adj;
+    }
+
+    // Galway Slit-Mask Pure-Vertical Polarity Word (with optional halftone shadow + rough ink brush)
+    function addGalwayPolarityWord(comp, textStr, inF, outF, targetW, fontName, isDarkBg, halftoneDotsFtg, holdFlip, addUnderline) {
+        var riseEnd = Math.min(outF - 1, inF + 6);
+        var fadeEnd = Math.min(outF - 1, inF + 3);
+        if (!isDarkBg && halftoneDotsFtg) {
+            var shTxt = addTextLayer(comp, textStr + "_ShMatte", textStr, fontName, 120, "#000000", -8, C, [548, 972], inF, outF);
+            var rb = shTxt.sourceRectAtTime(F(Math.min(inF + 1, outF - 1)), false);
+            if (rb.width > 0 && rb.height > 0) tr(shTxt, "Scale").setValue([100 * targetW / rb.width, 100 * 74 / rb.height]);
+            blur(shTxt, 4.0);
+            if (!holdFlip) {
+                setGalwayExpoOut(tr(shTxt, "Position"), F(inF), F(riseEnd), [548, 1054], [548, 972]);
+                setKeys(tr(shTxt, "Opacity"), [F(inF), F(fadeEnd)], [0, 100], 72, 72);
+            }
+            var htSh = fitImage(comp, halftoneDotsFtg, W, mid, inF, outF, textStr + "_HalftoneShadow");
+            htSh.blendingMode = BlendingMode.MULTIPLY;
+            crop(htSh, [[0, 900], [W, 900], [W, 1018], [0, 1018]], 5);
+            alpha(htSh, 64);
+            htSh.setTrackMatte(shTxt, TrackMatteType.ALPHA);
+        }
+        var slitMatte = makeRectShape(comp, textStr + "_BaselineMatte", W, 110, 0, "#F4F3F0", [540, 954], inF, outF);
+        var tL = addTextLayer(comp, textStr, textStr, fontName, 120, isDarkBg ? "#FFF22F" : "#14120D", -8, C, [540, 960], inF, outF);
+        var r2 = tL.sourceRectAtTime(F(Math.min(inF + 1, outF - 1)), false);
+        if (r2.width > 0 && r2.height > 0) tr(tL, "Scale").setValue([100 * targetW / r2.width, 100 * 74 / r2.height]);
+        tL.motionBlur = false;
+        tL.setTrackMatte(slitMatte, TrackMatteType.ALPHA);
+        if (!holdFlip) {
+            setGalwayExpoOut(tr(tL, "Position"), F(inF), F(riseEnd), [540, 1044], [540, 960]);
+            setKeys(tr(tL, "Opacity"), [F(inF), F(fadeEnd)], [0, 100], 72, 72);
+        }
+        if (isDarkBg) addGlow(tL, 0.46, 26, 0.72);
+        else addDropShadow(tL, 140, 150, 10, 14);
+
+        if (addUnderline) {
+            var uPts = [];
+            for (var ui = 0; ui <= 24; ui++) {
+                var ut = ui / 24.0;
+                uPts.push([540 - targetW * 0.52 + ut * targetW * 1.04, 1012 + Math.sin(ut * Math.PI) * -4.0 + Math.sin(ut * 12) * 1.4]);
+            }
+            var uObj = makeStrokePath(comp, textStr + "_Brush", uPts, false, isDarkBg ? "#FFF22F" : "#14120D", 7, inF + 3, outF);
+            setGalwayExpoOut(uObj.trimEnd, F(inF + 3), F(Math.min(outF - 1, inF + 12)), 0, 100);
+            try {
+                var re = uObj.layer.property("ADBE Effect Parade").addProperty("ADBE Roughen Edges");
+                re.property("ADBE Roughen Edges-0003").setValue(2.2);
+                re.property("ADBE Roughen Edges-0006").setValue(24);
+            } catch (e) {}
+        }
+        return tL;
+    }
+
+    // Exact screen-space portal polygon transform for zero-jump scene handoff
+    function screenSpacePortal(localVerts, camPosXY, camAnchorXY, camScalePct) {
+        var s = camScalePct / 100.0;
+        var out = [];
+        for (var i = 0; i < localVerts.length; i++) {
+            out.push([
+                Math.round(camPosXY[0] + (localVerts[i][0] - camAnchorXY[0]) * s),
+                Math.round(camPosXY[1] + (localVerts[i][1] - camAnchorXY[1]) * s)
+            ]);
+        }
+        return out;
+    }
+
+    return {
+        stats: stats, F: F, rgb: rgb, tr: tr,
+        smoothKeys: smoothKeys, setKeys: setKeys, setGalwayExpoOut: setGalwayExpoOut,
+        frameK: frameK, track: track, pan: pan, zoom: zoom, alpha: alpha, rot: rot, size: size,
+        point: point, bind: bind, makeNull: makeNull, rig: rig, addComp: addComp,
+        placePrecomp: placePrecomp, fitImage: fitImage, addAdj: addAdj,
+        addTile: addTile, addDirBlur: addDirBlur, direct: direct,
+        addGaussBlur: addGaussBlur, blur: blur, addExposure: addExposure,
+        addGlow: addGlow, addDropShadow: addDropShadow, addTint: addTint,
+        addPosterize: addPosterize, addOvalMask: addOvalMask, crop: crop,
+        makeRectShape: makeRectShape, makeStrokePath: makeStrokePath, addTextLayer: addTextLayer,
+        steadyPaper: steadyPaper, addPeripheralVignetteBlur: addPeripheralVignetteBlur,
+        addImpactTurbulence: addImpactTurbulence, addGalwayPolarityWord: addGalwayPolarityWord,
+        screenSpacePortal: screenSpacePortal
+    };
+}
