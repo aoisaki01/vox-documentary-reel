@@ -26,8 +26,9 @@ Agent skill for producing studio-grade **`9:16` (`1080x1920`) Vox / EarnEdits ve
    - **Real Esri World Imagery Satellite Maps & Aerial PiPs** (`scripts/fetch_esri_satellite_map.py`)
    - **Photorealistic Cutouts, VFX & Tip-Locked Marker Hands** (`scripts/process_cutouts_and_vfx.py`)
    - **12 Rock-Steady Editorial Substrates** (`scripts/generate_editorial_textures.py`) — light/dark/yellow paper, 45° halftones, dry brush, CRT aperture grille, `6px` radial dot-matrix, blueprint & dark grids, ribbed woven denim, and emerald baize.
-4. **Cinema-Grade Headless AE 2024 Motion Engine (`scripts/ae_motion_lib.jsxinc` v2.0):**
-   - `100%` smooth Easy Ease In/Out (`linear_keys = 0`), radial peripheral lens blur vignette, large-wavelength impact turbulence, Galway slit-mask polarity type, plus **12 new drop-in ES3 helpers** (`addSelectiveColorRamp`, `addWaveWarpVanish`, `addRgbSplitFlash`, `addCurvedArcWipe`, `addDripMatteWipe`, `addPageTurnReveal`, `addCometBorderGlow`, `addMultiplyHighlighter`, `addDownwardHalftonePlume`, `addGhostBoxTextWipe`, `addFrostedGlassPill`, `addCrtHueRampStrobe`).
+4. **Cinema-Grade Headless AE 2024 2D + True 3D Camera Motion Engine (`scripts/ae_motion_lib.jsxinc` v2.1):**
+   - **True 6-DOF 3D Camera Suite:** One-Node `Cam3D` + 2-tier `Cam_Drift_3D → Cam_Rig_3D` rig (`make3DCamRig`, `set3D` auto-scale Z-parallax, `camOrbit3D` dolly/pitch/yaw/Dutch-roll, `camHandheld3D` organic breathing, `add3DCardFlip`, `camRackFocus3D` optical DOF). Enables 3D satellite drone flyovers, 3D tabletop pitch-downs, multi-plane Z-parallax orbits, 3D flipping archival prints, and 3D crane pull-backs!
+   - `100%` smooth Easy Ease In/Out (`linear_keys = 0`), radial peripheral lens blur vignette, large-wavelength impact turbulence, Galway slit-mask polarity type, plus **12 drop-in v2 ES3 helpers** (`addSelectiveColorRamp`, `addWaveWarpVanish`, `addRgbSplitFlash`, `addCurvedArcWipe`, `addDripMatteWipe`, `addPageTurnReveal`, `addCometBorderGlow`, `addMultiplyHighlighter`, `addDownwardHalftonePlume`, `addGhostBoxTextWipe`, `addFrostedGlassPill`, `addCrtHueRampStrobe`).
 
 ## Install
 

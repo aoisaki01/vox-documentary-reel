@@ -18,7 +18,18 @@ Never leave AE keyframes linear or at weak default `33%` ease. Every animation u
 
 ### Rig Separation Rule (Never Fight Camera & Drift!)
 Separate continuous micro-drift or impact jolts from main camera keyframes using a 2-tier Null parent chain:
-- `Impact_Or_Drift_Null` (parent, `Anchor=[540,960], Position=[540,960]`) → `Camera_Rig` (child, keyed with `pan`/`zoom`/`rot`).
+- **2D Rig:** `Impact_Or_Drift_Null` (parent, `Anchor=[540,960], Position=[540,960]`) → `Camera_Rig` (child, keyed with `pan`/`zoom`/`rot`).
+- **True 3D Camera Rig (`make3DCamRig`, Preferred for Depth & Dynamic Camera Moves!):**
+  - `Cam3D_Drift` (`3D Null`, continuous breathing sway via `camHandheld3D`) → `Cam3D_Rig` (`3D Null`, keyed 6-DOF via `camOrbit3D`) → **One-Node `Cam3D`** (`addCamera`, `autoOrient = NO_AUTO_ORIENT`, `Zoom = 1200`, `Position = [540, 960, -1200]` so `Z = 0` renders at exact `100%` scale!).
+  - **Real Multi-Plane Z-Parallax:** Place BG walls at `Z = +200..+320` (use `set3D(lyr, +260, ..., 1200)` to auto-compensate scale!), Hero subject at `Z = 0`, Floating Titles/Cards at `Z = -120..-200`, and Blurred Foreground Occlusion silhouettes at `Z = -280..-380`.
+  - **6 Dynamic 3D Camera Archetypes (Rotate Across Every Reel!):**
+    1. **3D Drone Terrain / Map Flyover:** Tilt Esri satellite map or blueprint grid (`X-Rot = -26°..-36°`), fly `Cam3D` low across cities with synchronized Pitch (`X`), Bank (`Z-Roll ±8°`), and Z-altitude sweeps!
+    2. **3D Tabletop Pitch-Down Sweep:** Start high angled over a flat baize/mahogany evidence table (`X-Rot = +16°`, `Z = +120`), swoop down into a tight low-angle close-up (`X-Rot = -8°`, `Z = -320`, `Y-Rot` orbit) over highlighted documents.
+    3. **3D Multi-Plane Parallax Orbit:** Orbit `Y-Rot (-10° → +10°)` + Dolly `Z (0 → -220)` + gentle Dutch Roll (`Z-Roll ±4°`) across 3 separated Z planes (BG + Hero + Foreground Title/Silhouette) — creates unmistakable cinema depth!
+    4. **3D Card / Print Swing-Drop (`add3DCardFlip`):** Archival photos, newspapers, and PiPs flip/swing into frame along `X-Rot` (`35° → -4°`) and `Y-Rot` (`-35° → +6°`) with Galway `ExpoOut` (`12/92`).
+    5. **3D Optical Rack-Focus (`enableDOF = true` + `camRackFocus3D`):** Real shallow camera DOF (`Aperture = 50–85px`) pulling focus smoothly from a foreground document (`Focus = 980`) to a background hero (`Focus = 1380`).
+    6. **3D Crane Pull-Back & Orbit Outro:** Start tight on a vintage CRT screen (`Z = -380`, `Y-Rot +9°`, `X-Rot -8°`) and glide smoothly back into a centered full-desk reveal while a frosted-glass pill hovers closer in foreground Z-space (`Z = -210`).
+  - **CRITICAL AE 3D Rule:** Always place 2D Adjustment Layers (`direct()`, `addAdj()`) strictly at the **TOP** of each scene precomp (above all 3D layers & `Cam3D`) — placing a 2D adjustment layer *between* 3D layers breaks AE Classic 3D camera rendering!
 
 ---
 

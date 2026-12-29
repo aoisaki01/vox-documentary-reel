@@ -12,11 +12,13 @@ Synthesized from full forensic frame-by-frame dissections & contact-sheet audits
 
 ## Mandatory Scene Diversity Contract (Anti-Repetition Law)
 
-Never build every reel with the same 5 templates! For every `30–50s` reel (`10–14` scenes):
+Never build every reel with the same 5 templates or flat 2D pans! For every `30–50s` reel (`10–14` scenes):
 1. Pick archetypes from **at least 3–4 distinct Visual Worlds** below (zero back-to-back duplicate archetypes).
 2. Alternate **surface polarity** (dark atmospheric ↔ bright archival paper ↔ saturated color/yellow/blue/crimson ↔ textured wood/baize/denim) on **`>= 70%` of cuts**.
 3. Rotate **at least 3–4 distinct Transition Mechanics** from Section 2 (never WhipOut on every cut!).
-4. Match **Cadence Flavor** (Section 3) and **Color Palette** (Section 4) to the subject genre.
+4. Use **TRUE 3D Cameras (`make3DCamRig`, `camOrbit3D`, `set3D`, `add3DCardFlip`) on at least `60–75%` of scenes** — combining 3D multi-plane Z-parallax (`BG +260 / Hero 0 / FG -180`), 3D tilted terrain/tabletop flyovers, 3D card flips, Dutch-roll dolly orbits, and crane pull-backs!
+5. Match **Cadence Flavor** (Section 3) and **Color Palette** (Section 4) to the subject genre.
+6. **Precomp Overlap Rule for Arc/Drip Transitions:** When using `addCurvedArcWipe` or `addDripMatteWipe` over a cut (`8–10f`), always make the outgoing scene precomp **`+10f` longer** so the incoming matte wipes directly over the live moving outgoing scene (zero dark comp gap!).
 
 ---
 

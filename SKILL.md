@@ -11,7 +11,7 @@ description: >-
   and 100% Easy Ease In/Out After Effects builds (<20 MB NVENC master).
 ---
 
-# Vox Documentary Reel (v2.0 — 6-Reel Visual Universe + Block Hammer ID Voice Engine)
+# Vox Documentary Reel (v2.1 — True 6-DOF 3D Camera Engine + 6-Reel Visual Universe + Block Hammer ID Voice Engine)
 
 Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary-collage reels (`< 20 MB`) end-to-end without opening the After Effects GUI. Distilled from forensic pixel & audio-stem audits of **6 EarnEdits / Vox vertical reels** (`DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`), **7 headless AE 2024 build iterations** (`rev01`–`rev07`), and **25+ Block Hammer ID voice-over productions**.
 
@@ -29,7 +29,7 @@ Reusable scripts inside `./scripts/`:
 - `scripts/generate_editorial_textures.py` — 12 steady substrates: light/dark/yellow paper, 45° halftones, dry brush, CRT aperture grille, `6px` radial dot-matrix, royal-blue/dark blueprint grids, ribbed woven denim, emerald baize
 - `scripts/fetch_esri_satellite_map.py` — stitches real Esri World Imagery satellite mosaics for any lon/lat bbox + labeled city `coords.json` + aerial PiP crops
 - `scripts/process_cutouts_and_vfx.py` — green-screen chroma key + despill, black-bg fireball clean, white-bg smoke RGBA, torn-paper B&W stickers, 2×2 white-outlined sticker slicer, yellow marker tip-anchor JSON detector
-- `scripts/ae_motion_lib.jsxinc` — pure-ASCII ES3 ExtendScript v2.0 motion library (`smoothKeys` 0-linear, `setGalwayExpoOut`, `addPeripheralVignetteBlur`, `addImpactTurbulence`, `addGalwayPolarityWord`, `screenSpacePortal`, plus 12 v2 helpers: `addSelectiveColorRamp`, `addWaveWarpVanish`, `addRgbSplitFlash`, `addCurvedArcWipe`, `addDripMatteWipe`, `addPageTurnReveal`, `addCometBorderGlow`, `addMultiplyHighlighter`, `addDownwardHalftonePlume`, `addGhostBoxTextWipe`, `addFrostedGlassPill`, `addCrtHueRampStrobe`)
+- `scripts/ae_motion_lib.jsxinc` — pure-ASCII ES3 ExtendScript v2.1 2D + **True 3D Camera** motion engine (`smoothKeys` 0-linear, `setGalwayExpoOut`, `addPeripheralVignetteBlur`, `addImpactTurbulence`, `addGalwayPolarityWord`, `screenSpacePortal`, 12 v2 variation helpers, plus **6-DOF 3D Camera Suite**: `make3DCamRig`, `set3D`, `camOrbit3D`, `camHandheld3D`, `add3DCardFlip`, `camRackFocus3D`)
 - `scripts/audit_vertical_reel.py` — full `1080x1920` decoded pixel audit (`ffprobe`, `volumedetect`, dark/flat/frozen check, 6 vertical QA sheets + 8-frame motion strips)
 
 ---
@@ -59,6 +59,7 @@ Generate every visual plate using the strict 4-path hierarchy in [Asset Generati
    - **100% Smooth Easy Ease Speed Graphs:** Route every non-HOLD keyframe through `smoothKeys()` / `setGalwayExpoOut()` (`68–92%` Easy Ease on stops, `52%` continuous flow on pass-throughs, **`linear_keys = 0`**).
    - **Genre-Matched Editorial Cadence Inside `30 fps CFR`:** Apply `ADBE Posterize Time` (`15 fps` archival default, `18 fps` true-crime noir, `10–12 fps` collage/chalkboard, or native `30 fps` high-velocity UI whips) *after* precomps render smooth `172°` shutter motion blur.
    - **Radial Peripheral Lens Blur Vignette:** Stack `Global_Peripheral_Lens_Blur` (`Gaussian Blur 15–24px`, inverted 4-point Bezier oval mask, feather `[245, 290]`) + `Global_Optical_Vignette` (`Exposure -0.28..-0.55 EV`) over documentary scenes so the focal center stays tack-sharp while perimeter margins melt smoothly.
+   - **True 3D Cameras & Multi-Plane Dynamic Movement (`>= 60%` of scenes):** Use `make3DCamRig()` (One-Node `Cam3D`, `Zoom=1200`) + `set3D()` (`BG Z=+240`, `Hero Z=0`, `FG Titles/Occlusion Z=-180..-320`) + `camOrbit3D()` / `camHandheld3D()` / `add3DCardFlip()` for 3D terrain flyovers, tabletop pitch-downs, orbital parallax pushes, Dutch-roll whips, 3D card flips, and crane pull-backs (never flat 2D zooms on every scene!). Keep 2D adjustment layers strictly at top of 3D comps, and pad outgoing precomps by `+10f` before curved-arc / drip transitions.
    - **Crafted Typography & Impact Optics:** Rotate Galway slit-mask vertical polarity type, downward-only `+Y` halftone cast plumes, dual-layer ghost-to-black wipes, `MULTIPLY` document highlighters, and large-wavelength structural impact turbulence (`Size 145–175`, `Amount 18–24`).
 3. Validate pure ASCII + `new Function(src)` in Node, then compile headlessly via `AfterFX.com -noui -m -s "$.evalFile('<posix_path>');"`.
 - **Done when:** Build log prints `linear_keys=0` and `DONE totalErrors=0`, and `.aep` is saved cleanly.

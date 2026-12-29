@@ -687,6 +687,117 @@ function createVoxMotionLib(W, H, FPS) {
         }
     }
 
+    // === v2.1 TRUE 3D CAMERA & DYNAMIC 6-DOF MOVEMENT ENGINE ===
+
+    // 13. One-Node 3D Cinema Camera + 2-Tier 3D Null Rig (Cam_Drift_3D -> Cam_Rig_3D -> Cam3D)
+    // Zoom=1200 & Cam Z=-1200 => layers at Z=0 render at exact 100% scale!
+    // Auto-orient disabled (One-Node) so Cam_Rig_3D X/Y/Z rotation orbits cleanly without gimbal fights.
+    function make3DCamRig(comp, prefix, zoomPx, enableDOF, aperturePx, focusDist) {
+        var zPx = zoomPx || 1200;
+        var pfx = prefix || "Cam3D";
+        var durF = Math.round(comp.duration * FPS);
+
+        // Anchor === Position === [W/2, H/2, 0] ensures 1:1 comp-space coordinates in child rigs
+        // AND rotates X/Y/Z cleanly around the exact comp center [540, 960, 0]!
+        var drift = makeNull(comp, pfx + "_Drift", true, 0, durF);
+        tr(drift, "Anchor Point").setValue([W / 2.0, H / 2.0, 0]);
+        tr(drift, "Position").setValue([W / 2.0, H / 2.0, 0]);
+
+        var rigN = makeNull(comp, pfx + "_Rig", true, 0, durF);
+        tr(rigN, "Anchor Point").setValue([W / 2.0, H / 2.0, 0]);
+        tr(rigN, "Position").setValue([W / 2.0, H / 2.0, 0]);
+        rigN.setParentWithJump(drift);
+
+        var cam = comp.layers.addCamera(pfx, [W / 2.0, H / 2.0]);
+        cam.autoOrient = AutoOrientType.NO_AUTO_ORIENT;
+        var opts = cam.property("ADBE Camera Options Group");
+        try {
+            opts.property("ADBE Camera Zoom").setValue(zPx);
+            if (enableDOF) {
+                opts.property("ADBE Camera Depth of Field").setValue(1);
+                opts.property("ADBE Camera Focus Distance").setValue(focusDist || zPx);
+                opts.property("ADBE Camera Aperture").setValue(aperturePx || 55);
+                opts.property("ADBE Camera Blur Level").setValue(100);
+            } else {
+                opts.property("ADBE Camera Depth of Field").setValue(0);
+            }
+        } catch (e) {}
+        tr(cam, "Position").setValue([W / 2.0, H / 2.0, -zPx]);
+        cam.setParentWithJump(rigN);
+        return { drift: drift, rig: rigN, cam: cam, zoom: zPx };
+    }
+
+    // 13b. 3D Group Pivot Null (Anchor === Position === pivotXYZ so setParentWithJump keeps 1:1 comp coordinates!)
+    function make3DGroup(comp, name, pivotXYZ, inF, outF) {
+        var n = makeNull(comp, name, true, inF, outF);
+        tr(n, "Anchor Point").setValue(pivotXYZ);
+        tr(n, "Position").setValue(pivotXYZ);
+        return n;
+    }
+
+    // 14. Promote Layer to 3D with Optional Z-Depth Perspective Scale Compensation
+    // Keeps BG plates at Z=+260 or FG cards at Z=-180 cleanly framed without manual math!
+    function set3D(layer, zPos, xRot, yRot, zRot, autoCompZoom) {
+        layer.threeDLayer = true;
+        var curP = tr(layer, "Position").value;
+        tr(layer, "Position").setValue([curP[0], curP[1], zPos || 0]);
+        if (xRot !== undefined && xRot !== null) tr(layer, "Rotate X").setValue(xRot);
+        if (yRot !== undefined && yRot !== null) tr(layer, "Rotate Y").setValue(yRot);
+        if (zRot !== undefined && zRot !== null) tr(layer, "Rotate Z").setValue(zRot);
+        if (autoCompZoom && zPos) {
+            var mult = (autoCompZoom + zPos) / autoCompZoom;
+            if (mult > 0.15) {
+                var cs = tr(layer, "Scale").value;
+                tr(layer, "Scale").setValue([cs[0] * mult, cs[1] * mult, cs.length > 2 ? cs[2] * mult : 100]);
+            }
+        }
+        return layer;
+    }
+
+    // 15. Dynamic 6-DOF 3D Camera Choreography (Position XYZ + Pitch X + Orbit Y + Dutch Roll Z)
+    // Pass [frame0, val0, frame1, val1, ...] arrays for any axis; null/undefined leaves axis static.
+    function camOrbit3D(rig3D, posKeys, xRotKeys, yRotKeys, zRotKeys, openIn, openOut) {
+        var rL = rig3D.rig ? rig3D.rig : rig3D;
+        if (posKeys && posKeys.length >= 4) track(tr(rL, "Position"), posKeys, openIn, openOut);
+        if (xRotKeys && xRotKeys.length >= 4) track(tr(rL, "Rotate X"), xRotKeys, openIn, openOut);
+        if (yRotKeys && yRotKeys.length >= 4) track(tr(rL, "Rotate Y"), yRotKeys, openIn, openOut);
+        if (zRotKeys && zRotKeys.length >= 4) track(tr(rL, "Rotate Z"), zRotKeys, openIn, openOut);
+    }
+
+    // 16. Continuous Organic 3D Handheld Breathing & Sway on Drift Null (Never Fights Cam_Rig!)
+    function camHandheld3D(rig3D, ampXY, ampZ, ampRot, fpsStep) {
+        var dL = rig3D.drift ? rig3D.drift : rig3D;
+        var xy = (ampXY === undefined) ? 10 : ampXY;
+        var az = (ampZ === undefined) ? 18 : ampZ;
+        var ar = (ampRot === undefined) ? 0.85 : ampRot;
+        var pfx = (fpsStep && fpsStep > 0) ? ("posterizeTime(" + fpsStep + "); ") : "";
+        tr(dL, "Position").expression =
+            pfx + "var t=time; [value[0]+Math.sin(t*0.85)*" + xy + ", value[1]+Math.cos(t*0.65)*" + (xy * 0.7) + ", value[2]+Math.sin(t*0.5)*" + az + "];";
+        tr(dL, "Rotate Z").expression =
+            pfx + "value + Math.sin(time*0.72)*" + ar + ";";
+        tr(dL, "Rotate Y").expression =
+            pfx + "value + Math.cos(time*0.58)*" + (ar * 1.35) + ";";
+    }
+
+    // 17. Snappy 3D Card / Document / Print Flip Entrance (Galway ExpoOut X/Y/Z swing!)
+    function add3DCardFlip(layer, startF, endF, fromPos3D, toPos3D, fromX, toX, fromY, toY, fromZ, toZ) {
+        layer.threeDLayer = true;
+        if (fromPos3D && toPos3D) setGalwayExpoOut(tr(layer, "Position"), F(startF), F(endF), fromPos3D, toPos3D);
+        if (fromX !== undefined && toX !== undefined) setGalwayExpoOut(tr(layer, "Rotate X"), F(startF), F(endF), fromX, toX);
+        if (fromY !== undefined && toY !== undefined) setGalwayExpoOut(tr(layer, "Rotate Y"), F(startF), F(endF), fromY, toY);
+        if (fromZ !== undefined && toZ !== undefined) setGalwayExpoOut(tr(layer, "Rotate Z"), F(startF), F(endF), fromZ, toZ);
+        return layer;
+    }
+
+    // 18. 3D Camera Rack-Focus Helper (Animates Optical Focus Distance Between Z Planes!)
+    function camRackFocus3D(rig3D, focusKeys, easeInf) {
+        var cL = rig3D.cam ? rig3D.cam : rig3D;
+        try {
+            var fd = cL.property("ADBE Camera Options Group").property("ADBE Camera Focus Distance");
+            frameK(fd, focusKeys, easeInf || 74);
+        } catch (e) {}
+    }
+
     return {
         stats: stats, F: F, rgb: rgb, tr: tr,
         smoothKeys: smoothKeys, setKeys: setKeys, setGalwayExpoOut: setGalwayExpoOut,
@@ -706,6 +817,8 @@ function createVoxMotionLib(W, H, FPS) {
         addDripMatteWipe: addDripMatteWipe, addPageTurnReveal: addPageTurnReveal,
         addCometBorderGlow: addCometBorderGlow, addMultiplyHighlighter: addMultiplyHighlighter,
         addDownwardHalftonePlume: addDownwardHalftonePlume, addGhostBoxTextWipe: addGhostBoxTextWipe,
-        addFrostedGlassPill: addFrostedGlassPill, addCrtHueRampStrobe: addCrtHueRampStrobe
+        addFrostedGlassPill: addFrostedGlassPill, addCrtHueRampStrobe: addCrtHueRampStrobe,
+        make3DCamRig: make3DCamRig, make3DGroup: make3DGroup, set3D: set3D, camOrbit3D: camOrbit3D,
+        camHandheld3D: camHandheld3D, add3DCardFlip: add3DCardFlip, camRackFocus3D: camRackFocus3D
     };
 }
