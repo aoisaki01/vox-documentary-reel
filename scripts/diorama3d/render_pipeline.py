@@ -19,7 +19,7 @@ from pathlib import Path
 
 ENGINE_DIR = Path(__file__).resolve().parent
 
-# Recognizes ALL 8-reference editorial primitives in lens.py + raw shader kind IDs!
+# Recognizes ALL 11-reference editorial primitives in lens.py + raw shader kind IDs!
 LENS_PRIMITIVE_NAMES = {
     "blur_scramble_title", "yellow_tag_wipe", "red_pen_oval", "leader_callout",
     "feathered_plane", "arc_wipe_card", "curved_paper_draw", "ribbon_pill",
@@ -27,12 +27,21 @@ LENS_PRIMITIVE_NAMES = {
     "galway_slit_word", "ghost_box_wipe", "downward_plume_word",
     "selective_color_layer", "rim_lit_layer3d", "drip_wipe_card",
     "wave_warp_card", "rgb_split_burst", "blur_wipe_pill", "map_world_pt",
+    # v5.1 @earn.edits story-3D, smoke, practical lighting & custom typography helpers:
+    "smoke_part_open", "smoke_drift_layer", "pendulum_hang", "roaming_spotlight",
+    "museum_spotlight", "flashbulb_orbs", "loupe_callout", "glass_glare_sweep",
+    "tape_callout_badge", "underline_type_reveal", "block_caret_type",
+    "focus_snap_word", "retro_wave_bg", "portal_frame_bloom",
 }
-EDITORIAL_KIND_IDS = {12, 14, 15, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46}
+EDITORIAL_KIND_IDS = {
+    12, 14, 15, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
+    38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51,
+}
 TYPO_PRIMITIVES = {
     "blur_scramble_title", "ribbon_pill", "slam_lockup", "flat_pop_word",
     "retro_card_pop", "typing_pill", "yellow_tag_wipe", "galway_slit_word",
     "ghost_box_wipe", "downward_plume_word", "blur_wipe_pill", "leader_callout",
+    "tape_callout_badge", "underline_type_reveal", "block_caret_type", "focus_snap_word",
 }
 BANNED_SLOP_STRINGS = ("ILUSTRASI", "FANDATION", "The Financial Post")
 

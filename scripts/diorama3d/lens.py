@@ -385,3 +385,170 @@ def blur_wipe_pill(m, label, w, h, f, start_f, col=crimson, tc=white, dur=14., a
   text_fit(m @ T(0., .01, .10), label, h * .58, max_w=w * .84, c=tc, font='pill', a=tu * alpha, shadow=.28, kind_id=24)
   bar_x = (-0.42 + 0.86 * tu) * w
   glow(m @ T(bar_x, 0., .14), 0.26, h * 0.95, 'ffffff', (1.0 - tu) * 0.72 * alpha)
+
+
+# =====================================================================
+# v5.1 @EARN.EDITS STORY-DRIVEN 3D, SMOKE, PRACTICAL LIGHTING & CUSTOM TEXT
+# (Synthesized frame-by-frame from Dd08TpPONpx, DhXx, DhDG, Dgm, DYUR, DezENZ!)
+# =====================================================================
+def smoke_part_open(f, start_f, end_f, col='eceae6', alpha=1.0):
+ """Dd08TpPONpx f0000-0021 & DhDGyiqSMKD f0000-0012 volumetric cloud veil parting upward/outward!"""
+ if f > end_f + 4 or alpha <= .003: return
+ u = ease(f, start_f, end_f)
+ a = (1.0 - sm(u, 0.62, 1.0)) * alpha
+ if a <= .003: return
+ # Upper billowing bank lifting up-right + lower counter-drifting veil
+ A['strength'].value = 0.05 + 0.70 * u
+ A['focus'].value = 1.4
+ A['bw'].value = 0.65
+ card(T(0.45 * u, 0.8 + 3.6 * u, 2.35) @ S(1.0 + 0.35 * u), 7.8, 12.2, '', col, 47, a * 0.96)
+ card(T(-0.65 * u, -0.6 + 2.2 * u, 2.10) @ S(1.0 + 0.45 * u), 8.2, 11.4, '', col, 47, a * 0.82)
+ A['strength'].value = 0.; A['focus'].value = 3.0; A['bw'].value = 0.
+
+def smoke_drift_layer(z_plane, f, y_bias=0.0, speed=1.0, density=0.62, col='d8d6d2', alpha=1.0):
+ """Dd08TpPONpx WWII f0290-0360 multi-depth ambient drifting smoke (place BG & FG to sandwich 3D planes!)."""
+ if alpha <= .003: return
+ persp = max(0.20, (9.0 - z_plane) / 9.0)
+ A['strength'].value = max(0.05, 1.0 - float(density))
+ A['focus'].value = float(speed)
+ A['bw'].value = 0.35
+ card(T(0.0, y_bias, z_plane), 6.8 * persp, 6.2 * persp, '', col, 47, alpha)
+ A['strength'].value = 0.; A['focus'].value = 3.0; A['bw'].value = 0.
+
+def pendulum_hang(m_anchor, f, start_f, init_deg=-28.0, damp=0.068, freq=0.22):
+ """Dd08TpPONpx f0181-0270 & DYURMKHoayc physical top-nail pendulum swing transform!
+    Pass m_anchor positioned at the TOP nail/hook; attach frame offset below pivot."""
+ dt = max(0.0, float(f - start_f))
+ ang = float(init_deg) * exp(-damp * dt) * cos(freq * dt)
+ return m_anchor @ R(0., 0., ang)
+
+def roaming_spotlight(target_x, target_y, rz_deg=0.0, spread=0.46, col='a85224', alpha=0.86, z=-0.05):
+ """Dd08TpPONpx f0553-0604 sweeping flashlight/projector beam illuminating dark architectural grid!"""
+ if alpha <= .003: return
+ G.blend_func = gl.SRC_ALPHA, gl.ONE
+ A['focus'].value = float(spread)
+ A['strength'].value = 0.15
+ card(T(target_x, target_y, z) @ R(0., 0., rz_deg), 6.4, 9.2, '', col, 48, alpha)
+ A['focus'].value = 3.0; A['strength'].value = 0.
+ G.blend_func = gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA
+
+def museum_spotlight(x=0.0, y_top=4.6, w=5.8, h=8.8, col='cbe8f5', alpha=0.42, z=0.65):
+ """Dd08TpPONpx f0975-1015 dramatic converging overhead museum spotlight cone!"""
+ if alpha <= .003: return
+ G.blend_func = gl.SRC_ALPHA, gl.ONE
+ A['focus'].value = 0.44
+ A['strength'].value = 0.96
+ card(T(x, y_top - h * 0.5, z), w, h, '', col, 48, alpha)
+ A['focus'].value = 3.0; A['strength'].value = 0.
+ G.blend_func = gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA
+
+def flashbulb_orbs(f, start_f, end_f, seed=7, alpha=1.0):
+ """Dd08TpPONpx f0995-1015 transient paparazzi camera flash-bulb bokeh flares around hero!"""
+ if f < start_f or f > end_f or alpha <= .003: return
+ rng = np.random.default_rng(seed)
+ for i in range(6):
+  hit = start_f + (end_f - start_f) * (i + 0.35) / 6.2
+  dt = abs(f - hit)
+  if dt < 6.5:
+   ox = float(rng.uniform(-1.95, 1.95))
+   oy = float(rng.uniform(-2.6, 2.6))
+   u = 1.0 - dt / 6.5
+   glow(T(ox, oy, 1.15), 1.35 * (0.6 + 0.6 * u), 1.35 * (0.6 + 0.6 * u), 'ffffff', (u * u) * 0.92 * alpha)
+
+def loupe_callout(src_xy, pill_xy, pill_w, pill_h, tex_zoom, f, start_f, col=crimson, alpha=1.0):
+ """Dd08TpPONpx f0798-0856 glowing red magnifying projection beam + floating frosted-glass loupe pill!"""
+ if f < start_f or alpha <= .003: return
+ u = dec4(f, start_f, start_f + 12)
+ sx, sy = src_xy; px, py = pill_xy
+ # 1. Glowing source capsule marker
+ glow(T(sx, sy, 0.32), 0.95 * u, 0.22 * u, col, 0.72 * u * alpha)
+ # 2. Translucent glowing trapezoid projection beam from source -> enlarged loupe pill
+ mid_x = 0.5 * (sx + px); mid_y = 0.5 * (sy + py)
+ bh = max(0.35, abs(sy - py))
+ G.blend_func = gl.SRC_ALPHA, gl.ONE
+ A['bw'].value = 0.0; A['focus'].value = 0.14; A['strength'].value = u
+ card(T(mid_x, mid_y, 0.36), pill_w * 0.96, bh, '', col, 49, 0.85 * alpha)
+ A['strength'].value = 0.; A['focus'].value = 3.0
+ G.blend_func = gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA
+ # 3. Enlarged floating glass loupe pill w/ clean capsule clip & soft red rim glow
+ glow(T(px, py, 0.38), pill_w * 1.25, pill_h * 1.95, col, 0.55 * u * alpha)
+ A['focus'].value = -0.5 + 1.4 * u
+ card(T(px, py, 0.44) @ S(0.25 + 0.75 * u), pill_w, pill_h, tex_zoom or '', 'ffffff' if tex_zoom else 'dfe4ec', 34, sm(u, 0., .35) * alpha)
+
+def glass_glare_sweep(m, w, h, f, start_f, end_f, alpha=0.55):
+ """Dd08TpPONpx f0645-0660 diagonal specular glass reflection gliding across framed artwork!"""
+ if f < start_f or f > end_f or alpha <= .003: return
+ u = ease(f, start_f, end_f)
+ G.blend_func = gl.SRC_ALPHA, gl.ONE
+ A['bw'].value = 1.0; A['strength'].value = u
+ card(m @ T(0., 0., 0.04), w, h, '', 'ffffff', 49, alpha)
+ A['bw'].value = 0.; A['strength'].value = 0.
+ G.blend_func = gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA
+
+def tape_callout_badge(m, label, f, start_f, col=lemon, ink_col=ink, h=0.22, alpha=1.0):
+ """Dd08TpPONpx f0150-0181 jagged yellow masking-tape name badge pinned onto a 3D subject cutout!"""
+ if f < start_f or alpha <= .003: return
+ u = dec4(f, start_f, start_f + 8)
+ w_est = max(1.15, len(label) * h * 0.62 + 0.48)
+ A['strength'].value = u
+ card(m @ T(0., 0., 0.02), w_est, h * 1.85, '', col, 35, 0.96 * alpha)
+ A['strength'].value = 0.
+ if u > 0.25:
+  text_fit(m @ T(0., 0.005, 0.05), label, h, max_w=w_est * 0.86, c=ink_col, font='heavy', a=sm(u, .25, .85) * alpha, shadow=0, kind_id=0)
+
+def underline_type_reveal(m, st, h, f, start_f, dur=14., col=white, line_col=crimson, face='oblique', max_w=3.8, alpha=1.0):
+ """Dd08TpPONpx f0080-0105 '1892' ghost-digit typewriter + shooting red underline bar!"""
+ if f < start_f or alpha <= .003: return
+ u = dec4(f, start_f, start_f + dur)
+ n_vis = max(1, int(round(u * len(st))))
+ sub = st[:n_vis]
+ # Faint blurred ghost of full string underneath while revealing
+ if u < 0.95:
+  A['rack'].value = 2.0
+  text_fit(m @ T(0., 0., -0.02), st, h, max_w=max_w, c=col, font=face, a=0.22 * (1.0 - u) * alpha, shadow=0, kind_id=0)
+  A['rack'].value = 0.
+ w_act, h_act = text_fit(m, sub, h, max_w=max_w, c=col, font=face, a=sm(u, 0., .20) * alpha, shadow=0.42, kind_id=24)
+ # Shooting glowing red underline bar
+ A['strength'].value = u
+ card(m @ T(0., -h_act * 0.68, 0.02), max(0.25, w_act * 1.05), max(0.055, h_act * 0.14), '', line_col, 35, 0.95 * alpha)
+ A['strength'].value = 0.
+
+def block_caret_type(m, st, h, f, start_f, cps=18., col=white, face='heavy', max_w=4.1, alpha=1.0):
+ """Dd08TpPONpx f0885-0930 cutting-mat typewriter with solid white leading cursor block!"""
+ if f < start_f or alpha <= .003: return
+ dt = (f - start_f) / 30.0
+ n = min(len(st), max(0, int(dt * cps)))
+ sub = st[:n]
+ w_act = 0.0
+ if sub:
+  w_act, _ = text_fit(m, sub, h, max_w=max_w, c=col, font=face, a=alpha, shadow=0.35, kind_id=0)
+ if n < len(st) or (int(dt * 4.0) % 2 == 0):
+  cx = w_act * 0.5 + h * 0.42 if sub else 0.0
+  card(m @ T(cx, 0., 0.02), h * 0.68, h * 0.92, '', col, 0, 0.92 * alpha)
+
+def focus_snap_word(m, st, h, c, f, start_f, face='italic', max_w=4.1, alpha=1.0):
+ """Dd08TpPONpx f0013-0060 3D-wall-anchored word snapping from bokeh blur into crisp focus!"""
+ if f < start_f or alpha <= .003: return
+ u = dec4(f, start_f, start_f + 8)
+ A['rack'].value = 2.4 * (1.0 - u)
+ text_fit(m @ S(1.0 + 0.14 * (1.0 - u)), st, h, max_w=max_w, c=c, font=face, a=sm(u, 0., .45) * alpha, shadow=0.52, kind_id=24)
+ A['rack'].value = 0.
+
+def retro_wave_bg(f, col='c4141c', freq=9.5, wobble=0.14, z=-3.6, alpha=1.0):
+ """DYURMKHoayc & DhSwpH1oXzC concentric pulsing optical-wave graphic background (kind=50)!"""
+ if alpha <= .003: return
+ persp = max(0.25, (9.0 - z) / 9.0) * 1.25
+ A['focus'].value = float(freq)
+ A['strength'].value = float(wobble)
+ card(T(0., 0., z), 5.6 * persp, 10.0 * persp, '', col, 50, alpha)
+ A['focus'].value = 3.0; A['strength'].value = 0.
+
+def portal_frame_bloom(m, w, h, hole=0.28, intensity=1.15, col='ffffff', alpha=1.0):
+ """Dd08TpPONpx f0280 Push-In & f1017 Reverse Pinhole glowing white rectangular backlight aura (kind=51)!"""
+ if alpha <= .003: return
+ G.blend_func = gl.SRC_ALPHA, gl.ONE
+ A['focus'].value = float(hole)
+ A['strength'].value = float(intensity)
+ card(m, w, h, '', col, 51, alpha)
+ A['focus'].value = 3.0; A['strength'].value = 0.
+ G.blend_func = gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA

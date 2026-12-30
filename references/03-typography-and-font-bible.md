@@ -34,7 +34,7 @@ Every reel MUST lock a cohesive **2–3 family typography system** (1 Hero Displ
 
 ---
 
-## 3. All 12 Kinetic Typography Choreographies (Rotate `>= 3–4` Distinct Ones Per Reel!)
+## 3. All 16 Kinetic Typography Choreographies (Rotate `>= 3–4` Distinct Ones Per Reel!)
 
 NEVER repeat a single generic fade-tilt `ink()` helper 36 times! Pick kinetic animations motivated by each beat's visual world (all built directly into `scripts/diorama3d/lens.py`!):
 
@@ -51,8 +51,34 @@ NEVER repeat a single generic fade-tilt `ink()` helper 36 times! Pick kinetic an
 | **9** | `galway_slit_word()` | `DhfXhSQuWc5 S07` | Pure vertical bottom-to-top rise (`dec4` `7f`, zero scale bounce!) paired with 1f yellow ↔ dark polarity flips |
 | **10** | `ghost_box_wipe()` | `DhIQx3QRPie S05` | Blurred light-gray ghost text swept L→R by crisp dark highlight box revealing sharp white words |
 | **11** | `downward_plume_word()` | `DhDGyiqSMKD S09` | Neon-yellow `#F6FF01` italic serif with **strictly downward (`+Y`) dotted halftone cast plume** (`kind=46`, zero top halo!) |
-| **12** | `typing_pill()` / Fixed-3D `italic` | `DffBJweOo9e`, `DgujeppoY3a`, `DhXxC38INW1` | Blinking-cursor `|` char-by-char typewriter (`8–12 cps`) OR glowing italic words pinned at fixed staggered 3D `(X, Y, Z)` coordinates while camera flies backward & un-rolls |
+| **12** | `typing_pill()` / Fixed-3D `italic` | `DffBJweOo9e`, `Dguj`, `Dd08` | Blinking-cursor `|` char-by-char typewriter (`8–12 cps`) OR glowing italic words pinned at fixed staggered 3D `(X, Y, Z)` coordinates while camera flies backward & un-rolls |
+| **13** | `focus_snap_word()` | `Dd08TpPONpx f0013` | 3D-wall-anchored word snapping from bokeh `dof=2.4` blur + `1.14x` scale into crisp focus (`8f`) *behind* foreground subject cutouts |
+| **14** | `underline_type_reveal()` | `Dd08TpPONpx f0080` | Ghost-blurred full string underneath while crisp oblique digits/words type L→R synced to a shooting crimson underline bar (`1892`) |
+| **15** | `tape_callout_badge()` | `Dd08TpPONpx f0150`, `DhDG` | Torn jagged `#FDEC18` yellow masking-tape name badge pinned directly onto a 3D subject cutout (moves & defocuses in the subject's Z-plane!) |
+| **16** | `block_caret_type()` | `Dd08TpPONpx f0885` | Editorial cutting-mat typewriter led by a **solid glowing white rectangular cursor block (`█`)**, pairable with hand/brush interaction |
 
 ### Editorial Emphasis & Censorship Details
 - **Asterisk Redaction (`DhfXhSQuWc5`, `DffBJweOo9e`):** Subtle documentary platform-safety redaction (`TER*ORIST`, `NUCL*AR`, `di*d.`) when narrating sensitive topics on TikTok/Reels.
 - **Hierarchy Rule:** Every beat has **1 Primary Focal Anchor** (`h = 0.44–0.66`) + at most **1 Secondary Context Anchor** (`h = 0.24–0.34`, separated by `>= 0.55` Y units) — **NEVER 4 equal-weight centered PowerPoint lines stacked on top of each other!**
+
+---
+
+## 4. How to Invent Custom Text & Motion Animations From Scratch (Beyond the 16 Helpers!)
+
+NEVER feel restricted to the 16 built-in helpers — invent story-native kinetic text animations using these **5 exact `@earn.edits` physics formulas**:
+
+1. **Exact Frame Sync From `whisper_words.json`:**
+   - Convert every spoken word's exact start time directly into frame numbers: `hit_f = int(round(word["start"] * 30.0))`.
+   - Launch impact headlines **`0f` to `-1f`** on the stressed syllable; launch background wipe bars **`-2f`** ahead so the wipe lands right on the consonant!
+2. **The 5 Standard Easing Curves & Exact Frame Budgets (`30 fps`):**
+   - **Word Pop / Focus Snap:** `u = dec4(f, hit_f, hit_f + 7)` (`6–8 frames` — explosive fast launch, silky long settle; NEVER linear!).
+   - **Pill / Highlight Wipe / Underline Sweep:** `u = dec4(f, hit_f, hit_f + 14)` (`12–16 frames`).
+   - **Multi-Word Stagger Cadence:** Stagger successive words by exact `whisper_words.json` intervals OR `3–5f` for punchy 3-word stacks (`S01`: `"What if"` → `"Fear"` → `"Painting?"` with mixed scales `0.26 / 0.72 / 0.44`).
+   - **Physical Hanging/Swing:** `pendulum_hang(T(x, y_nail, z), f, hit_f, init_deg=-26)` for hanging signs, tags, or frames.
+   - **Continuous Drift:** Always layer a slow `0.08–0.18` unit camera or Z-drift via `key()` PCHIP splines so settled text NEVER looks frozen dead!
+3. **3D-Space Text Sandwiching (True `@earn.edits` Depth!):**
+   - Don't dump all text onto a 2D HUD overlay AFTER `cam()` reset! Place dramatic headlines (`What if Fear`, `THE ZODIAC KILLER`, `FALSE ALARM`) **INSIDE 3D `cam()` space at `Z = -0.6..+0.0`** *behind* foreground characters (`Z = +0.5..+1.5`) and smoke (`Z = +2.0`), so the subject & smoke physically pass IN FRONT of the typography!
+4. **Split-Color Impact Contrast + Size Hierarchy:**
+   - Pair a small muted/italic setup line (`h = 0.24`, white `#F8F6F0`) with a massive saturated hero word (`h = 0.62–0.74`, crimson `#EC0B23` or electric yellow `#F6FF01`) — e.g., `FALSE` (white) / `ALARM` (yellow), `THE` / `ZODIAC` (white) `KILLER` (red), `What if` (tiny italic) `Fear` (giant red italic).
+5. **Custom Per-Word / Roaming-Light Swap Pattern:**
+   - For high-tension reveals (`Dd08TpPONpx f0563–0604`), show **1 single italic word at a time** dead-center (`And` → `here's` → `a` → `strange` → `fact`), hard-swapping strictly on `whisper_words.json` boundaries while a **`roaming_spotlight()`** sweeps across the dark grid behind it — **zero scale bounce**, letting light + vocal rhythm carry 100% of the drama!

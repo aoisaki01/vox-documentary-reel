@@ -1,10 +1,10 @@
-# Complete Forensic Encyclopedia of All 8 Reference Reels (`v5.0`)
+# Complete Forensic Encyclopedia of All 11 `@earn.edits` Reference Reels (`v5.1`)
 
-> **MANDATE:** ALL 8 EarnEdits / Vox Instagram references below are EQUAL creative pillars! **NEVER rely on only 1 or 2 references (`DffBJweOo9e` or `DhXxC38INW1`)** — actively mix-and-match storytelling structures, lighting modes, optical profiles, typography animations, 3D camera moves, transitions, and sound design from **at least 3–5 distinct reels** on every new production!
+> **MANDATE:** ALL 11 `@earn.edits` / Vox Instagram references below are EQUAL creative pillars! **NEVER rely on only 1 or 2 references (`DffBJweOo9e` or `DhXxC38INW1`)** — actively mix-and-match storytelling structures, story-driven 3D staging, smoke/lighting modes, optical profiles, typography animations, camera moves, transitions, and sound design from **at least 3–5 distinct reels** on every new production!
 
 ---
 
-## Master Cross-8 Quantitative Matrix (Direct Measurements)
+## Master Cross-11 Quantitative Matrix (Direct Measurements)
 
 | # | Reel ID | Story | Dur / FPS | Effective Cadence | Scenes | Words / WPM | Optical Signature | Master RMS / Sub-Bass `<200Hz` |
 |---|---|---|---|---|---:|---|---|---|
@@ -16,6 +16,9 @@
 | **6** | `Dgm-Q8youTK` | Zodiac 1969 Ciphers | `47.73s` / `30 CFR` | Exact `18.0fps` (`6/10`) | 14 | `106w` / `133 WPM` | Global `6.0px` radial square dot-matrix above UI | `-16.4 dB` / `90.8%` music sub |
 | **7** | `DffBJweOo9e` | Project A119 Moon | `40.82s` / `30 CFR` | Native silky `30.0fps` | 12 | `93w` / `137 WPM` | `5.89px` radial dot-matrix + volumetric lamp cones | `-15.4 dB` / `74.1%` mix sub |
 | **8** | `DhXxC38INW1` | MH370 Disappearance | `46.70s` / `30 CFR` | Exact `16.0fps` (`8/15`) | 12 | `102w` / `131 WPM` | Global 45° `2.67px` halftone + `±1.8px` CA fringe | `-15.9 dB` / `74.8%` mix sub |
+| **9** | `Dd08TpPONpx` | Edvard Munch *The Scream* | `42.26s` / `30 CFR` | Native silky `29.2fps` (+15fps cloud open) | 13 | `107w` / `152 WPM` | Warm museum sconces, roaming spotlight, backlit smoke, clean gallery grain | `-15.6 dB` / `-0.3 dB` peak |
+| **10** | `DYURMKHoayc` | Warren Buffett $381B Cash | `47.0s` / `30 CFR` | Tactile retro collage + 3D tilt | 12 | — | Concentric red/cream optical-wave bands, cutting mat, chalkboard, dollar fan | Retro financial punch |
+| **11** | `DezENZFuBDN` | `@earn.edits` Own AE+AI 3D Workflow | `30.0s` / `30 CFR` | Silky 30fps + 3D spline paths | — | — | Live proof of `@earn.edits`'s exact green-screen cutout + clean-BG room + FG prop 3D workflow | Studio breakdown |
 
 ---
 
@@ -60,3 +63,15 @@
 - **Hook:** Vanishing mystery + fresh clue (`"A plane took off from Malaysia and vanished. 12 years later, experts finally have a clue."`).
 - **Signature Visual Worlds:** Monochrome dark political map (`#1B1C1E`/`#383A3B`) w/ glowing Gold/Crimson/Cobalt highlighted territories + dashed route + translucent crimson search zone ring (`kind=39`); **creased archival off-white paper (`#EAE7DD`)** w/ halftone-dotted ink + **rough 1.15-loop hand-drawn red pen oval (`red_pen_oval` `kind=36`)**; **spinning woven black felt circle on wrinkled mustard kraft (`#B39E36`)**; **dark halftone X-ray schematic** w/ color-coded nodes, angled thin leader lines (`leader_callout`), and **upward volumetric spotlight cones projecting Polaroid portraits**; **cloudy cotton paper (`#D2D3D1`)** + top-down physical cassette recorder + **live 16fps oscillating waveform (`kind=37`)** + red italic typewriter; scratched dust-specked 16mm dark film; curled newspaper w/ 3-line Multiply yellow highlight + red pen oval.
 - **Signature Animations & Transitions:** **Global 45° `2.67px` halftone + `±1.8px` Cyan/Red chromatic fringe (`opt_profile = 1`)**; **`blur_scramble_title()`** per-char blur-cloud reveal; **stop-motion crinkled paper-ball vanish puff**; **5 editorial strobes (`iris = -1..-5`: solarize, blood-red, neg-invert, cyan `#20FFD0`, white flash)**; match-motion map ↔ X-ray peel; **OOF roll-tilt (`blur` + `±22°`)**; **curved jagged torn-paper upward dissolve (`kind=38`)** peeling directly out of newspaper photo into live scene underneath!
+
+### 9. `Dd08TpPONpx` — Story-Driven 3D Museum Space, Volumetric Smoke & Practical Spotlights
+- **Hook:** Conceptual wonder question (`"What if fear could be turned into a painting?"`, `107 words`, `42.26s`, silky `29.2 fps`!).
+- **Signature Visual Worlds:** Backlit billowing smoke parting (`smoke_part_open`) into a 4-layer sunlit painting studio (`focus_snap_word` anchored on back wall); **continuous brown paneled museum gallery wall** under practical brass sconce (`1892` `underline_type_reveal`) panning past Norway fjord + Munch cutout (`tape_callout_badge`) into a **pendulum-swinging framed painting (`pendulum_hang`)**; **5-plane WWII aerial collage** sandwiched between BG bombing photo, crimson distressed `"WWII"`, flying planes casting real shadows, foreground soldier silhouettes, and counter-drifting volumetric smoke (`smoke_drift_layer`); linear gallery picture-light bar; **dark warm blueprint grid swept by a roaming flashlight cone (`roaming_spotlight` `kind=48`)**; bright white 4-painting gallery wall w/ **diagonal glass glare (`glass_glare_sweep`)** and **red magnifying loupe trapezoid beam (`loupe_callout` `kind=49`)**; green cutting mat w/ live hand paintbrush + **solid white block-caret typewriter (`block_caret_type`)**; dark teal room w/ converging **`museum_spotlight()` + `flashbulb_orbs()`** collapsing into a **white-bloom pinhole portal (`portal_frame_bloom` `kind=51`)** inside 3D chalkboard word space; 4 real hands sliding glowing `.AEP` cards around a frosted glass search bar.
+- **Signature Animations & Transitions:** Foreground character parallax-blur wipe (`f0171–187`), white backlight frame push-in (`f0278–294`) & reverse pinhole pull-back (`f1015–1027`), 2f DOF rack-out/rack-in cut (`f0075–0080`), horizontal white-gallery pan (`f0675–0795`).
+
+### 10. `DYURMKHoayc` — Concentric Retro Optical Waves, Colliding Numbers & Tactile Currency
+- **Hook:** Concrete staggering number (`"Warren Buffett has $381 billion in cash — more money than the whole country of Greece makes"`).
+- **Signature Visual Worlds:** Concentric pulsing red/cream organic wave bands (`retro_wave_bg` `kind=50`) ringing a cutout portrait w/ colliding giant numbers (`300` → tilted red tape `381`, `1 3 2 THREE YEARS`); fanning $100 bills; blue-and-white flag stripe desk w/ pens, coins & map postcard; floating coins behind standing cutout; hanging wooden-frame chalkboard (`pendulum_hang`) w/ `S&P 500` → `WENT UP 80%`; green cutting mat w/ live human hands stacking bills.
+
+### 11. `DezENZFuBDN` — `@earn.edits` Live Behind-The-Scenes 3D Production Method
+- **Verified Directly From Their AE Timeline (`t=15–19s`):** Generate the **clean empty background room** and the **chroma-keyed `#00FF00` subject cutout** separately with identical lighting angle → composite `BG Room (Z=-3.0)` + `Keyed Subject (Z=+0.2)` + `Foreground Interactive Prop / Rotary Phone (Z=+1.4)` → wrap 3D camera orbits & animated glowing 3D spline paths around hands/props using steep custom S-curve & bounce speed graphs! Also features 3×3 white hairline grid + negative-invert flash (`t=0–2s`), 3D circular card carousel (`t=2.5–4.5s`), and amber split-pills connected by glowing sinusoidal white contour threads (`t=7.5–9s`).

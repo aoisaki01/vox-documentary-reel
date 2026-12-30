@@ -347,14 +347,14 @@ void main(){
   c.a = border * (.18 + .95 * comet) * color.a;
  }
 
- // kind 34: SLEEK FROSTED TRANSLUCENT GLASS PILL (Minimalist Editorial Outro / CTA!)
+ // kind 34: SLEEK FROSTED TRANSLUCENT GLASS PILL (Minimalist Editorial Outro / CTA & Magnifying Loupe Pill!)
  if(kind == 34){
   float d = box(p * vec2(2.4, 1.), vec2(1.17, .47), .44);
   c.a = (1. - smoothstep(-.005, .005, d)) * color.a;
   float rim = smoothstep(-.038, -.004, d) * (1. - smoothstep(-.002, .005, d));
   float sheen = .20 * exp(-5.5 * abs(p.x + p.y * 1.15 - focus));
   float frost = .92 + .12 * smoothnoise(uv * vec2(95., 40.)) + .04 * g;
-  c.rgb = color.rgb * frost * (.76 + .26 * (1. - uv.y)) + vec3(.96, .98, 1.) * (rim * .88 + sheen);
+  c.rgb = c.rgb * frost * (.84 + .18 * (1. - uv.y)) + vec3(.96, .98, 1.) * (rim * .88 + sheen);
  }
 
  // kind 35: MULTIPLY-STYLE YELLOW HIGHLIGHTER STROKE (tactile soft dry edges!)
@@ -496,6 +496,94 @@ void main(){
   vec3 plumeCol = color.rgb * 0.85;
   c.rgb = mix(plumeCol, c.rgb, smoothstep(0.1, 0.5, c.a));
   c.a = max(c.a, castA * color.a * 0.78);
+ }
+
+ // kind 47: VOLUMETRIC DOMAIN-WARPED FBM BILLOWING SMOKE / CLOUD VEIL (Dd08TpPONpx + DhDGyiqSMKD + Dgm-Q8youTK!)
+ // strength = parting/erosion threshold [0..1] (0 = full dense cloud veil, 1 = completely dissipated)
+ // focus = turbulence drift speed multiplier; bw = backlit contrast lift
+ if(kind == 47){
+  float spd = (focus > 0.05 && focus < 8.0) ? focus : 1.0;
+  vec2 q = uv * vec2(3.4, 4.2) + vec2(time * 0.0085 * spd, -time * 0.011 * spd);
+  vec2 w1 = vec2(smoothnoise(q * 1.3 + vec2(1.7, 9.2)), smoothnoise(q * 1.3 + vec2(8.3, 2.8)));
+  vec2 q2 = q + (w1 - 0.5) * 1.65;
+  float fbm = 0.50 * smoothnoise(q2 * 1.15)
+            + 0.28 * smoothnoise(q2 * 2.4 + vec2(3.1, -1.7))
+            + 0.14 * smoothnoise(q2 * 5.0 + vec2(-2.4, 4.6))
+            + 0.08 * smoothnoise(q2 * 10.2);
+  float edge = smoothstep(0.0, 0.24, uv.x) * smoothstep(1.0, 0.76, uv.x)
+             * smoothstep(0.0, 0.24, uv.y) * smoothstep(1.0, 0.76, uv.y);
+  float thresh = mix(0.16, 0.76, sat(strength));
+  float billow = smoothstep(thresh, thresh + 0.34, fbm);
+  float litF = smoothstep(0.22, 0.80, fbm + 0.18 * (1.0 - uv.y));
+  c.rgb = color.rgb * mix(0.56, 1.18 + 0.22 * bw, litF);
+  c.a = billow * edge * color.a;
+ }
+
+ // kind 48: DYNAMIC ROAMING FLASHLIGHT / CONICAL MUSEUM SPOTLIGHT BEAM (Dd08TpPONpx f0553 & f0975!)
+ // focus = cone spread width [0.15..1.2]; strength = top-narrow apex factor [0=wide projector, 1=tight ceiling spot]
+ if(kind == 48){
+  float spread = (focus > 0.05 && focus < 2.5) ? focus : 0.45;
+  float apexW = mix(0.22, 0.035, sat(strength));
+  float halfW = mix(apexW, spread, pow(uv.y, 0.85));
+  float coneX = 1.0 - smoothstep(halfW * 0.52, halfW * 1.12, abs(p.x));
+  float topFeather = mix(0.26, 0.05, sat(strength));
+  float coneY = smoothstep(0.0, topFeather, uv.y) * smoothstep(1.0, 0.12, uv.y);
+  float motes = 0.86 + 0.14 * smoothnoise(uv * vec2(14., 10.) + vec2(0.0, -time * 0.012));
+  float core = exp(-abs(p.x) / max(0.04, halfW * 0.65)) * (1.0 - uv.y * 0.55);
+  c.rgb = color.rgb * (0.95 + 0.55 * core);
+  c.a = coneX * coneY * motes * color.a;
+ }
+
+ // kind 49: MAGNIFYING LOUPE TRAPEZOID PROJECTION BEAM / DIAGONAL GLASS GLARE (Dd08TpPONpx f0645 & f0806!)
+ // bw < 0.5 -> glowing translucent trapezoid beam (narrow top -> wide bottom);
+ // bw >= 0.5 -> diagonal framed-glass specular glare sweep (strength = sweep progress 0..1)
+ if(kind == 49){
+  if(bw < 0.5){
+   float topW = (focus > 0.02 && focus < 0.9) ? focus : 0.18;
+   float halfW = mix(topW, 0.48, uv.y);
+   float inTrap = 1.0 - smoothstep(halfW - 0.03, halfW + 0.015, abs(p.x));
+   float edgeGlow = exp(-abs(abs(p.x) - halfW) * 32.0) * 0.55;
+   float vert = smoothstep(0.0, 0.08, uv.y) * smoothstep(1.0, 0.82, uv.y);
+   c.rgb = color.rgb * (1.0 + edgeGlow);
+   c.a = (inTrap * (0.48 + 0.35 * (1.0 - uv.y)) + edgeGlow * 0.45) * vert * sat(strength) * color.a;
+  } else {
+   float diag = (uv.x * 0.85 + uv.y * 0.55) - mix(-0.45, 1.55, sat(strength));
+   float band1 = exp(-pow(diag * 11.0, 2.0));
+   float band2 = exp(-pow((diag - 0.14) * 24.0, 2.0)) * 0.55;
+   c.rgb = vec3(1.0, 0.99, 0.96);
+   c.a = sat(band1 + band2) * color.a;
+  }
+ }
+
+ // kind 50: CONCENTRIC PULSING RETRO OPTICAL-WAVE BANDS (DYURMKHoayc Warren Buffett & DhSwpH1oXzC!)
+ // color = primary accent band (e.g. crimson/yellow); focus = stripe frequency; strength = organic wave wobble
+ if(kind == 50){
+  float freq = (focus > 1.0 && focus < 30.0) ? focus : 9.5;
+  float wob = (strength > 0.01) ? strength : 0.14;
+  vec2 q = p * vec2(1.0, 1.45);
+  float ang = atan(q.y, q.x);
+  float r = length(q) + wob * sin(ang * 3.0 + time * 0.035) + (wob * 0.55) * cos(ang * 5.0 - time * 0.025);
+  float wave = sin(r * freq * 3.14159 - time * 0.08);
+  float band = smoothstep(-0.08, 0.08, wave);
+  vec3 cream = vec3(0.93, 0.91, 0.87);
+  float paperG = 0.91 + 0.13 * smoothnoise(uv * vec2(110., 160.)) + 0.04 * g;
+  c.rgb = mix(cream, color.rgb, band) * paperG;
+  c.rgb *= (1.0 - 0.22 * pow(length(p * 1.25), 2.0));
+  c.a = color.a;
+ }
+
+ // kind 51: WHITE BACKLIGHT PORTAL FRAME AURA (Dd08TpPONpx f0280 Push-In & f1017 Reverse Pinhole Portal!)
+ // focus = inner rectangular hole half-size [0.05..0.46]; strength = bloom intensity [0..2]
+ if(kind == 51){
+  float hole = (focus > 0.02 && focus < 0.49) ? focus : 0.28;
+  float d = box(p, vec2(hole, hole * 0.72), 0.02);
+  float outerHalo = exp(-max(0.0, d) * (5.5 / max(0.35, strength)));
+  float innerRim = exp(-abs(d) * 42.0);
+  float rays = 0.88 + 0.12 * smoothnoise(vec2(atan(p.y, p.x) * 6.0, length(p) * 8.0 - time * 0.04));
+  float edgeFade = smoothstep(0.0, 0.16, uv.x) * smoothstep(1.0, 0.84, uv.x)
+                 * smoothstep(0.0, 0.16, uv.y) * smoothstep(1.0, 0.84, uv.y);
+  c.rgb = color.rgb * (1.1 + 0.8 * innerRim) * rays;
+  c.a = sat(outerHalo * 0.92 + innerRim * 0.65) * edgeFade * color.a;
  }
 
  if(c.a < .004) discard;

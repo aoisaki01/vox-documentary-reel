@@ -1,6 +1,6 @@
-# GPU Multi-Layer 3D Diorama Engine (`scripts/diorama3d/` — v5.0)
+# GPU Multi-Layer 3D Diorama Engine (`scripts/diorama3d/` — v5.1)
 
-> **v5.0 UNIFIED MODE A ENGINE:** Drives **ALL 8 Instagram reference styles equally** via `47` shaders (`kind=0..46`), 4 selectable optical profiles (`opt_profile = 0..3` built directly into `post.frag`), aspect-locked `text_fit()`, and cross-8-ref `lens.py` primitives. Always read [`05-production-parameters-spec.md`](./05-production-parameters-spec.md) and [`04-lighting-camera-and-3d-bible.md`](./04-lighting-camera-and-3d-bible.md) first!
+> **v5.1 UNIFIED MODE A ENGINE:** Drives **ALL 11 `@earn.edits` Instagram reference styles equally** via `52` shaders (`kind=0..51`), 4 selectable optical profiles (`opt_profile = 0..3` built directly into `post.frag`), volumetric FBM smoke, roaming/museum spotlights, red magnifying loupe beams, white backlight portals, concentric optical waves, aspect-locked `text_fit()`, and cross-11-ref `lens.py` primitives. Always read [`05-production-parameters-spec.md`](./05-production-parameters-spec.md) and [`06-story-3d-smoke-lighting-vfx-bible.md`](./06-story-3d-smoke-lighting-vfx-bible.md) first!
 
 ---
 
@@ -123,6 +123,11 @@ Every project defines `sections` and `overlaps` in `./src/shots.py` — consult 
 - `kind=44`: Jagged turbulent vertical drip matte wipe (`drip_wipe_card()`, `Dg2JFOSIKPd`)
 - `kind=45`: Sinusoidal wave-warp exposure vanish (`wave_warp_card()`, `Dg2JFOSIKPd`)
 - `kind=46`: Strictly downward `+Y` halftone cast plume (`downward_plume_word()`, `DhDGyiqSMKD`)
+- `kind=47`: Volumetric domain-warped FBM billowing smoke / cloud veil (`smoke_part_open()`, `smoke_drift_layer()`, `Dd08TpPONpx` & `DhDGyiqSMKD`)
+- `kind=48`: Dynamic roaming flashlight / overhead museum spotlight cone (`roaming_spotlight()`, `museum_spotlight()`, `Dd08TpPONpx`)
+- `kind=49`: Red magnifying loupe trapezoid projection beam (`bw<0.5`, `loupe_callout()`) & diagonal framed-glass specular glare sweep (`bw>=0.5`, `glass_glare_sweep()`, `Dd08TpPONpx`)
+- `kind=50`: Concentric pulsing retro optical-wave bands (`retro_wave_bg()`, `DYURMKHoayc` & `DhSwpH1oXzC`)
+- `kind=51`: Blazing white backlight portal frame aura (`portal_frame_bloom()`, `Dd08TpPONpx` push-in & reverse pinhole portal!)
 
 ## 4B. Unified Parametric Optics & Split-Clock Architecture (`v5.0`)
 

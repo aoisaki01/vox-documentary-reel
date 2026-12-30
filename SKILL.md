@@ -2,22 +2,23 @@
 name: vox-documentary-reel
 description: >-
   Produce studio-grade 9:16 vertical Vox / EarnEdits documentary reels end-to-end
-  with cross-model consistency (Claude, Gemini, ChatGPT, Codex). Definitive v5.0
+  with cross-model consistency (Claude, Gemini, ChatGPT, Codex). Definitive v5.1
   Multi-Role Studio Architecture (5 accountable roles: Story Architect, Archival
   Researcher, Creative Director, 3D/Audio Engineer, Independent Reality-Checker QA
-  Auditor) synthesizing ALL 8 Instagram EarnEdits/Vox reference reels equally — NEVER
-  a single-reference template! Includes GPU ModernGL 3D Diorama Engine (47 shaders
-  kind=0..46, unified parametric post.frag opt_profile 0..3, aspect-locked text_fit(),
-  all-8-ref lens.py primitives, curved_paper_draw deform.w=4), pre-flight Creative Plan
-  validator (audit_creative_plan.py), un-gameable AST/pixel/audio STYLE_GATE auditor
-  (render_pipeline.py check exiting non-zero on FAIL), dynamic AE 2024 .aep packager,
-  Block Hammer ID 4-engine voice-over + beat-synced viral BGM sidechain mix, and Mode B
-  headless AE archival collage.
+  Auditor) synthesizing ALL 11 Instagram @earn.edits/Vox reference reels equally —
+  NEVER a single-reference template! Includes story-driven 3D staging, volumetric smoke,
+  practical lighting & custom text animation mastery, GPU ModernGL 3D Diorama Engine
+  (52 shaders kind=0..51, unified parametric post.frag opt_profile 0..3, aspect-locked
+  text_fit(), all-11-ref lens.py primitives, curved_paper_draw deform.w=4), pre-flight
+  Creative Plan validator (audit_creative_plan.py), un-gameable AST/pixel/audio
+  STYLE_GATE auditor (render_pipeline.py check exiting non-zero on FAIL), dynamic AE
+  2024 .aep packager, Block Hammer ID 4-engine voice-over + beat-synced viral BGM
+  sidechain mix, and Mode B headless AE archival collage.
 ---
 
-# Vox Documentary Reel (`v5.0` — Multi-Role Studio Architecture × All 8 References × Zero-Template Anti-Laziness Engine)
+# Vox Documentary Reel (`v5.1` — Multi-Role Studio Architecture × All 11 `@earn.edits` References × Story-Driven 3D, Smoke & Practical Lighting)
 
-Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels (`< 20 MB`) end-to-end. Engineered from forensic pixel, FFT, typography, and audio-stem audits of **ALL 8 EarnEdits / Vox Instagram reference reels** (`DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`, `DffBJweOo9e`, `DhXxC38INW1`), `47` GPU shaders (`kind=0..46`), `4` parametric optical profiles, **8 headless AE 2024 builds**, and **25+ Block Hammer ID voice-over productions**.
+Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels (`< 20 MB`) end-to-end. Engineered from forensic pixel, FFT, typography, and audio-stem audits of **ALL 11 `@earn.edits` / Vox Instagram reference reels** (`DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`, `DffBJweOo9e`, `DhXxC38INW1`, `Dd08TpPONpx`, `DYURMKHoayc`, `DezENZFuBDN`), `52` GPU shaders (`kind=0..51`), `4` parametric optical profiles, **8 headless AE 2024 builds**, and **25+ Block Hammer ID voice-over productions**.
 
 > **ZERO-TEMPLATE & ANTI-LAZINESS CONSTITUTION (NON-NEGOTIABLE!):**
 > 1. **ALL 8 Instagram References Are Equal Creative Pillars:** NEVER build every video as a clone of only 1 or 2 references (e.g., `DffBJweOo9e` or `DhXxC38INW1`), and NEVER copy the Cold Open, scene sequence, infographic layout, prop, or Closing Bookend from `examples/archive/`. Mix storytelling, lighting, camera moves, typography, optical profiles, and transitions freshly across **at least 3–5 of the 8 references** on every new story!
@@ -35,12 +36,13 @@ Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels 
 - **Role 1 — Viral Storytelling, 100-Word Formula, Curiosity-Gap Hooks & Pacing** → [`references/01-storytelling-and-pacing-bible.md`](./references/01-storytelling-and-pacing-bible.md)
 - **Role 1/4 — 4-Engine Voice-Over, Pause-Tightening & Beat-Synced Viral BGM Sidechain Mix** → [`references/voice-production-bible.md`](./references/voice-production-bible.md)
 - **Role 2 — Real-Face Archival Priority, Watermark Stripping, Panoramic 3D Splitting & Esri Maps** → [`references/asset-generation-bible.md`](./references/asset-generation-bible.md)
-- **Role 3 — Complete Measured Encyclopedia of ALL 8 Instagram Reference Reels** → [`references/02-all-8-references-encyclopedia.md`](./references/02-all-8-references-encyclopedia.md)
+- **Role 3 — Complete Measured Encyclopedia of ALL 11 `@earn.edits` Reference Reels** → [`references/02-all-8-references-encyclopedia.md`](./references/02-all-8-references-encyclopedia.md)
 - **Role 3 — 28 Scene Archetypes × 12 Transitions × 6 Sampled Palettes** → [`references/scene-variation-cookbook.md`](./references/scene-variation-cookbook.md)
-- **Role 3/4 — Typography Stack, Aspect-Locked `text_fit()` & 12 Kinetic Text Choreographies** → [`references/03-typography-and-font-bible.md`](./references/03-typography-and-font-bible.md)
+- **Role 3/4 — Typography Stack, `text_fit()`, 16 Kinetic Text Choreographies & From-Scratch Custom Formulas** → [`references/03-typography-and-font-bible.md`](./references/03-typography-and-font-bible.md)
 - **Role 3/4 — 6 Motivated Lighting Modes, 4 Optical Profiles (`opt_profile 0..3`) & 8 3D Camera Moves** → [`references/04-lighting-camera-and-3d-bible.md`](./references/04-lighting-camera-and-3d-bible.md)
+- **Role 3/4 — Story-Driven 3D Staging (Zero Random Wiggle!), 4 Smoke/Fog Recipes, Practical Spotlights & Signature VFX** → [`references/06-story-3d-smoke-lighting-vfx-bible.md`](./references/06-story-3d-smoke-lighting-vfx-bible.md)
 - **Role 3/4/5 — Single-Source Numeric Parameters, Safe Zones & 10 Banned AI-Slop Patterns** → [`references/05-production-parameters-spec.md`](./references/05-production-parameters-spec.md)
-- **Role 4 — Mode A GPU ModernGL Diorama Engine API (`kind=0..46`)** → [`references/diorama-3d-engine.md`](./references/diorama-3d-engine.md) + [`examples/api_cookbook_snippets.py`](./examples/api_cookbook_snippets.py)
+- **Role 4 — Mode A GPU ModernGL Diorama Engine API (`kind=0..51`)** → [`references/diorama-3d-engine.md`](./references/diorama-3d-engine.md) + [`examples/api_cookbook_snippets.py`](./examples/api_cookbook_snippets.py)
 - **Opt-In Mode B Only (Pure Headless AE 2024 15fps Paper-Cut)** → [`references/ae-headless-guardrails.md`](./references/ae-headless-guardrails.md) & [`references/animation-motion-bible.md`](./references/animation-motion-bible.md)
 
 ---
@@ -78,7 +80,7 @@ Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels 
 2. Author `src/shots.py` obeying ALL v5.0 code laws:
    - Set `opt_profile` (`0.0..3.0`) matching `plan/creative_plan.json`.
    - Use **`text_fit()`** for ALL text (zero stretched spaghetti fonts, zero negative tracking on spaces).
-   - Use built-in `lens.py` primitives across all 8 refs (`curved_paper_draw`, `arc_wipe_card`, `drip_wipe_card`, `wave_warp_card`, `feathered_plane`, `map_world_pt`, `rim_lit_layer3d`, `selective_color_layer`, `yellow_tag_wipe`, `red_pen_oval`, `blur_scramble_title`, `ribbon_pill`, `slam_lockup`, `flat_pop_word`, `retro_card_pop`, `galway_slit_word`, `ghost_box_wipe`, `downward_plume_word`, `blur_wipe_pill`, `rgb_split_burst`, `leader_callout`, `typing_pill`).
+   - Use built-in `lens.py` primitives across all 11 `@earn.edits` refs (`curved_paper_draw`, `arc_wipe_card`, `drip_wipe_card`, `wave_warp_card`, `feathered_plane`, `map_world_pt`, `rim_lit_layer3d`, `selective_color_layer`, `smoke_part_open`, `smoke_drift_layer`, `pendulum_hang`, `roaming_spotlight`, `museum_spotlight`, `flashbulb_orbs`, `loupe_callout`, `glass_glare_sweep`, `portal_frame_bloom`, `retro_wave_bg`, `yellow_tag_wipe`, `red_pen_oval`, `blur_scramble_title`, `ribbon_pill`, `slam_lockup`, `flat_pop_word`, `retro_card_pop`, `galway_slit_word`, `ghost_box_wipe`, `downward_plume_word`, `blur_wipe_pill`, `rgb_split_burst`, `leader_callout`, `typing_pill`, `focus_snap_word`, `underline_type_reveal`, `tape_callout_badge`, `block_caret_type`).
    - Honor `fade_out` in EVERY overlapped scene; keep 3D `cam()` silky `30 fps` + `4x` motion blur (`fast_windows`), reserving `q16()` ONLY for 2D print accents; keep map pins inside the 3D map transform via `map_world_pt()`.
 3. Run 3-second GPU preview across 24–32 frames (`render_pipeline.py qa ...`), stitch 2 contact sheets, inspect via `read_file`, and **explicitly list and fix your Top 3 weakest preview frames before full render!**
 
