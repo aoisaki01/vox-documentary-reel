@@ -1,8 +1,24 @@
-# Examples: Vox Documentary Reel (`v3.1`)
+# Examples: Vox Documentary Reel (`v3.6`)
+
+> **ZERO-TEMPLATE REMINDER:** Every blueprint below demonstrates **distinct visual worlds, openings, transitions, and endings** built with the same craft engine. Use them strictly as API syntax references — NEVER recycle a blueprint's scene sequence across new stories!
 
 ---
 
-## Example 1 (Approved Default — Mode A): Multi-Layer 3D Diorama (`R6` Bangladesh Bank $1B Heist)
+## Example 0 (v3.6 Definitive Hybrid): *Tragedi Lapas Cebongan 2013* (`V5`)
+
+![Cebongan V5 Showcase Grid](v5_showcase_grid.jpg)
+
+- **Complete 11-Scene Unified Hybrid Blueprint:** [`cebongan_v5_master_blueprint.py`](cebongan_v5_master_blueprint.py)
+- **Verified Decoded Master Metrics:** `1080x1920 @ 30/1 CFR` (`1,470` frames, `49.00s`, `16.16 MB`), `mean_volume = -16.8 dB`, `max_volume = -1.4 dB`, `clipped_0db = 0`, `dark_frames = []`, `frozen_runs_ge12f = []`, AE 2024 `Lapas_Cebongan_V5.aep` (`DONE totalErrors = 0`).
+- **v3.6 Craft Highlights Demonstrated:**
+  - **Real-Face Archival Priority & Panoramic 3D Splitting:** Real 2013 photos of Dicky Ambon & Adrianus/Dedi, Hugo's Cafe CCTV, Lapas Cebongan green main gate & officers, and all 3 Mahmil II-11 defendants (Kodik, Sugeng, Ucok) separated into 4-layer panoramic RGBA Z-planes + clean opaque `2×2` real-face dossier grid.
+  - **R6-Exact Floating Curved Paper (`deform.w = 4`):** Both *Berita Acara Pemindahan* (S04B) and *The Yogyakarta Chronicle* (S09) swoop and breathe with persistent sinusoidal wind-flex + UV-locked Multiply yellow highlights + curved jagged torn-paper upward dissolve (`kind=38`) directly revealing the live 3D courtroom underneath.
+  - **Zero Hard Layer Edge Cuts (`kind=40`):** North-padded `3200×2400` Esri satellite map (`Kartasura` at `y = 42%`, >1,000 px mountain terrain above) with procedural UV edge feather.
+  - **Silky `30 fps + 4x` Motion Blur × `16 fps` Tactile Halftone:** 9 dual-scene `overlaps` + curved circular arc wipes (`kind=41`) + OOF roll-tilt + global 45° `2.67 px` halftone & `±1.7 px` chromatic fringe + beat-synced *Me and the Devil* sidechain mix.
+
+---
+
+## Example 1 (Mode A Classic 3D Diorama): *Bangladesh Bank $1B Heist* (`R6`)
 
 ![R6 3D Diorama Showcase Grid](r6_showcase_grid.jpg)
 

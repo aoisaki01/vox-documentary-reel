@@ -1,37 +1,40 @@
-# Vox Documentary Reel (`vox-documentary-reel` v3.1)
+# Vox Documentary Reel (`vox-documentary-reel` v3.6)
 
-Agent skill for producing studio-grade **`9:16` (`1080x1920 @ 30fps`) Vox / EarnEdits vertical documentary reels** (`< 20 MB`) end-to-end.
+Agent skill for producing studio-grade **`9:16` (`1080x1920 @ 30fps`) Vox / EarnEdits vertical documentary reels** (`< 20 MB`) end-to-end — built around a **Zero-Template Uniqueness Contract**: craft quality is constant, while every reel's Cold Open, visual worlds, transition chain, infographics, and Closing Bookend MUST be 100% unique to its story!
 
-**Approved Default Standard (v3.1):** **GPU Multi-Layer 3D Diorama Engine** (`scripts/diorama3d/` + `scripts/split_diorama_layers.py`) — splits every scene into **3–5 separated RGBA Z-depth layers** (`BG → Mid → Hero → FG Occlusion`) entering **1-by-1** over **12–20f overlapping 3D blends** with real per-layer Camera Depth-of-Field, silky native `30 fps` + `4x` GPU sub-frame motion blur (`~40s` full render on RTX 3060!), reference-exact `DffBJweOo9e` typography & animations, topic-native 3D centerpieces (zero cloned moons!), and automatic headless **After Effects 2024 `.aep` packaging**. Also includes the **Block Hammer ID × Vox 4-Engine Voice-Over Pipeline** and **Mode B Pure-AE 15fps Archival Paper-Cut Collage**.
+**Definitive Standard (v3.6 — Unified Hybrid Engine):** Combines **Real-Face Archival Priority & Panoramic 3–5 Layer 3D Character Dioramas** (`scripts/diorama3d/` + `scripts/split_diorama_layers.py`), **R6-exact floating curved paper physics (`deform.w = 4`)**, **silky `30 fps` + `4x` GPU motion-blurred transitions** (dual-scene `overlaps`, curved circular arc wipes `kind=41`, OOF roll-tilts, curved torn-paper dissolves `kind=38`), **soft UV edge-feathered wide maps (`kind=40`, zero edge cuts!)**, **global 45° `2.67 px` halftone + `±1.7 px` chromatic fringe + `16 fps` tactile print accents (`post_dhxx16.frag`)**, **beat-synced viral documentary BGM with `sidechaincompress` vocal-pocket ducking**, **Block Hammer ID 4-Engine Voice-Over**, and automatic headless **After Effects 2024 `.aep` packaging**.
 
-![Vox Documentary Reel v3.1 R6 Approved 3D Diorama Showcase](examples/r6_showcase_grid.jpg)
+![Vox Documentary Reel v3.6 Cebongan V5 Showcase](examples/v5_showcase_grid.jpg)
 
-## Example Output Videos
+## Example Blueprints & Showcase Videos (API Syntax References Only — NEVER Clone!)
 
-### 1. Approved Default Standard (Mode A — Multi-Layer 3D Diorama `R6`)
-- **Watch / Download Full Master (`1080x1920 @ 30fps CFR`, `55.00s`, `18.44 MB`, `40.7s` GPU render):** [`examples/r6_diorama_example.mp4`](examples/r6_diorama_example.mp4)
-- **Complete 14-Scene Reproducible Blueprint:** [`examples/r6_shots_blueprint.py`](examples/r6_shots_blueprint.py)
-
-### 2. Mode B — Pure Headless AE 2024 Archival 15fps Paper-Cut (`Rev07`)
-- **Watch / Download Master (`1080x1920 @ 30fps CFR`, `43.07s`, `17.11 MB`):** [`examples/vox_r7_example.mp4`](examples/vox_r7_example.mp4)
-- **Complete AE 2024 Headless Build Script (`0` errors, `1,846` smooth Bezier keys, `0` linear keys):** [`examples/Build_R7.jsx`](examples/Build_R7.jsx)
+1. **v3.6 Definitive Hybrid Blueprint — *Tragedi Lapas Cebongan 2013* (`V5`):**
+   - **Blueprint:** [`examples/cebongan_v5_master_blueprint.py`](examples/cebongan_v5_master_blueprint.py) (Real 2013 archival faces & panoramic 4-layer 3D Mahmil II-11 defendants, R6 `deform.w=4` floating curved papers + curved torn-paper dissolve, wide north-padded `kind=40` Esri map, curved arc wipes `kind=41`, silky 30fps+4xMB × 16fps halftone, beat-synced *Me and the Devil* sidechain mix)
+   - **Showcase Grid:** [`examples/v5_showcase_grid.jpg`](examples/v5_showcase_grid.jpg)
+2. **Mode A Classic 3D Diorama — *Bangladesh Bank $1B Heist* (`R6`):**
+   - **Watch / Download Master (`1080x1920 @ 30fps CFR`, `55.00s`, `18.44 MB`):** [`examples/r6_diorama_example.mp4`](examples/r6_diorama_example.mp4)
+   - **Blueprint:** [`examples/r6_shots_blueprint.py`](examples/r6_shots_blueprint.py) · **Grid:** [`examples/r6_showcase_grid.jpg`](examples/r6_showcase_grid.jpg)
+3. **Mode B Pure Headless AE 2024 Archival 15fps Paper-Cut (`Rev07`):**
+   - **Watch / Download Master (`1080x1920 @ 30fps CFR`, `43.07s`, `17.11 MB`):** [`examples/vox_r7_example.mp4`](examples/vox_r7_example.mp4)
+   - **AE Build Script (`0` errors, `1,846` smooth Bezier keys):** [`examples/Build_R7.jsx`](examples/Build_R7.jsx)
 - **Full Breakdown & Verified Metrics:** [`examples/README.md`](examples/README.md)
 
 ---
 
-## What's Inside (v3.1)
+## What's Inside (v3.6)
 
-1. **Approved GPU Multi-Layer 3D Diorama Engine (`scripts/diorama3d/` + `references/diorama-3d-engine.md`):**
-   - **3–5 Layer RGBA Z-Depth Splitting (`scripts/split_diorama_layers.py`):** Uses `Depth-Anything-V2` + halo-free Navier-Stokes BG inpainting + scanline-normalized 3-row team depth splitting so backgrounds, midgrounds, heroes, foreground silhouettes, and multi-person casts sit on independent Z-planes and enter **1-by-1** with real DOF parallax.
-   - **Dual-Scene Overlapping 3D Transitions (`overlaps`):** Bans harsh radial zoom-blur hard cuts in favor of `12–20f` overlapping layered blends, **90° Floor-to-Wall 3D Camera Pitch-Up**, **Continuous War-Room Pull-Back past volumetric pendant lamps (`kind=29`) + 3D Curled Newspapers (`deform.w=4`)**, **Fixed-3D-World Scattered Serif Camera Fly-Back**, **3-Row Separated Team Crane Pull-Back**, and **Physical Dark Curtain Slide-Up → `O`-Dot Portal → 3-Layer Vintage CRT Pull-Back**.
-   - **Reference-Exact `DffBJweOo9e` Typography & Animations (`lens.py`):** `slam_lockup` (`PragmaticaBlackObl`), `ribbon_pill` (`NeueHaasGrotDisp-95Black` horizontal stretch + L→R white blur sweep), `flat_pop_word` (`FRAHV` paper-grit ink), `retro_card_pop` (`COOPBL` expanding textured card with crisp white rim), fixed-3D space serif (`timesi`), and blinking-cursor `typing_pill` (`arialbd`).
-   - **Blazing-Fast GPU Rendering + Editable AE `.aep`:** Renders `1,650` frames (`1080x1920`) with `2x–4x` sub-frame motion blur in `~40s` on RTX GPUs, encodes `< 20 MB` NVENC master (`alimiter <= -1.0 dB`), and packages an editable After Effects 2024 `.aep` (`ae_packager_template.jsx`).
-2. **Block Hammer ID × Vox 4-Engine Voice-Over Pipeline (`scripts/generate_vox_voice.py`):**
-   - **`elevenlabs-v3`** (`Liam`, `stability: 0.0`, acting tags `[serious]`/`[whispers]`/`[excited]`), **`elevenlabs-v2`**, **`gemini-puck`**, and **`gemini-charon`** (0 ElevenLabs quota), with Pass-1 raw Whisper prefix-leak/tail-click auto-trimming, `-16 LUFS` mastering, and `whisper_words.json`.
-3. **28 Scene Archetypes × 12 Transitions × 5 Cadence Flavors (`references/scene-variation-cookbook.md`):**
-   - Forensic library synthesized across **7 EarnEdits / Vox reference reels** (`DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`).
+1. **Zero-Template Uniqueness Contract + 28 Archetypes × 12 Transitions × 8 Instagram Forensic References:**
+   - Distilled from pixel-by-pixel audits of **8 EarnEdits / Vox vertical reels** (`DhXxC38INW1`, `DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`).
+   - Enforces a unique Cold Open, `>= 5` distinct visual worlds & surface polarities, `>= 5` transition mechanics, bespoke story-native schematics/charts, and a unique Closing Bookend on every single video.
+2. **GPU Multi-Layer 3D Diorama + Tactile Halftone Print Engine (`scripts/diorama3d/`, `41` Shaders `kind=0..41`):**
+   - **Real-Face Archival Priority & Panoramic 3D Splitting (`scripts/split_diorama_layers.py`):** Prioritize real documentary faces & locations first (trimmed clean of corner logos), split full-width landscape photos into 3–5 RGBA Z-planes (`Depth-Anything-V2` + halo-free Navier-Stokes BG inpaint), and pan smoothly across wide `layer3d(..., aspect_w=9.6*(W/H), aspect_h=9.6)` planes.
+   - **R6-Exact Floating Curved Paper Physics (`deform.w = 4`):** Subdivided `flex` grid with living breeze curl (`curl >= 0.20`), damped spring wobble, UV-locked Multiply yellow highlights (`kind=14/15/38`), and specular lens glints — never stiff flat cardboard.
+   - **Silky `30 fps` + `4x` Motion-Blurred Transitions × `16 fps` Tactile Print Optics (`post_dhxx16.frag`):** Smooth `14–22f` dual-scene `overlaps`, curved circular bottom-to-top arc wipes (`kind=41`), velocity-matched OOF roll-tilts, curved torn-paper dissolves (`kind=38`), and soft UV edge-feathered wide maps (`kind=40`) paired with global 45° `2.67 px` halftone dot-screen, `±1.7 px` chromatic fringe, `16 fps` stepped grain/red-ovals/waveforms/puffs, and 5 strobe modes.
+   - **Blazing-Fast GPU Rendering + Editable AE `.aep`:** Renders `1,470–1,650` frames (`1080x1920`) with `2x–4x` sub-frame motion blur in `~40–56s` on RTX 3060, encodes `< 20 MB` NVENC master (`alimiter <= -1.0 dB`), and packages editable After Effects 2024 `.aep` (`ae_packager_template.jsx`, `DONE totalErrors=0`).
+3. **Block Hammer ID × Vox 4-Engine Voice-Over & Beat-Synced Viral BGM Sidechain Pipeline (`scripts/generate_vox_voice.py` + `references/voice-production-bible.md`):**
+   - `elevenlabs-v3` (`Liam`), `elevenlabs-v2`, `gemini-puck`, `gemini-charon` + Pass-1 raw Whisper auto-trimmer + curated viral documentary BGM drop alignment + `900 Hz / 2.2 kHz` vocal-pocket EQ carve + `sidechaincompress` ducking + lossless `-c:v copy` instant BGM swaps.
 4. **4-Path Authentic Asset Generation + Mode B Headless AE 2024 Motion Engine (`scripts/ae_motion_lib.jsxinc` v2.1):**
-   - Real Esri World Imagery satellite mosaics (`fetch_esri_satellite_map.py`), chroma cutouts & tip-locked marker hands (`process_cutouts_and_vfx.py`), 12 steady editorial textures (`generate_editorial_textures.py`), and 6-DOF AE 3D camera + 15fps paper-cut collage library (`ae_motion_lib.jsxinc`).
+   - North-padded Esri World Imagery satellite mosaics (`fetch_esri_satellite_map.py`), chroma cutouts & tip-locked marker hands (`process_cutouts_and_vfx.py`), 12 steady editorial textures (`generate_editorial_textures.py`), and 6-DOF AE 3D camera + 15fps paper-cut collage library.
 
 ---
 
@@ -49,35 +52,22 @@ python -m pip install -r "$skill/scripts/requirements.txt"
 
 ---
 
-## Quick Usage (Mode A — Approved Multi-Layer 3D Diorama Standard)
+## Quick Usage (Mode A — Unified Hybrid 3D Standard)
 
-### 1. Generate Broadcast Voice-Over + Word Timestamps
 ```powershell
-python "$skill/scripts/generate_vox_voice.py" `
-  --engine elevenlabs-v3 --text-file ./script.txt --out-dir ./audio
-```
+# 1. Generate Broadcast Voice-Over + Word Timestamps
+python "$skill/scripts/generate_vox_voice.py" --engine elevenlabs-v3 --text-file ./script.txt --out-dir ./audio
 
-### 2. Split Scene Plates & Multi-Person Cutouts into Independent 3D RGBA Layers
-```powershell
-python "$skill/scripts/split_diorama_layers.py" scene --in assets/plate_office.png --out-dir assets/layers --prefix office --cuts 34,86,196
-python "$skill/scripts/split_diorama_layers.py" team  --in assets/investigate.png  --out-dir assets/layers --prefix inv
-```
+# 2. Split Real Archival/Scene Plates into Independent 3D RGBA Layers (full landscape aspect for multi-person photos!)
+python "$skill/scripts/split_diorama_layers.py" scene --in assets/real_scene.png --out-dir assets/layers --prefix s01 --cuts 34,86,185
 
-### 3. Fast 3-Second GPU QA Stills → Full 30fps Render (~40s) → `< 20 MB` Release & Decoded Audit
-```powershell
-# Preview key scenes & 1-by-1 overlap frames in ~3s:
-python "$skill/scripts/diorama3d/render_pipeline.py" qa 22 54 62 95 178 456 488 756 956 1168 1264 1345 1546 1632
+# 3. 3-Second GPU QA Stills -> Full 30fps+4xMB Render (~50s) -> < 20 MB Release & Decoded Audit
+python "$skill/scripts/diorama3d/render_pipeline.py" qa 12 82 286 364 412 486 578 838 1068 1126 1264 1435
+python "$skill/scripts/diorama3d/render_pipeline.py" render 0 1470 Film
+python "$skill/scripts/diorama3d/render_pipeline.py" release --film assets/Film.mp4 --audio audio/master_audio.wav --out Master.mp4
+python "$skill/scripts/diorama3d/render_pipeline.py" check --mp4 Master.mp4 --out-dir qa
 
-# Render full 1080x1920 @ 30fps with 2x-4x sub-frame motion blur:
-python "$skill/scripts/diorama3d/render_pipeline.py" render 0 1650 Film
-
-# Encode < 20 MB broadcast MP4 + run full decoded pixel/audio audit:
-python "$skill/scripts/diorama3d/render_pipeline.py" release --film assets/Film.mp4 --audio assets/Recut.wav --out Master_3D.mp4
-python "$skill/scripts/diorama3d/render_pipeline.py" check --mp4 Master_3D.mp4 --out-dir qa
-```
-
-### 4. Package Editable After Effects 2024 Project (Headless)
-```powershell
+# 4. Package Editable After Effects 2024 Project (Headless)
 & 'C:\Program Files\Adobe\Adobe After Effects 2024\Support Files\AfterFX.com' `
   -noui -m -s "$.evalFile('C:/path/to/Build_Master.jsx');"
 ```
@@ -86,13 +76,14 @@ python "$skill/scripts/diorama3d/render_pipeline.py" check --mp4 Master_3D.mp4 -
 
 ## Skill Layout
 
-- [`SKILL.md`](SKILL.md) — Mode A (Default Multi-Layer 3D Diorama) & Mode B (Archival AE) workflow + 10-point release gate
-- [`references/diorama-3d-engine.md`](references/diorama-3d-engine.md) — Complete Approved R6 GPU 3D Diorama Engine Bible (Z-planes, `overlaps`, `DffBJweOo9e` typography, shader catalog `kind=0..30`)
-- [`references/voice-production-bible.md`](references/voice-production-bible.md) — Block Hammer ID × Vox 4-engine voice guide, Whisper auto-trim & broadcast audio rules
+- [`SKILL.md`](SKILL.md) — Zero-Template Uniqueness Contract, Unified Hybrid v3.6 workflow & 10-point release gate
+- [`references/diorama-3d-engine.md`](references/diorama-3d-engine.md) — GPU 3D Diorama Engine Bible (`kind=0..41`, Z-planes, `overlaps`, `deform.w=4` curved paper, `post_dhxx16.frag`)
+- [`references/dhxxc38inw1-forensic-dna.md`](references/dhxxc38inw1-forensic-dna.md) — Per-frame forensic dissection of `DhXxC38INW1` (45° halftone, chromatic fringe, strobes, torn-paper dissolve)
+- [`references/voice-production-bible.md`](references/voice-production-bible.md) — Block Hammer ID × Vox 4-engine voice guide, viral documentary BGM drop sync & sidechain vocal-pocket mixing
 - [`references/scene-variation-cookbook.md`](references/scene-variation-cookbook.md) — 28 scene archetypes, 12 transition mechanics, 5 cadences & 6 sampled palettes
-- [`references/asset-generation-bible.md`](references/asset-generation-bible.md) — 4-path asset hierarchy, ImageGen prompt contracts, extraction rules & Windows font stack
+- [`references/asset-generation-bible.md`](references/asset-generation-bible.md) — Real-Face Archival Priority, panoramic 3D splitting, north-padded Esri maps & Windows font stack
 - [`references/animation-motion-bible.md`](references/animation-motion-bible.md) — Speed-graph physics, multi-layer 3D laws, radial vignette blur & Galway polarity type
 - [`references/ae-headless-guardrails.md`](references/ae-headless-guardrails.md) — AE 2024 headless flags, `setParentWithJump` 3D pivot math & safe effects allowlist
-- [`scripts/diorama3d/`](scripts/diorama3d/) — Turnkey GPU ModernGL 3D Diorama Engine (`scene.vert`, `scene.frag`, `post.frag`, `studio.py`, `lens.py`, `type.py`, `render_pipeline.py`, `ae_packager_template.jsx`)
+- [`scripts/diorama3d/`](scripts/diorama3d/) — Turnkey GPU ModernGL 3D Diorama Engine (`scene.vert`, `scene.frag`, `post.frag`, `post_dhxx16.frag`, `studio.py`, `lens.py`, `type.py`, `render_pipeline.py`, `ae_packager_template.jsx`)
 - [`scripts/`](scripts/) — `split_diorama_layers.py`, `generate_vox_voice.py`, `fetch_esri_satellite_map.py`, `process_cutouts_and_vfx.py`, `generate_editorial_textures.py`, `ae_motion_lib.jsxinc`, `audit_vertical_reel.py`
-- [`examples/`](examples/) — Approved R6 3D Diorama showcase (`r6_diorama_example.mp4`, `r6_showcase_grid.jpg`, `r6_shots_blueprint.py`) + Mode B archival collage (`vox_r7_example.mp4`, `Build_R7.jsx`)
+- [`examples/`](examples/) — Cebongan V5 blueprint (`cebongan_v5_master_blueprint.py`, `v5_showcase_grid.jpg`), R6 3D Diorama (`r6_diorama_example.mp4`, `r6_shots_blueprint.py`), Mode B archival (`vox_r7_example.mp4`, `Build_R7.jsx`)

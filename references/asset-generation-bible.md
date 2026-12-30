@@ -22,10 +22,12 @@ Wikimedia Commons often rate-limits (`403`/`429`), whereas **Esri World Imagery*
   ```
 - **Rule:** Always pass the generated `map_coords.json` coordinates directly into AE flight curves and PiP anchors so markers sit dead-on real geography.
 
-### B. Archival Portraits, Headlines & Real Locations
-- Fetch public-domain historical photos (Wikimedia REST/API with descriptive `User-Agent`, USGS, NASA, Library of Congress) for real people, cities, landmarks, and newspaper clippings.
-- Grade historical skylines to cool slate-teal atmospheric contrast (`luma * 0.74..0.86`) when compositing under storm clouds, and add a soft top-edge alpha feather so clouds blend naturally behind spires/rooflines.
-- Turn raw archival portraits into **authentic torn-paper B&W stickers** with `scripts/process_cutouts_and_vfx.py torn-cutout` (GrabCut foreground isolation + high-contrast newsprint curve + `~14px` rough organic torn white border).
+### B. Real-Face Archival Priority Law & Panoramic 3D Splitting (MANDATORY for Real History / News!)
+- **ALWAYS prioritize genuine archival faces & real event photos FIRST** (public news `og:image`, Wikimedia REST/API with descriptive `User-Agent`, USGS, NASA, Library of Congress). Use generic silhouette/avatar icons **ONLY** when real faces truly cannot be found anywhere online!
+- **Trim Agency Watermarks Cleanly:** Before using any news photo, crop out tiny corner badges (e.g., bottom-left `ANTARAFOTO` or top-right channel logos) and verify on a QA contact sheet via `read_file`.
+- **Keep Full-Width Panoramic Aspect When 3D-Splitting Multi-Person Photos:** NEVER pre-crop a `16:9` or `3:2` multi-person news photo into a skinny `9:16` strip (it chops faces on the sides!). Run `split_diorama_layers.py scene` at full landscape aspect (`target_h=1080`) with adaptive depth cuts between background wall → seated/standing people → foreground heads, and render with `layer3d(..., aspect_w=9.6*(W/H), aspect_h=9.6, kind_id=40)` so 3D cameras pan seamlessly across ALL real faces with zero edge cuts!
+- **North-Padded Esri Satellite Maps (Zero Top Edge Cut!):** When building tilted 3D maps (`R(-18°..-22°, 0, 0)`), pad the Esri `bbox` generously north and south so pinned cities sit inside **`y = 38–62%`** of the `3200×2400` canvas (`> 1,000 px` of real terrain above the northernmost pin!), clean any duplicate auto-baked Esri labels before burning editorial typography, and render with **`kind = 40`** (soft procedural UV edge-feather)!
+- Grade historical skylines to cool slate-teal atmospheric contrast (`luma * 0.74..0.86`) when compositing under storm clouds, and turn raw archival portraits into **authentic torn-paper B&W stickers** with `scripts/process_cutouts_and_vfx.py torn-cutout` (or clean opaque `2×2` real-face archival dossier cards — zero translucent card overlap!).
 
 ---
 

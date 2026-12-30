@@ -2,27 +2,37 @@
 name: vox-documentary-reel
 description: >-
   Produce studio-grade 9:16 vertical Vox / EarnEdits documentary reels end-to-end.
-  Default approved standard (v3.2): GPU Multi-Layer 3D Diorama Engine (Depth-Anything-V2
-  3-5 plane RGBA layer separation, 1-by-1 staggered dual-scene 3D blends, native 30fps
-  with 4x sub-frame motion blur, Anti-Template Creative Diversity Law requiring 100%
-  unique openings/endings/visual worlds per story across 28 archetypes & 35 shaders,
-  plus editable After Effects 2024 .aep packaging). Also includes Block Hammer ID
-  expressive voice-over generation (ElevenLabs v3/v2 & Gemini Flash TTS + Whisper sync)
-  and Mode B archival 15fps paper-cut AE collage (<20 MB NVENC master).
+  Definitive standard (v3.6): Unified Hybrid Engine combining Real-Face Archival Priority
+  & panoramic 3-5 plane 3D character dioramas (Depth-Anything-V2), R6-exact floating
+  curved paper physics (deform.w=4), silky 30fps + 4x motion-blurred transitions
+  (overlaps, curved arc wipes kind=41, OOF roll-tilts, curved torn-paper dissolves kind=38),
+  soft UV edge-feathered wide maps (kind=40), global 45-deg 2.67px halftone + 16fps tactile
+  print accents, strict Anti-Template Uniqueness Contract (100% original Cold Open, scene
+  order, visual worlds & ending every reel across 28 archetypes & 41 shaders), beat-synced
+  viral documentary BGM with sidechain vocal-pocket ducking, Block Hammer ID voice-over
+  (ElevenLabs v3/v2 & Gemini Flash TTS + Whisper sync), and editable AE 2024 .aep packaging.
 ---
 
-# Vox Documentary Reel (v3.5 — Definitive Hybrid Standard: Real-Face Panoramic 3D × R6 Curved Paper × Silky 30fps Transitions × 45° Halftone)
+# Vox Documentary Reel (v3.6 — Definitive Hybrid Standard: Anti-Template Unique Visuals × Panoramic Real-Face 3D × R6 Curved Paper × Silky 30fps Transitions × 45° Halftone)
 
 Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels (`< 20 MB`) end-to-end. Distilled from forensic pixel & audio-stem audits of **8 EarnEdits / Vox vertical reels** (`DhXxC38INW1`, `DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`), our **GPU Multi-Layer 3D Diorama + Tactile Halftone Print Engine** (`post_dhxx16.frag` + `41` shaders), **8 headless AE 2024 builds**, and **25+ Block Hammer ID voice-over productions**.
 
-> **UNIFIED HYBRID STANDARD v3.5 (MANDATORY — NEVER VIOLATE THESE 5 PILLARS!):**
-> 1. **Real-Face Archival Priority & Panoramic 3D Character Dioramas (`>= 60%` of scenes):** For real historical/news subjects, **ALWAYS prioritize authentic real faces & locations from public archival/news photos** (trimmed cleanly of corner logos; use generic silhouettes/avatars ONLY if genuine faces truly cannot be found!). Split full-width landscape photos into 3–5 RGBA Z-planes (`Depth-Anything-V2`) and stage them on wide panoramic 3D planes (`layer3d(..., aspect_w=..., aspect_h=9.6)`) so 6-DOF cameras glide smoothly across real subjects without tight 9:16 face cropping.
-> 2. **R6-Exact Floating Curved Paper Physics (`deform.w == 4`):** Floating newspapers, transfer orders, and dossiers MUST use the subdivided `flex` mesh with **`deform.w = 4`** (`curl >= 0.14..0.22` persistent living breeze flex + damped spring `wob` + aerodynamic swoop + UV-locked Multiply yellow highlights directly inside `kind=14/15/38`) — **NEVER** a rigid flat rectangle (`deform.w = 1` decaying to 0)!
+> **ZERO-TEMPLATE UNIQUENESS CONTRACT (RULE #1 — ABSOLUTELY NON-NEGOTIABLE!):**
+> **Craft DNA is constant; visual structure MUST be 100% unique every single video!**
+> - **NEVER** treat `examples/r6_shots_blueprint.py` or `examples/cebongan_v5_master_blueprint.py` as fill-in-the-blank templates!
+> - **NEVER** copy-paste the same Cold Open, scene sequence, transition order, infographic layout, props, or Closing Bookend from a previous reel or from any of the 8 reference reels!
+> - **EVERY new reel MUST invent from scratch:**
+>   1. A **bespoke Cold Open** tailored exclusively to *this* story's hook.
+>   2. A fresh rotation of **`>= 5` distinct visual worlds & surface polarities** picked from the [28-Archetype Cookbook](./references/scene-variation-cookbook.md) (plus 1–2 brand-new topic-native schematics/charts).
+>   3. A fresh rotation of **`>= 5` distinct transition mechanics** from the 12-transition library (never the same transition chain twice).
+>   4. A **story-resonant Closing Bookend** unique to *this* reel's emotional thesis.
+
+> **UNIFIED HYBRID CRAFT PILLARS (v3.6 — CONSTANT QUALITY STANDARD):**
+> 1. **Real-Face Archival Priority & Panoramic 3D Character Dioramas (`>= 60%` of scenes):** For real historical/news subjects, **ALWAYS prioritize authentic real faces & locations from public archival/news photos** (trimmed cleanly of corner logos; use generic silhouettes/avatars ONLY if real photos truly cannot be found!). Split full-width landscape photos into 3–5 RGBA Z-planes (`Depth-Anything-V2`) and stage them on wide panoramic 3D planes (`layer3d(..., aspect_w=9.6*(W/H), aspect_h=9.6)`) so 6-DOF cameras glide smoothly across real subjects without tight 9:16 face cropping.
+> 2. **R6-Exact Floating Curved Paper Physics (`deform.w == 4`):** Floating newspapers, memos, transfer orders, and dossiers MUST use the subdivided `flex` mesh with **`deform.w = 4`** (persistent living breeze curl `>= 0.20` + damped spring `wob` + aerodynamic swoop + UV-locked Multiply yellow highlights directly inside `kind=14/15/38`) — **NEVER** a rigid flat rectangle (`deform.w = 1` decaying to 0)!
 > 3. **Silky `30 fps` + `4x` Motion-Blurred 3D Cameras & 10/10 Transitions × `16 fps` Tactile Print Accents:** NEVER quantize 3D camera flights, curved paper swoops, or scene transitions down to bare 16fps without motion blur (makes transitions feel stiff!). Drive ALL 3D cameras, 1-by-1 layer entries, `14–22f` dual-scene `overlaps`, curved circular arc wipes (`kind=41`), OOF roll-tilts, and curved torn-paper dissolves (`kind=38` on `flex`+`deform.w=4`) at **silky native `30 fps` + `4x` sub-frame GPU motion blur (`fast_windows`)**, while applying **`q16(f)`** strictly to tactile 2D print accents (red pen ovals `kind=36`, crinkled puffs, live waveform `kind=37`, typewriter, grain `tm16`) + global 45° `2.67 px` halftone & `±1.7 px` chromatic fringe (`post_dhxx16.frag`)!
 > 4. **Zero Hard Layer Edge Cuts:** Pad Esri satellite map bounding boxes generously north/south so pinned cities sit inside `y = 38–62%` of the `3200×2400` canvas (`> 1,000px` real terrain margin above tilted horizons), apply **`kind = 40`** (soft procedural UV edge-feather) on tilted maps & wide backgrounds, and keep `scale_mul >= 1.28` on all 3D BG planes. Never overlap translucent dossier cards mid-fade (`2×2` clean opaque gallery).
-> 5. **Anti-Template Creative Diversity Law:** NEVER clone the same opening, ending, scene order, or props from another reel! Reference [`examples/cebongan_v5_master_blueprint.py`](./examples/cebongan_v5_master_blueprint.py) and [`examples/r6_shots_blueprint.py`](./examples/r6_shots_blueprint.py) as API syntax examples only.
-
-> **ANTI-TEMPLATE CREATIVE LAW (MANDATORY):** The Multi-Layer 3D Diorama craft quality (3–5 separated RGBA layers entering 1-by-1, overlapping dual-scene blends, creamy DOF, silky 30fps, clean editorial typography) is our **constant standard** — **NEVER clone the same opening, ending, scene order, or props across different videos!** Every single reel MUST invent a fresh Cold Open, alternate `>= 5` distinct visual worlds & surface polarities from our 28-archetype Cookbook, include topic-native infographics/schematics/data charts, and end with a unique story-resonant bookend.
+> 5. **Beat-Synced Viral Documentary BGM + Sidechain Vocal-Pocket Mix:** Audition (`read_file` audio) and scan BGM RMS energy so the track's intro build-up spans Act 1 and the **main viral orchestral/synth drop lands dead-on the Act 2 turning point**, carved cleanly at `900 Hz` & `2.2 kHz` with true `sidechaincompress` triggered by the raw voiceover (never double-stack BGM!).
 
 ## Two Production Modes (Default = Mode A!)
 
@@ -63,7 +73,7 @@ Reusable scripts inside `./scripts/`:
 1. Read [Voice Production Bible](./references/voice-production-bible.md) and generate narration via `python scripts/generate_vox_voice.py --engine <elevenlabs-v3|elevenlabs-v2|gemini-puck|gemini-charon> --text-file script.txt --out-dir ./audio`.
    - Always listen to `audio/voiceover.mp3` via `read_file` to verify zero prompt leaks or tail clicks before editing.
 2. Partition the reel into `10–14` high-contrast beats (`1.5–5.5s` each; zero static hold `> 5s`). Design **topic-native 3D centerpieces** (NEVER clone reference landmarks like the Moon from `DffBJweOo9e` into unrelated stories!).
-3. Mix sub-bass-anchored documentary BGM (`75–93%` energy `< 200 Hz`, ducked `4–10 dB` under narration) + anticipatory foley whooshes (`-100ms` to `-140ms` pre-cut lead), soft shutters, marker strokes, and sub-hits. Lock export master `<= -1.0 dB` true peak.
+3. Mix beat-synced documentary BGM (curated viral dark-documentary track or sub-bass drone aligned so the main drop lands on Act 2's turning point; carve `900 Hz` & `2.2 kHz` vocal pocket + `sidechaincompress` ducked under raw `voiceover_tight.wav`, NEVER double-stacking BGM!) + subtle anticipatory foley whooshes (`-100ms` to `-140ms`). Lock export master `mean -17..-14 dB`, `max <= -1.0 dB` true peak, `0` clips, and listen via `read_file` before muxing!
 - **Done when:** `master_audio.wav`, `whisper_words.json`, and an original beat table covering `100%` of frames are locked and audibly verified.
 
 ### Phase 2 — Multi-Plane 3D Asset Production & RGBA Layer Separation
@@ -110,7 +120,7 @@ Every release must verify all 10 criteria from decoded files (never assume from 
 4. Every photographic scene is separated into `>= 3` RGBA Z-depth layers entering **1-by-1** with real DOF (zero flat 1-layer zooms).
 5. Zero harsh radial zoom-blur hard cuts (`overlaps` dual-scene blends used across transitions) and `frozen_runs_ge12f = []`.
 6. Crisp editorial typography & animations verified visually (no skinny `Impact` extrusions, zero overlapping timeline/chart labels, generous margins inside cards/columns).
-7. **Anti-Template Creative Originality Verified:** Unique Cold Open, unique Closing Bookend, `>= 5` distinct visual worlds/surface polarities, bespoke topic-native data/schematics, and ZERO cloned scene sequences or props from prior reels or reference landmarks.
-8. Zero cut-off titles, zero head/card overlaps, zero Telea triangle inpaint wedges, and tip-locked marker alignment.
-9. Native `30 fps` silky motion with `2x–4x` sub-frame motion blur (Mode A) or verified `15/10 fps` editorial cadence without jitter/flicker (Mode B).
+7. **Anti-Template Creative Originality Verified:** Unique Cold Open, unique Closing Bookend, `>= 5` distinct visual worlds/surface polarities, `>= 5` transition types, bespoke topic-native data/schematics, and ZERO cloned scene sequences, templates, or props from prior reels (`r6`, `cebongan_v5`) or reference landmarks.
+8. **Real-Face Priority, Curved Paper & Zero Edge-Cut Integrity:** Authentic archival faces prioritized over avatars; floating documents/newspapers use R6 `deform.w=4` curved physics (`curl >= 0.20`); zero hard map/layer edge cutoffs (`kind=40` + north-padded maps + `scale_mul >= 1.28`); zero cut-off titles, zero translucent card overlaps, zero Telea triangle wedges.
+9. **Silky `30 fps` + `4x` Motion Blur × `16 fps` Tactile Print Hybrid:** Native `30 fps` silky motion with `4x` sub-frame motion blur across all transitions/cameras/curved papers (`fast_windows`) paired with global 45° halftone + `16 fps` tactile print accents (`q16`), plus beat-synced single-BGM sidechain mix audibly verified via `read_file`.
 10. All decoded QA contact sheets & motion strips visually inspected via `read_file` before delivery.

@@ -69,3 +69,36 @@ Measured across Demucs stems from all 6 studied EarnEdits/Vox reels (`DhfXhSQuWc
 ### Curated Foley Taste Rules
 - **USE:** Soft vintage camera shutter (`camera.wav`), brush-filtered paper glides, marker/grease-pencil strokes, subtle UI ticks, deep sub-bass drops (`< 120 Hz`), clean air whooshes.
 - **AVOID:** Harsh metallic shutter clicks, repetitive clicking scroll bursts, overly loud synthetic laser/sword hits, or un-limited `0.0 dBFS` clips.
+
+---
+
+## 4. Viral Documentary BGM Curation, Beat-Drop Alignment & Sidechain Mix (v3.6)
+
+### A. Proven Viral Documentary BGM Palette (Rotate Per Story Mood — Never Repeat One Track Everywhere!)
+| Story Mood | Viral Tracks (Instrumental / Slowed) | Best Narrative Fit |
+|---|---|---|
+| **Dark True-Crime / Military / Conspiracy** | Soap&Skin — *Me and the Devil (Slowed Inst.)*, VØJ & Narvent — *Memory Reboot (Slowed)*, Kevin MacLeod — *Black Vortex* (CC-BY) | Cold cases, raids, trials, dark investigations |
+| **Chronological Escalation / Geopolitics** | Ludwig Göransson — *Can You Hear The Music (Slowed)*, Trent Reznor — *Hand Covers Bruise* / *In Motion* | Minute-by-minute crises, heists, corporate/tech thrillers |
+| **Tragic Dark History / Existential** | Øneheart & reidenshi — *Snowfall (Slowed + Reverb)*, Gibran Alcocer — *Idea 10 / Idea 22 (Slowed)* | Historical tragedies, quiet reflective endings |
+| **Night Noir / Urban / High-Velocity 3D** | Mr.Kitty — *After Dark (Slowed Inst.)*, Hans Zimmer — *Cornfield Chase (Slowed Dark Piano)* | Night scenes, kinetic 3D transitions, dramatic verdicts |
+
+### B. Mandatory Beat-Drop Alignment & Sidechain Vocal-Pocket Workflow
+1. **Audition & Scan RMS First:** Always listen to the candidate BGM via `read_file` (`AudioOptions`) and inspect 3-second RMS energy buckets to locate the exact **build-up** (`t_start`) and **main orchestral/bass drop** (`t_drop`).
+2. **Align Drop to Act 2 Turning Point:** Choose `ss = t_drop - t_video_climax` so Act 1 rides the rising tension and the **main viral drop hits dead-on the story's turning point** (e.g., `t_bgm_start = 37.5s` on *Me and the Devil* lands the 0:57.9 drop right on `20.4s` raid entry and the 1:24.0 hit on the `46.5s` closing title!).
+3. **Never Double-Stack BGM:** Always mix fresh from raw `voiceover_tight.wav` + the chosen BGM — NEVER layer a new BGM over an existing `master_audio.wav`.
+4. **Broadcast Sidechain + Vocal-Pocket EQ Command (Verified `-16.8 dB` mean / `-1.4 dB` max / `0` clips):**
+   ```powershell
+   $filter = "[0:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=49.0,atrim=0:49.0," +
+             "highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=1.6,volume=1.34,asplit=2[vo_mix][vo_sc];" +
+             "[1:a]atrim=start=37.5:duration=49.0,asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo," +
+             "equalizer=f=900:t=q:w=1.0:g=-2.2,equalizer=f=2200:t=q:w=1.2:g=-3.8,volume=0.45," +
+             "afade=t=in:st=0:d=0.45,afade=t=out:st=47.2:d=1.8[bgm_eq];" +
+             "[bgm_eq][vo_sc]sidechaincompress=threshold=0.018:ratio=4.5:attack=16:release=260:makeup=1.0[bgm_duck];" +
+             "[vo_mix][bgm_duck]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.82:level=disabled:attack=0.1:release=50[out]"
+   ffmpeg -v error -y -i audio/voiceover_tight.wav -i audio/bgm_viral/track.mp3 `
+     -filter_complex $filter -map "[out]" -c:a pcm_s16le -ar 48000 -ac 2 audio/master_audio.wav
+   # Lossless 0.3s video stream-copy swap (zero video quality loss!):
+   ffmpeg -v error -y -i Master_Orig.mp4 -i audio/master_audio.wav `
+     -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart Master_Final.mp4
+   ```
+5. **Listen to Final Mix via `read_file`:** Confirm crisp VO intelligibility, dead-on drop sync, smooth ducking, and zero distortion before delivery.
