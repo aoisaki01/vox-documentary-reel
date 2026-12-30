@@ -203,7 +203,7 @@ def start(f):
     G.enable(gl.BLEND); flat(); cam(); A['strength'].value = 0.
     blur = .00045; flash = 0.; grain = .042; smear = 0.; redcast = 0.; fall = .90; iris = 0.
     A['bw'].value = 0.; A['focus'].value = 3.0; A['time'].value = float(f)
-    A['photo'].value = 1
+    if 'photo' in A: A['photo'].value = 1
 
 def finish(f):
     flat(); G.disable(gl.BLEND); G.copy_framebuffer(res, ms); tx.build_mipmaps(0, 4); out.use(); tx.use(0)
