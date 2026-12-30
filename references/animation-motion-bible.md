@@ -101,6 +101,28 @@ For the complete **28-archetype visual library** across 5 distinct visual worlds
 
 ---
 
+## 5b. True Multi-Layer 3D Diorama Engine & `DffBJweOo9e` Typography Laws (v3.0)
+
+Distilled from forensic frame-by-frame dissection of `DffBJweOo9e` and validated in `Bangladesh_Heist_R6.mp4` (`40.7s` GPU render, `18.44 MB`, `frozen_runs = []`):
+
+1. **NEVER Glue Background & Objects onto One Flat Layer:**
+   - Every major photographic scene MUST be separated into **3–5 genuine RGBA Z-planes** (`Far BG Z=-3.2` → `Midground Z=-1.0` → `Hero Subject Z=+0.3` → `Foreground Occlusion Z=+2.1`) via `scripts/split_diorama_layers.py` (`Depth-Anything-V2` + halo-free Navier-Stokes BG inpainting) or pure `#00FF00` chroma-key cutouts!
+   - Multi-person hero lineups MUST be split via row-relative depth (`split_diorama_layers.py team`) into **3 independent Z-rows** (Front Hero `Z=+0.65`, Mid Pair `Z=-0.25`, Back Pair `Z=-1.15`) so all figures enter 1-by-1 and visibly fan out in true 3D parallax during crane pull-backs.
+2. **1-by-1 Staggered Layer Entry + Dual-Scene Overlapping 3D Transitions (Zero Basic Zoom-Blur Cuts!):**
+   - Ban harsh single-frame radial zoom-blur cuts (`smear > 0.06` over a hard scene boundary)!
+   - Use **12–20 frame dual-scene overlap windows** where the outgoing 3D scene smoothly recedes/defocuses while the incoming scene's layers enter **1-by-1 staggered by `4–6f` each** (`BG → Mid → Hero → FG`) with smooth quartic deceleration (`1 - (1-x)^4`) and per-layer real Camera Depth-of-Field blur (`dof` LOD).
+   - Rotate physical 3D camera transitions: **90° Floor-to-Wall 3D Pitch-Up** (flat ground typography folds into horizon revealing upright cards in starry space), **Continuous 3D Pull-Back out of a Chalkboard/CRT Screen** past hanging volumetric pendant lamps, **Fixed-3D-World Scattered Serif Camera Fly-Back & Un-Roll** (words stay fixed at staggered 3D `(X, Y, Z)` while ONLY the camera moves!), and **Physical Dark Textured Curtain Slide-Up → `O`-Dot Circular Portal → 3-Layer Vintage CRT Pull-Back**.
+3. **Reference-Exact `DffBJweOo9e` Font & Text Animation Contract (Zero Skinny `Impact` Extrusion!):**
+   - **Wide Oblique Opening Lockup:** `PragmaticaBlackObl.otf` / `NeueHaasGrotDisp-96BlackItalic` — unified 2-line 3D scale slam (`2.25x → 1.0x`) + tracked small subtitle underneath (NOT slow letter-by-letter 3D tumbling!).
+   - **Glossy Crimson Ribbon Pill (`1950s` style):** `NeueHaasGrotDisp-95Black` inside a glossy beveled pill stretching horizontally open from a narrow sliver (`0.14x → 1.0x`) while text sweeps left-to-right with a bright white light-blur trail.
+   - **Floor, Curtain & CRT Chunky Display:** `FRAHV.TTF` (Franklin Gothic Heavy) — flat surface-textured paper-grit ink popping cleanly word-by-word (`1.22x → 1.0x`, `7f`), zero cheesy dark 3D extrusion sides.
+   - **Retro Glowing Card:** `COOPBL.TTF` (Cooper Black) inside a textured amber/orange rounded card with crisp thin white rim expanding rapidly from a tiny rectangle (`0.16x → 1.0x`) with micro-overshoot + word-by-word pop.
+   - **Fixed-3D-Space Editorial Serif:** `timesi.ttf` (`Times New Roman Italic`) with soft white halo bloom pinned at fixed staggered 3D `(X, Y, Z)` coordinates.
+   - **Search-Bar Typing Pill:** `arialbd.ttf` inside a neon-green pill typing character-by-character with a real blinking vertical cursor `|`.
+4. **Anti-Copycat Originality Rule:** Never clone reference-specific landmarks (such as the Moon from `DffBJweOo9e` Project A119) into unrelated topics — always replace them with topic-native 3D centerpieces (e.g., rotating brushed-steel Bank Vault Lock Rings, engraved Bank Granite Ledger Floor, Architectural Bank Vault Cyber-Matrix Rotunda).
+
+---
+
 ## 6. Sound Design, Voice-Over & Broadcast Mastering Architecture
 
 For the complete **Block Hammer ID × Vox 4-Engine Voice-Over Pipeline** (`elevenlabs-v3`, `elevenlabs-v2`, `gemini-puck`, `gemini-charon`), Whisper prompt-leak/tail-click auto-trimming, and ElevenLabs Free-Tier API rules, see **[Voice Production Bible](./voice-production-bible.md)** and **`scripts/generate_vox_voice.py`**.

@@ -1,6 +1,6 @@
-# Vox Documentary Reel (`vox-documentary-reel` v2.0)
+# Vox Documentary Reel (`vox-documentary-reel` v3.0)
 
-Agent skill for producing studio-grade **`9:16` (`1080x1920`) Vox / EarnEdits vertical documentary-collage reels** end-to-end in **headless Adobe After Effects 2024** (no GUI) — now powered by the **Block Hammer ID × Vox 4-Engine Voice-Over Pipeline** (`ElevenLabs v3/v2` + `Gemini 3.8 Flash TTS Puck/Charon` + Whisper auto-trim & word sync) and a **28-Archetype, 12-Transition Visual Variation System** distilled across **6 studied EarnEdits / Vox reference reels** and **7 headless AE 2024 build iterations** (`rev01`–`rev07`).
+Agent skill for producing studio-grade **`9:16` (`1080x1920`) Vox / EarnEdits vertical documentary-collage & Multi-Layer 3D Diorama reels** end-to-end (headless After Effects 2024 + GPU ModernGL 3D Diorama pipeline) — powered by the **Block Hammer ID × Vox 4-Engine Voice-Over Pipeline** (`ElevenLabs v3/v2` + `Gemini 3.8 Flash TTS Puck/Charon`), **`Depth-Anything-V2` Multi-Plane 3D Layer Splitting (`scripts/split_diorama_layers.py`)**, and a **28-Archetype, 12-Transition Visual Variation System** distilled across **7 studied EarnEdits / Vox reference reels** (including `DffBJweOo9e`).
 
 ![Vox Documentary Reel R7 Showcase](examples/showcase_grid.jpg)
 
@@ -10,7 +10,11 @@ Agent skill for producing studio-grade **`9:16` (`1080x1920`) Vox / EarnEdits ve
 - **Complete Reproducible AE 2024 Headless Build Script (`0` errors, `1846` smooth Bezier keys, `0` linear keys):** [`examples/Build_R7.jsx`](examples/Build_R7.jsx)
 - **Full Example Breakdown & Metrics:** [`examples/README.md`](examples/README.md)
 
-## What's Inside (v2.0)
+## What's Inside (v3.0)
+
+0. **True Multi-Layer 3D Diorama Engine & `DffBJweOo9e` Reference Typography (`scripts/split_diorama_layers.py`):**
+   - Splits single scenes & multi-person cutouts into **3–5 genuinely separated RGBA Z-planes** (`Far BG`, `Midground`, `Hero`, `FG Occlusion` + 3-row team splits) using `Depth-Anything-V2` + halo-free Navier-Stokes inpainting so layers enter **1-by-1** over **12–20f dual-scene overlapping blends** with real per-layer Camera Depth-of-Field (banning harsh radial zoom-blur cuts and 1-layer flat zooms!).
+   - Codifies **90° Floor-to-Wall 3D Camera Pitch-Up**, **Continuous 3D Pull-Back out of Chalkboards/CRTs**, **Fixed-3D-World Scattered Serif Fly-Back**, **Physical Curtain Slide-Up → `O`-Dot Portal**, **Anti-Copycat Topic-Native 3D Centerpieces** (zero cloned moons!), and reference-exact `DffBJweOo9e` font & text animation specs (`PragmaticaBlackObl`, `NeueHaasGrotDisp-95Black` ribbon-stretch pills, `FRAHV.TTF` flat textured pops, `COOPBL.TTF` expanding retro cards, `timesi.ttf` 3D serif, and blinking-cursor typing pills).
 
 1. **Block Hammer ID × Vox 4-Engine Voice-Over Pipeline (`scripts/generate_vox_voice.py`):**
    - **`elevenlabs-v3` (`Liam`, `stability: 0.0`):** Cinematic Indonesian/English delivery with inline acting tags (`[serious]`, `[whispers]`, `[excited]`, `[surprised]`, `[laughs]`).
