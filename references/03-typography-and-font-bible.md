@@ -82,3 +82,23 @@ NEVER feel restricted to the 16 built-in helpers — invent story-native kinetic
    - Pair a small muted/italic setup line (`h = 0.24`, white `#F8F6F0`) with a massive saturated hero word (`h = 0.62–0.74`, crimson `#EC0B23` or electric yellow `#F6FF01`) — e.g., `FALSE` (white) / `ALARM` (yellow), `THE` / `ZODIAC` (white) `KILLER` (red), `What if` (tiny italic) `Fear` (giant red italic).
 5. **Custom Per-Word / Roaming-Light Swap Pattern:**
    - For high-tension reveals (`Dd08TpPONpx f0563–0604`), show **1 single italic word at a time** dead-center (`And` → `here's` → `a` → `strange` → `fact`), hard-swapping strictly on `whisper_words.json` boundaries while a **`roaming_spotlight()`** sweeps across the dark grid behind it — **zero scale bounce**, letting light + vocal rhythm carry 100% of the drama!
+
+---
+
+## 5. Optional Galway-Edit Stepped `15 fps` (`on-2s`) & `7.5 fps` (`on-4s`) Pure-Vertical System (`v5.2`)
+
+Whenever a story benefits from razor-sharp, understated editorial stop-motion kinetic typography (or when the user asks for `7/15 fps` Galway-style text over smooth `30 fps` 3D visuals), use the built-in **`lens.py`** Galway primitives as an **equal optional pillar** alongside the 16 `@earn.edits` choreographies (NEVER force every reel into one single text template!):
+
+| Helper (`lens.py`) | Cadence | Exact Motion & Craft Rule |
+|---|---|---|
+| **`q15(f)` / `q75(f)`** | `15.0 fps` (`on-2s`) / `7.5 fps` (`on-4s`) | Quantizes `int(round(f))` so all `4×` GPU motion-blur subsamples lock onto the **exact same crisp step** (`motionBlur: false` on text!) while 3D `cam()` & 3D layers behind remain silky `30 fps`. **NEVER pass `q15`/`q75`/`q16` into `cam()`!** |
+| **`galway_pop()`** | `fps_step=15` or `8` | **Pure vertical bottom-to-top `Position` ONLY** (`rise=0.34`, ExpoOut `1-(1-t)^4.2` over `6f`, crisp `2f` opacity snap) — **ZERO scale bounce, ZERO tilt, ZERO blur haze, ZERO idle sine wobble!** Optional `15 fps` rough crimson underline (`underline_col='d61922'`). |
+| **`galway_row()`** | `fps_step=15` or `8` | Measures **exact pixel-aspect width via `glyph(word, face)`** (identical to AE `sourceRectAtTime`), centers the row cleanly inside `max_w`, and pops **each individual word 1-by-1 vertically** on its exact `whisper_words.json` frame with mixed color/font contrast (warm white `#FFFBF2` + Stabilo yellow `#FFF22F` glow keyword + warm gold `#F5D94E` italic). |
+| **`galway_cadence()`** | `fps_step=8` (`7.5 fps`) | Rapid single-beat chunky stop-motion word-swap punches synced directly to stressed Whisper syllables. |
+
+### Critical Typography Pitfalls Solved (`v5.2` Guardrails)
+1. **Zero-Badge Dark Aesthetic & Anti-Pill Rule:** NEVER cram `25–35` character sentences into shiny red plastic pill tubes (`ribbon_pill`) on dark documentary scenes — it looks stiff and CapCut-like. Reserve pills for rare `2–3` word badges (or omit them entirely on dark scenes in favor of pure mixed-weight typography + rough crimson underlines!).
+2. **Never Static Fade-In Sentences:** Ban raw `text_fit(..., a=sm(f, a, b))` opacity fades for spoken captions/headlines. Animate words individually on exact Whisper beats (`galway_row`, `focus_snap_word`, `blur_scramble_title`, `galway_slit_word`, `downward_plume_word`, `block_caret_type`).
+3. **3D-Camera Zoom Clipping Guard:** If placing headline text inside 3D `cam()` space (`Z = -0.2..+0.0`), ensure `cam()` target tracks close to `X = 0` (`eye_x * 0.85+`) and `eye_z >= 7.6`, OR render wide multi-word rows cleanly after `cam()` reset so aggressive dolly-ins never chop off left/right characters!
+4. **Windows Font Glyph Safety:** `FRAHV.TTF` (Franklin Gothic Heavy) lacks Unicode middle-dot `·` (`U+00B7`) and renders a missing-glyph box `■`! Always use pure ASCII separators (`-`, `/`, `,`) inside `'heavy'` / `'mono'` typography strings.
+5. **Typewriter Sub-Frame Lock:** `block_caret_type()` internally quantizes `f` to `int(round(f))` so `2×`/`4×` GPU motion blur never double-exposes centered growing text.

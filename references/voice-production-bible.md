@@ -74,13 +74,19 @@ Measured across Demucs stems from all 6 studied EarnEdits/Vox reels (`DhfXhSQuWc
 
 ## 4. Viral Documentary BGM Curation, Beat-Drop Alignment & Sidechain Mix (v3.6)
 
-### A. Proven Viral Documentary BGM Palette (Rotate Per Story Mood — Never Repeat One Track Everywhere!)
-| Story Mood | Viral Tracks (Instrumental / Slowed) | Best Narrative Fit |
+### A. Proven Viral & Tone-Matched Documentary BGM Palette (`v5.2` — Match Story Gravity!)
+| Story Mood | Verified Tracks (Instrumental / No-Copyright / Slowed) | Best Narrative Fit |
 |---|---|---|
-| **Dark True-Crime / Military / Conspiracy** | Soap&Skin — *Me and the Devil (Slowed Inst.)*, VØJ & Narvent — *Memory Reboot (Slowed)*, Kevin MacLeod — *Black Vortex* (CC-BY) | Cold cases, raids, trials, dark investigations |
-| **Chronological Escalation / Geopolitics** | Ludwig Göransson — *Can You Hear The Music (Slowed)*, Trent Reznor — *Hand Covers Bruise* / *In Motion* | Minute-by-minute crises, heists, corporate/tech thrillers |
+| **Serious Tragic True-Crime / Real-World Murder / Chilling Mystery** | **Jimena Contreras — *Alien or Cake?*** *(YT Audio Library, No Copyright — icy minimal dread!)*, Soap&Skin — *Me and the Devil (Slowed Inst.)*, Trent Reznor — *Hand Covers Bruise* | Serious real-world crime, court trials, disturbing forensics (**NEVER put theatrical action-movie war drums like *Black Vortex* on tragic serious cases — it sounds "fun"/goofy!**) |
+| **Action / Military Raid / Heist / Geopolitical Thriller** | VØJ & Narvent — *Memory Reboot (Slowed)*, Ludwig Göransson — *Can You Hear The Music (Slowed)*, Kevin MacLeod — *Black Vortex* (CC-BY) | High-tempo cyber heists, raids, geopolitical escalations |
 | **Tragic Dark History / Existential** | Øneheart & reidenshi — *Snowfall (Slowed + Reverb)*, Gibran Alcocer — *Idea 10 / Idea 22 (Slowed)* | Historical tragedies, quiet reflective endings |
 | **Night Noir / Urban / High-Velocity 3D** | Mr.Kitty — *After Dark (Slowed Inst.)*, Hans Zimmer — *Cornfield Chase (Slowed Dark Piano)* | Night scenes, kinetic 3D transitions, dramatic verdicts |
+
+### Curated Tactile Foley & Audio Mixing Guardrails (`v5.2`)
+- **Real Curated Tactile Foley > Synthetic Noise / Trailer Braams:** Always prefer real tactile documentary foley (e.g., `click`, `marker-short/quick/circle`, `mid-whoosh`, `typewriter`, `typing-burst/long`, `burn-2`, `camera`, `key-tap`) — and if the user supplies custom SFX files, use **exclusively** the user's SFX pack! Avoid harsh synthetic noise sweeps or overused trailer braam horns on restrained serious journalism.
+- **Scale BGM Gain to Raw Track RMS:** Always measure raw BGM RMS before mixing! Loud `-9.5 dB` tracks (such as *Alien or Cake?*) need `volume=0.24..0.28` + vocal-pocket EQ (`900 Hz -2.8 dB`, `2.2 kHz -4.2 dB`) + `sidechaincompress`, while quieter `-20 dB` tracks need `volume=0.45..0.55`.
+- **NEVER Put `loudnorm` Inside `filter_complex` After `amix`:** FFmpeg's `loudnorm` lookahead inside a complex mix graph can silently trim `~2.3s` off the spoken ending! Normalize raw VO first, mix with EQ + `sidechaincompress` + `alimiter=limit=0.82:level=disabled:attack=0.1:release=50`, then `ffprobe` exact duration AND listen to the tail via `read_file`!
+- **Whisper Re-Alignment on Tightened VO (`> 0.28s → 0.17s` + Optional `atempo=1.12..1.18`):** When tightening long pauses on extended deep-dive narrations (`60–105s`), run Whisper **WITHOUT `initial_prompt`** (`initial_prompt=""`) so Whisper never skips words!
 
 ### B. Mandatory Beat-Drop Alignment & Sidechain Vocal-Pocket Workflow
 1. **Audition & Scan RMS First:** Always listen to the candidate BGM via `read_file` (`AudioOptions`) and inspect 3-second RMS energy buckets to locate the exact **build-up** (`t_start`) and **main orchestral/bass drop** (`t_drop`).

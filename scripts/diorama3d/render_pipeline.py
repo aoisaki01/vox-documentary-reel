@@ -32,6 +32,8 @@ LENS_PRIMITIVE_NAMES = {
     "museum_spotlight", "flashbulb_orbs", "loupe_callout", "glass_glare_sweep",
     "tape_callout_badge", "underline_type_reveal", "block_caret_type",
     "focus_snap_word", "retro_wave_bg", "portal_frame_bloom",
+    # v5.2 Galway Edit stepped 15fps/7.5fps pure-vertical typography helpers:
+    "galway_pop", "galway_row", "galway_cadence",
 }
 EDITORIAL_KIND_IDS = {
     12, 14, 15, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
@@ -42,6 +44,7 @@ TYPO_PRIMITIVES = {
     "retro_card_pop", "typing_pill", "yellow_tag_wipe", "galway_slit_word",
     "ghost_box_wipe", "downward_plume_word", "blur_wipe_pill", "leader_callout",
     "tape_callout_badge", "underline_type_reveal", "block_caret_type", "focus_snap_word",
+    "galway_pop", "galway_row", "galway_cadence",
 }
 BANNED_SLOP_STRINGS = ("ILUSTRASI", "FANDATION", "The Financial Post")
 
@@ -179,7 +182,7 @@ def _ast_audit_shots(sp_p: Path, mp4_path: Path):
                 used_typo_prims.add(fn)
             if fn == "cam":
                 for sub in ast.walk(node):
-                    if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name) and sub.func.id == "q16":
+                    if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name) and sub.func.id in ("q16", "q15", "q75"):
                         q16_in_cam = True
             # Detect raw shader kind IDs in card()/draw()/layer3d()/text()/text_fit()
             for kw in node.keywords:

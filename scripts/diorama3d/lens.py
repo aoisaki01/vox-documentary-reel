@@ -514,9 +514,11 @@ def underline_type_reveal(m, st, h, f, start_f, dur=14., col=white, line_col=cri
  A['strength'].value = 0.
 
 def block_caret_type(m, st, h, f, start_f, cps=18., col=white, face='heavy', max_w=4.1, alpha=1.0):
- """Dd08TpPONpx f0885-0930 cutting-mat typewriter with solid white leading cursor block!"""
+ """Dd08TpPONpx f0885-0930 cutting-mat typewriter with solid white leading cursor block!
+    Quantizes f to integer frame internally so 2x/4x GPU motion blur never double-exposes shifting text."""
  if f < start_f or alpha <= .003: return
- dt = (f - start_f) / 30.0
+ fi = float(int(round(f)))
+ dt = max(0.0, (fi - start_f) / 30.0)
  n = min(len(st), max(0, int(dt * cps)))
  sub = st[:n]
  w_act = 0.0
@@ -552,3 +554,100 @@ def portal_frame_bloom(m, w, h, hole=0.28, intensity=1.15, col='ffffff', alpha=1
  card(m, w, h, '', col, 51, alpha)
  A['focus'].value = 3.0; A['strength'].value = 0.
  G.blend_func = gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA
+
+
+# =====================================================================
+# v5.2 GALWAY-EDIT STEPPED 15 FPS (ON-2s) & 7.5 FPS (ON-4s) TYPOGRAPHY
+# Pure vertical bottom-to-top Position ONLY, ZERO scale bounce, ZERO blur
+# smear (locks 4x sub-frame motion blur subsamples onto crisp steps while
+# 3D cam() & 3D layers stay silky 30 fps!). Use as an optional kinetic
+# style alongside the 16 @earn.edits primitives — never a forced template!
+# =====================================================================
+def q15(f):
+ """Exact 15.00 fps (on-2s on 30fps timeline) stepped clock for tactile kinetic text ONLY.
+    NEVER pass q15(f) into 3D cam()!"""
+ return float((int(round(f)) // 2) * 2)
+
+def q75(f):
+ """Punchy 7.50 fps (on-4s on 30fps timeline) choppy editorial emphasis clock for kinetic text ONLY.
+    NEVER pass q75(f) into 3D cam()!"""
+ return float((int(round(f)) // 4) * 4)
+
+def _gw_expo(t):
+ t = min(1.0, max(0.0, float(t)))
+ return 1.0 - ((1.0 - t) ** 4.2)
+
+def galway_pop(x, y, z, st, h, col, face, f, hit_f, exit_f=None, max_w=4.10,
+               alpha=1.0, glow_col=None, shadow=0.72, rise=0.34, dur=6.0, fps_step=15,
+               underline_col=None):
+ """Galway Edit stepped pure-vertical pop (15fps on-2s or 7.5fps on-4s; zero scale bounce, zero tilt!)."""
+ qf = q75(f) if fps_step <= 8 else q15(f)
+ if qf < hit_f or alpha <= .004: return (0.0, 0.0)
+ if exit_f is not None and qf >= exit_f + 4.0: return (0.0, 0.0)
+ step = 4.0 if fps_step <= 8 else 2.0
+ u_in = _gw_expo((qf - hit_f) / max(step, dur))
+ a_in = 1.0 if (qf - hit_f) >= step else 0.62
+ a_out = 1.0 - min(1.0, max(0.0, (qf - exit_f) / 4.0)) if (exit_f is not None and qf >= exit_f) else 1.0
+ a = a_in * a_out * alpha
+ if a <= .004: return (0.0, 0.0)
+ m = T(x, y - rise * (1.0 - u_in), z)
+ if glow_col:
+  tg = glyph(st, face, 0)
+  ew = min(max_w, h * (float(tg.size[0]) / max(1.0, float(tg.size[1]))))
+  glow(m @ T(0., 0., -0.02), ew * 1.42, h * 2.25, glow_col, 0.36 * a)
+ w_act, h_act = text_fit(m, st, h, max_w=max_w, c=col, font=face, a=a, shadow=shadow, kind_id=0)
+ if underline_col:
+  ul_u = _gw_expo((qf - (hit_f + step)) / 8.0)
+  if ul_u > 0.02:
+   A['strength'].value = float(ul_u)
+   card(T(x, y - h_act * 0.66, z + 0.01), max(0.25, w_act * 1.04), max(0.055, h_act * 0.14), '', underline_col, 35, 0.96 * a)
+   A['strength'].value = 0.0
+ return (w_act, h_act)
+
+def galway_row(y, z, word_specs, h, f, exit_f=None, max_w=4.10, gap=0.14, alpha=1.0,
+               shadow=0.72, rise=0.34, dur=6.0, fps_step=15, scrim_dark=False, underline_col=None):
+ """Exact glyph-measured word-by-word Galway horizontal row!
+    word_specs: [(word, col, face, hit_f, glow_col), ...]
+    Each word pops strictly vertically 1-by-1 at 15fps or 7.5fps on its exact Whisper frame."""
+ qf = q75(f) if fps_step <= 8 else q15(f)
+ if alpha <= .004 or not word_specs: return
+ if exit_f is not None and qf >= exit_f + 4.0: return
+ if qf < min(w[3] for w in word_specs): return
+ nat_ws = []
+ for (wstr, col, face, hf, gcol) in word_specs:
+  tg = glyph(wstr, face, 0)
+  nat_ws.append(h * (float(tg.size[0]) / max(1.0, float(tg.size[1]))))
+ total_w = sum(nat_ws) + gap * max(0, len(word_specs) - 1)
+ scale = min(1.0, max_w / max(1e-4, total_w))
+ hh, gg = h * scale, gap * scale
+ ws = [nw * scale for nw in nat_ws]
+ row_w = sum(ws) + gg * max(0, len(word_specs) - 1)
+ a_out = 1.0 - min(1.0, max(0.0, (qf - exit_f) / 4.0)) if (exit_f is not None and qf >= exit_f) else 1.0
+ if scrim_dark:
+  soft(T(0.0, y, z - 0.06), min(5.1, row_w + 1.25), hh * 2.7, '080a0e', 0.58 * a_out * alpha)
+ cx = -row_w * 0.5
+ for idx, (wstr, col, face, hf, gcol) in enumerate(word_specs):
+  w_cur = ws[idx]
+  galway_pop(cx + w_cur * 0.5, y, z, wstr, hh, col, face, f, hf, exit_f=exit_f,
+             max_w=w_cur + 0.04, alpha=alpha, glow_col=gcol, shadow=shadow,
+             rise=rise, dur=dur, fps_step=fps_step)
+  cx += w_cur + gg
+ if underline_col:
+  ul_u = _gw_expo((qf - max(w[3] for w in word_specs)) / 8.0)
+  if ul_u > 0.02:
+   A['strength'].value = float(ul_u)
+   card(T(0.0, y - hh * 0.68, z + 0.01), max(0.30, row_w * 1.02), max(0.055, hh * 0.14), '', underline_col, 35, 0.96 * a_out * alpha)
+   A['strength'].value = 0.0
+
+def galway_cadence(beats, f, y_base=0.45, z=0.30, alpha=1.0, fps_step=8, dark_bg=True):
+ """Rapid single-beat 7.5fps/15fps pure-vertical Galway word swap synced to exact Whisper frames!
+    beats: [(start_f, end_f, word, h, col, face, glow_col, underline_col), ...]"""
+ qf = q75(f) if fps_step <= 8 else q15(f)
+ if alpha <= .004: return
+ for st, en, word, h, col, face, gcol, ucol in beats:
+  if qf < st or qf >= en + 2.0: continue
+  if dark_bg:
+   soft(T(0.0, y_base, z - 0.06), 4.9, h * 3.0, '080a0e', 0.58 * alpha)
+  galway_pop(0.0, y_base, z, word, h, col, face, f, st, exit_f=en, max_w=4.15,
+             alpha=alpha, glow_col=gcol, shadow=0.75 if dark_bg else 0.0,
+             rise=0.42, dur=8.0 if fps_step <= 8 else 6.0, fps_step=fps_step, underline_col=ucol)
