@@ -354,6 +354,60 @@ void main(){
   c.a = color.a * edgeY;
  }
 
+ // kind 36: HAND-DRAWN ROUGH RED PEN OVAL CIRCLE (DhXxC38INW1 1.18-loop Trim Paths oval!)
+ if(kind == 36){
+  vec2 q = p * vec2(2.05, 2.35);
+  float ang = atan(q.y, q.x);
+  float prog = fract((2.35 - ang) / 6.283185);
+  float wobble = 0.042 * sin(ang * 3.0 + 0.7) + 0.022 * cos(ang * 5.0 - 1.1);
+  float r_oval = length(q) + wobble;
+  float d1 = abs(r_oval - 0.88);
+  float d2 = abs(length(q - vec2(0.02, 0.03)) + wobble - 0.84);
+  float ink1 = (1.0 - smoothstep(0.014, 0.034, d1)) * step(prog, strength * 1.18);
+  float ink2 = (1.0 - smoothstep(0.012, 0.030, d2)) * step(prog + 1.0, strength * 1.18);
+  float penRough = 0.84 + 0.24 * smoothnoise(uv * vec2(90., 90.));
+  c.rgb = color.rgb * penRough;
+  c.a = sat(max(ink1, ink2)) * color.a;
+ }
+
+ // kind 37: LIVE ANIMATED EDITORIAL AUDIO WAVEFORM (DhXxC38INW1 16fps stepped speech bars!)
+ if(kind == 37){
+  float x = uv.x;
+  if(x > strength) discard;
+  float env = smoothstep(0.0, 0.12, x) * smoothstep(1.0, 0.88, x);
+  float barId = floor(x * 135.0);
+  float barX = abs(fract(x * 135.0) - 0.5);
+  float barMask = 1.0 - smoothstep(0.28, 0.45, barX);
+  float t16 = floor(time * 16.0 / 30.0);
+  float burst = pow(sat(0.5 + 0.5 * sin(barId * 0.22 - t16 * 0.55) * cos(barId * 0.07 + t16 * 0.23)), 1.6);
+  float amp = (0.04 + 0.42 * burst * (0.4 + 0.6 * hash(vec2(barId, t16 * 0.1)))) * env;
+  float inBar = 1.0 - smoothstep(amp - 0.015, amp + 0.015, abs(p.y));
+  float centerLine = 1.0 - smoothstep(0.008, 0.018, abs(p.y));
+  c.rgb = color.rgb;
+  c.a = sat(max(inBar * barMask, centerLine * 0.65)) * color.a;
+ }
+
+ // kind 38: JAGGED TORN-PAPER UPWARD DISSOLVE (DhXxC38INW1 newspaper tear matte; photo = tear heightmap!)
+ if(kind == 38){
+  float light = .78 + .24 * sat(dot(N, normalize(vec3(-.55, .68, .68))));
+  c.rgb *= light * (.96 + .06 * g);
+  float hVal = texture(photo, uv).r;
+  if(hVal < strength) discard;
+  float rim = 1.0 - smoothstep(0.0, 0.028, hVal - strength);
+  c.rgb = mix(c.rgb, vec3(0.95, 0.93, 0.88), rim * 0.85 * step(0.01, strength));
+ }
+
+ // kind 39: TRANSLUCENT CRIMSON SEARCH CIRCLE + ANIMATED DASHED WHITE PERIMETER
+ if(kind == 39){
+  float r = length(p * 2.0);
+  float ang = atan(p.y, p.x);
+  float fillA = (1.0 - smoothstep(0.93, 0.96, r)) * (0.48 + 0.14 * smoothnoise(uv * 16.0));
+  float rimRing = 1.0 - smoothstep(0.012, 0.026, abs(r - 0.955));
+  float dashes = step(0.45, fract(ang * 14.0 / 6.283185 + time * 0.008));
+  c.rgb = mix(color.rgb, vec3(0.96, 0.96, 0.98), rimRing * dashes);
+  c.a = sat(max(fillA, rimRing * dashes * 0.95)) * color.a;
+ }
+
  if(c.a < .004) discard;
  frag = c;
 }

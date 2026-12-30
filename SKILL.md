@@ -11,9 +11,12 @@ description: >-
   and Mode B archival 15fps paper-cut AE collage (<20 MB NVENC master).
 ---
 
-# Vox Documentary Reel (v3.2 — Multi-Layer 3D Diorama Standard + Anti-Template Diversity Law)
+# Vox Documentary Reel (v3.3 — Multi-Layer 3D Diorama + `DhXxC38INW1` 16fps Halftone Print Engine)
 
-Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels (`< 20 MB`) end-to-end. Distilled from forensic pixel & audio-stem audits of **7 EarnEdits / Vox vertical reels** (`DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`), our **user-approved GPU Multi-Layer 3D Diorama Engine**, **7 headless AE 2024 collage builds**, and **25+ Block Hammer ID voice-over productions**.
+Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels (`< 20 MB`) end-to-end. Distilled from forensic pixel & audio-stem audits of **8 EarnEdits / Vox vertical reels** (`DhXxC38INW1`, `DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`), our **GPU Multi-Layer 3D Diorama + 16fps Halftone Print Engine** (`post_dhxx16.frag` + `39` shaders), **7 headless AE 2024 builds**, and **25+ Block Hammer ID voice-over productions**.
+
+- **Tactile Print / `DhXxC38INW1` Flavor (16 FPS Halftone Mode):** Copy `scripts/diorama3d/post_dhxx16.frag` to `./src/post.frag` and quantize motion with `q16(f)` (`16.00 fps`, exact `1010101010101011` cadence) to get global 45° `2.67px` halftone dots, `±1.7px` cyan/red chromatic fringe, 2-step negative/cyan/red strobe hits, per-char blur-scramble titles, hand-drawn red pen ovals (`kind=36`), live waveforms (`kind=37`), dark halftone X-ray schematics, and jagged torn-paper upward dissolves (`kind=38`) — see [`examples/cebongan_v3_dhxx16_blueprint.py`](./examples/cebongan_v3_dhxx16_blueprint.py).
+- **Cinematic 3D / `DffBJweOo9e` Flavor (30 FPS Silky 3D Diorama Mode):** Keep default `post.frag` at native `30 fps` + `4x` sub-frame motion blur for lush multi-plane camera parallax & creamy DOF.
 
 > **ANTI-TEMPLATE CREATIVE LAW (MANDATORY):** The Multi-Layer 3D Diorama craft quality (3–5 separated RGBA layers entering 1-by-1, overlapping dual-scene blends, creamy DOF, silky 30fps, clean editorial typography) is our **constant standard** — **NEVER clone the same opening, ending, scene order, or props across different videos!** Every single reel MUST invent a fresh Cold Open, alternate `>= 5` distinct visual worlds & surface polarities from our 28-archetype Cookbook, include topic-native infographics/schematics/data charts, and end with a unique story-resonant bookend.
 
