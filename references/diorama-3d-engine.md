@@ -119,12 +119,12 @@ Every project defines `sections` and `overlaps` in `./src/shots.py` (reference [
 - `kind=38`: Jagged torn-paper upward dissolve (`photo` = torn-paper heightmap, `strength=0..1.1` reveals live scene underneath with deckled fiber edge!)
 - `kind=39`: Translucent crimson search zone circle with animated dashed white perimeter
 
-## 4B. `DhXxC38INW1` Tactile 16 FPS Halftone Mode (`post_dhxx16.frag` + `q16()`)
+## 4B. Unified Hybrid Default: 3D Character Dioramas × `DhXxC38INW1` 16 FPS Halftone (`post_dhxx16.frag` + `q16()`)
 
-When targeting the **EarnEdits / Vox Tactile Stop-Motion Print style** (`DhXxC38INW1`, `DhfXhSQuWc5`, `Dgm-Q8youTK` — blueprint in [`examples/cebongan_v3_dhxx16_blueprint.py`](../examples/cebongan_v3_dhxx16_blueprint.py)):
+**NEVER sacrifice 3D multi-layer characters when using the `DhXxC38INW1` halftone style** (and never drop halftone/16fps when using 3D dioramas!). Fuse BOTH (validated in [`examples/cebongan_v4_hybrid_blueprint.py`](../examples/cebongan_v4_hybrid_blueprint.py)):
 1. **Copy `scripts/diorama3d/post_dhxx16.frag` → `./src/post.frag`:** Activates global **45° / 135° `2.67 px` perpendicular (`3.77 px` diagonal) halftone dot-screen** over ALL layers & ink, **±1.7 px cyan/red analog print chromatic aberration**, **16 fps stepped film grain**, and **5 negative-`iris` 1-step strobe flashes** (`iris = -1` solarize red/cobalt, `-2` blood-red monochrome, `-3` dark negative paper invert, `-4` electric cyan `#20FFD0`, `-5` inverted white flash).
-2. **Quantize animation clock to exact `16.00 FPS` (`q16(f) = (int((round(f)*16)//30)*30.0)/16.0`):** Matches `DhXxC38INW1`'s exact `1010101010101011` (`8` steps / `15` frames) stop-motion cadence across camera zooms, maps, cutouts, and title reveals.
-3. **Use tactile print worlds & transitions:** Creased folded archival paper, spinning dark woven felt circle on mustard kraft paper, monochrome political maps with glowing red/cobalt territories, dark halftone X-ray architectural cutaways with angled thin leader lines & volumetric spotlight cones, overhead physical props + live waveforms, scratched 16mm scattered serif, and `CC Page Turn` newspapers dissolving upward via jagged torn-paper alpha (`kind=38`)!
+2. **Quantize animation clock to exact `16.00 FPS` (`q16(f) = (int((round(f)*16)//30)*30.0)/16.0`):** Achieves exact bit-for-bit `1010101010101011` (`8` steps / `15` frames) stop-motion cadence across EVERY 3D character orbit, map flight, cutout, and title reveal!
+3. **Keep `>= 60%` of scenes as 3–5 Layer 3D Character & Environment Dioramas** (`layer3d` + `stage_enter` + hanging volumetric lamps + real human cutouts split via `Depth-Anything-V2`), interleaved with high-contrast tactile print worlds (creased archival paper + red pen ovals, woven felt circle on mustard paper, overhead cassette waveform, scratched 16mm serif, `CC Page Turn` newspaper + jagged torn-paper upward dissolve `kind=38` directly revealing the next live 3D character scene!).
 
 ---
 
