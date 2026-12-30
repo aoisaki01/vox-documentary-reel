@@ -1,0 +1,7 @@
+qa/
+renders/
+assets/Film.mp4
+*.aep Logs/
+*.aepx
+*.dat
+*.env
