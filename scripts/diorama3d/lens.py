@@ -179,3 +179,120 @@ def typing_pill(m, full_text, w, h, f, start_f, type_start_f, col=neon, tc='1216
   char_w = w * 0.72 / max(1, len(full_text) + 1)
   tw = max(char_w * 1.1, char_w * len(shown))
   text(m @ T(0., .01, .14), shown, tw, h * .52, tc, 'url', 1.0, shadow=0, kind_id=0)
+
+
+# =====================================================================
+# v4.0 DETERMINISTIC HYBRID VISUAL PRIMITIVES (OUT-OF-THE-BOX FOR EVERY AI!)
+# =====================================================================
+def q16(f):
+ """Exact DhXxC38INW1 16.00 FPS stepped clock for tactile 2D print accents ONLY
+    (red pen ovals, crinkled puffs, waveform, typewriter). NEVER pass q16(f) to
+    3D cameras, 3D layers, curved papers, or scene transitions (keep those 30fps!)."""
+ k = int(round(f))
+ return (int((k * 16) // 30) * 30.0) / 16.0
+
+def blur_scramble_title(m, line_str, w_total, h_char, col, f, start_f, dur=20., face='heavy', alpha=1.0):
+ """Per-character random-order blur-cloud title reveal (DhXxC38INW1 T01)."""
+ if f < start_f or alpha <= .005: return
+ chars = list(line_str)
+ n = len(chars)
+ cw = w_total / max(1, n)
+ for i, ch in enumerate(chars):
+  if ch == ' ': continue
+  h_val = ((i * 37 + ord(ch) * 17) % 13) / 13.0
+  st = start_f + h_val * (dur * 0.54)
+  u = dec4(f, st, st + dur * 0.46)
+  if u <= 0.01: continue
+  x_off = (i - (n - 1) * 0.5) * cw
+  y_jit = (1.0 - u) * ((1 if i % 2 == 0 else -1) * 0.22)
+  sc = 1.0 + 0.48 * (1.0 - u)
+  A['rack'].value = 2.8 * (1.0 - u)
+  text(m @ T(x_off, y_jit, 0.) @ S(sc), ch, cw * 0.92, h_char, col, face, sm(u, 0., .45) * alpha, shadow=.58, kind_id=24)
+ A['rack'].value = 0.
+
+def yellow_tag_wipe(m, label, w, h, f, start_f, dur=13., text_col='161412', alpha=1.0):
+ """Multiply-style rough yellow #F4EB18 marker block wiping L->R behind crisp bold label (kind=35)."""
+ if f < start_f or alpha <= .005: return
+ u = dec4(f, start_f, start_f + dur)
+ A['strength'].value = u
+ card(m, w, h, '', 'f4eb18', 35, 0.98 * alpha)
+ A['strength'].value = 0.
+ if u > 0.24:
+  tu = sm(u, 0.24, 0.92)
+  text(m @ T(0., .01, .03), label, w * 0.84, h * 0.66, text_col, 'heavy', tu * alpha, shadow=0, kind_id=0)
+
+def red_pen_oval(m, w, h, f, start_f, dur=18., col='cc1422', alpha=1.0):
+ """16fps stepped hand-drawn 1.18-loop red pen oval circle (kind=36)."""
+ if f < start_f or alpha <= .005: return
+ A['strength'].value = dec(q16(f), start_f, start_f + dur)
+ card(m, w, h, '', col, 36, alpha)
+ A['strength'].value = 0.
+
+def leader_callout(p_dot, p_elbow, p_end, label, col_hex, f, start_f, alpha=1.0):
+ """Angled editorial/X-ray leader line + glowing colored callout label."""
+ if f < start_f or alpha <= .005: return
+ u1 = dec4(f, start_f, start_f + 8)
+ u2 = dec4(f, start_f + 5, start_f + 13)
+ dx1, dy1 = p_elbow[0] - p_dot[0], p_elbow[1] - p_dot[1]
+ l1 = math.hypot(dx1, dy1) * u1
+ ang1 = math.degrees(math.atan2(dy1, dx1))
+ mx1, my1 = p_dot[0] + dx1 * u1 * 0.5, p_dot[1] + dy1 * u1 * 0.5
+ card(T(mx1, my1, .18) @ R(0., 0., ang1), l1, .024, '', 'eef2f8', 0, .94 * alpha)
+ if u2 > 0.01:
+  dx2 = (p_end[0] - p_elbow[0]) * u2
+  mx2 = p_elbow[0] + dx2 * 0.5
+  card(T(mx2, p_elbow[1], .18), abs(dx2), .024, '', 'eef2f8', 0, .94 * alpha)
+  tx = p_elbow[0] + (p_end[0] - p_elbow[0]) * 0.52
+  text(T(tx, p_elbow[1] + .18, .20), label, abs(p_end[0] - p_elbow[0]) * 0.96, .20, col_hex, 'heavy', sm(u2, 0.2, 0.95) * alpha, shadow=.55, kind_id=24)
+
+def feathered_plane(m, w, h, tex_name, alpha=1.0, feather=0.075, bw=0.0, dof=0.0, tint='ffffff'):
+ """Soft UV edge-feathered 3D map or wide panoramic BG plane (kind=40 -> ZERO hard edge cuts!)."""
+ if alpha <= .003: return
+ A['strength'].value = float(feather)
+ A['bw'].value = float(bw)
+ A['rack'].value = float(max(0., dof))
+ card(m, w, h, tex_name, tint, 40, alpha)
+ A['strength'].value = 0.; A['bw'].value = 0.; A['rack'].value = 0.
+
+def arc_wipe_card(m, w, h, tex_name, f, start_f, end_f, alpha=1.0, tint='ffffff'):
+ """Curved circular bottom-to-top paper arc wipe (kind=41, Dg2JFOSIKPd & Dgm-Q8youTK style!)."""
+ if f < start_f or alpha <= .003: return
+ prog = mix(-0.05, 1.30, ease(f, start_f, end_f))
+ A['strength'].value = prog
+ card(m, w, h, tex_name, tint, 41, alpha)
+ A['strength'].value = 0.
+
+def curved_paper_draw(tex_name, w, h, f, start_f, end_f, alpha=1.0, kind_id=15,
+                      hi_val=0.0, lift_start=None, tear_start=None, tear_mask='',
+                      base_curl=0.22):
+ """R6-EXACT deform.w == 4 floating curved wind-flexing document/newspaper renderer!
+    Guarantees persistent living curvature (base_curl >= 0.20, NEVER rigid flat!) +
+    aerodynamic swoop + spring-damped breeze wobble + optional lift-off or curved tear dissolve.
+    Returns (model_matrix, effective_alpha) so caller can anchor red_pen_oval / lenshit onto it.
+ """
+ u = dec4(f, start_f, start_f + 34)
+ tp = sm(f, start_f, end_f)
+ lift = ease(f, lift_start, end_f) if (lift_start is not None and f >= lift_start) else 0.0
+ tear = ease(f, tear_start, end_f) if (tear_start is not None and f >= tear_start) else 0.0
+ wob = sin((f - start_f - 6) * .203) * exp(-max(0., f - start_f - 20) * .053)
+ m = (T(5.7 * (1. - u) + .08 - .16 * tp - 5.2 * lift,
+        -1.90 * (1. - u) - .12 + .18 * tp + 2.0 * lift + .16 * tear,
+        .20 + .42 * tp + .75 * lift + .46 * tear)
+      @ R(-15. + 12. * u + 22. * lift + 5. * tear,
+          26. - 31. * u + 28. * lift - 7. * tear,
+          66. - 72. * u + 9. * tp - 22. * lift)
+      @ S(.96 + .07 * tp + .10 * tear))
+ pa = sm(u, 0., .24) * (1. - 0.90 * lift) * alpha
+ curl = base_curl + .14 * (1. - tp) + 1.38 * (1. - sm(f, start_f + 8, start_f + 38)) + 1.40 * lift + .24 * tear
+ deform_p = (curl, .22 * wob, .26 + 1.36 * wob + .55 * lift, 4)
+ if tear > 0.008 and tear_mask:
+  texture(tear_mask).use(1)
+  A['strength'].value = tear * 1.10
+  draw(flex, m @ S(w, h, 1.), 'fffdfa', 38, tex_name, pa, deform_p)
+  A['strength'].value = 0.
+ else:
+  soft(m @ T(.04, -.14, -.18), w * 1.90, h * 1.78, '0a070a', .68 * sm(u, 0., .45) * pa)
+  A['strength'].value = float(hi_val)
+  draw(flex, m @ S(w, h, 1.), 'fffdfa', kind_id, tex_name, pa, deform_p)
+  A['strength'].value = 0.
+ return m, pa

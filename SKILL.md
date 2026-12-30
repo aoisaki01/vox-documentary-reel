@@ -2,29 +2,32 @@
 name: vox-documentary-reel
 description: >-
   Produce studio-grade 9:16 vertical Vox / EarnEdits documentary reels end-to-end.
-  Definitive standard (v3.6): Unified Hybrid Engine combining Real-Face Archival Priority
-  & panoramic 3-5 plane 3D character dioramas (Depth-Anything-V2), R6-exact floating
-  curved paper physics (deform.w=4), silky 30fps + 4x motion-blurred transitions
-  (overlaps, curved arc wipes kind=41, OOF roll-tilts, curved torn-paper dissolves kind=38),
-  soft UV edge-feathered wide maps (kind=40), global 45-deg 2.67px halftone + 16fps tactile
-  print accents, strict Anti-Template Uniqueness Contract (100% original Cold Open, scene
-  order, visual worlds & ending every reel across 28 archetypes & 41 shaders), beat-synced
-  viral documentary BGM with sidechain vocal-pocket ducking, Block Hammer ID voice-over
-  (ElevenLabs v3/v2 & Gemini Flash TTS + Whisper sync), and editable AE 2024 .aep packaging.
+  Deterministic standard (v4.0): Unified Hybrid Engine with out-of-the-box unified
+  45-deg halftone + chromatic fringe + 16fps grain + 5 strobes (post.frag), built-in
+  lens.py visual primitives (curved_paper_draw deform.w=4, arc_wipe_card kind=41,
+  feathered_plane kind=40, yellow_tag_wipe kind=35, red_pen_oval kind=36,
+  blur_scramble_title, leader_callout, q16), strict Zero-Template Uniqueness Contract,
+  explicit numeric Production Parameters Spec (references/production-parameters-spec.md),
+  automated STYLE_GATE auditor in render_pipeline.py check, Real-Face Archival Priority
+  & panoramic 3-5 plane 3D dioramas, beat-synced viral documentary BGM with sidechain
+  ducking, Block Hammer ID voice-over, and editable After Effects 2024 .aep packaging.
 ---
 
-# Vox Documentary Reel (v3.6 — Definitive Hybrid Standard: Anti-Template Unique Visuals × Panoramic Real-Face 3D × R6 Curved Paper × Silky 30fps Transitions × 45° Halftone)
+# Vox Documentary Reel (v4.0 — Deterministic Hybrid Standard: Strict Parameters + Automated Style Gate + Zero-Template Uniqueness)
 
-Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels (`< 20 MB`) end-to-end. Distilled from forensic pixel & audio-stem audits of **8 EarnEdits / Vox vertical reels** (`DhXxC38INW1`, `DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`), our **GPU Multi-Layer 3D Diorama + Tactile Halftone Print Engine** (`post_dhxx16.frag` + `41` shaders), **8 headless AE 2024 builds**, and **25+ Block Hammer ID voice-over productions**.
+Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels (`< 20 MB`) end-to-end with **cross-model consistency** (Claude, Gemini, ChatGPT, Codex all hit the exact same Vox/EarnEdits craft bar via explicit numeric parameters, built-in `lens.py` primitives, unified default `post.frag`, and automated `style_gate` auditing). Distilled from forensic pixel & audio-stem audits of **8 EarnEdits / Vox vertical reels** (`DhXxC38INW1`, `DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`), `41` shaders, **8 headless AE 2024 builds**, and **25+ Block Hammer ID voice-over productions**.
+
+> **FIRST MANDATORY READ (DO NOT SKIP!):**
+> Before planning scenes or writing `src/shots.py`, **READ [`references/production-parameters-spec.md`](./references/production-parameters-spec.md)**! It contains EVERY exact numeric parameter (safe-zone coordinates `X ∈ [-2.15..+2.15], Y ∈ [-3.05..+2.90]`, 4-layer Z-plane & `scale_mul >= 1.28` numbers, 6-DOF camera envelopes, `max_luma >= 170` polarity budgets, `<= 4.5s` max hold rule, R6 `curved_paper_draw()`, 6 transition recipes, and 8 **BANNED AI-slop patterns** — zero empty `ILUSTRASI` rooms, zero all-dark slideshows, zero fade-to-black-void gaps, zero repeated wall-calendar props!).
 
 > **ZERO-TEMPLATE UNIQUENESS CONTRACT (RULE #1 — ABSOLUTELY NON-NEGOTIABLE!):**
-> **Craft DNA is constant; visual structure MUST be 100% unique every single video!**
+> **Craft parameters & engine primitives are constant; visual structure MUST be 100% unique every single video!**
 > - **NEVER** treat `examples/r6_shots_blueprint.py` or `examples/cebongan_v5_master_blueprint.py` as fill-in-the-blank templates!
 > - **NEVER** copy-paste the same Cold Open, scene sequence, transition order, infographic layout, props, or Closing Bookend from a previous reel or from any of the 8 reference reels!
 > - **EVERY new reel MUST invent from scratch:**
 >   1. A **bespoke Cold Open** tailored exclusively to *this* story's hook.
->   2. A fresh rotation of **`>= 5` distinct visual worlds & surface polarities** picked from the [28-Archetype Cookbook](./references/scene-variation-cookbook.md) (plus 1–2 brand-new topic-native schematics/charts).
->   3. A fresh rotation of **`>= 5` distinct transition mechanics** from the 12-transition library (never the same transition chain twice).
+>   2. A fresh rotation of **`>= 5` distinct visual worlds & surface polarities** (including **`>= 3` bright archival paper/editorial beats with `luma >= 185`** alternating with dark 3D dioramas!) + 1–2 brand-new topic-native schematics/charts.
+>   3. A fresh rotation of **`>= 5` distinct transition mechanics** (`overlaps >= 6`, `arc_wipe_card`, curved `kind=38` torn-paper dissolve, OOF roll-tilt, curved paper lift-off, 2-step strobes).
 >   4. A **story-resonant Closing Bookend** unique to *this* reel's emotional thesis.
 
 > **UNIFIED HYBRID CRAFT PILLARS (v3.6 — CONSTANT QUALITY STANDARD):**
@@ -48,7 +51,8 @@ Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels 
 ## Disclosed References & Production Scripts
 
 Load only the reference required by your active phase:
-- **DEFAULT — Approved R6 GPU Multi-Layer 3D Diorama Engine, Z-plane staging, dual-scene overlaps, `DffBJweOo9e` typography & shader catalog** → [Diorama 3D Engine Bible](./references/diorama-3d-engine.md)
+- **MANDATORY FIRST READ — Exact Numeric Parameters, Safe-Zones, 4-Layer Numbers, Polarity Quotas, Transition Recipes & Banned AI-Slop Patterns** → [Production Parameters & Anti-Slop Spec](./references/production-parameters-spec.md)
+- **DEFAULT — GPU Multi-Layer 3D Diorama Engine, Z-plane staging, `overlaps`, `DffBJweOo9e` typography & `41`-shader catalog** → [Diorama 3D Engine Bible](./references/diorama-3d-engine.md)
 - **Voice-over generation (ElevenLabs v3/v2 + Gemini Flash TTS Puck/Charon), Whisper auto-trim & broadcast audio stem mixing** → [Voice Production Bible](./references/voice-production-bible.md)
 - **28 scene archetypes across 5 visual worlds, 12 transition mechanics, 5 cadence flavors & 6 sampled color palettes (Anti-Repetition Contract)** → [Scene Variation Cookbook](./references/scene-variation-cookbook.md)
 - **4-path authentic asset generation, Esri satellite stitching, VFX keying, cutouts & marker tip calibration** → [Asset Generation Bible](./references/asset-generation-bible.md)
@@ -75,6 +79,13 @@ Reusable scripts inside `./scripts/`:
 2. Partition the reel into `10–14` high-contrast beats (`1.5–5.5s` each; zero static hold `> 5s`). Design **topic-native 3D centerpieces** (NEVER clone reference landmarks like the Moon from `DffBJweOo9e` into unrelated stories!).
 3. Mix beat-synced documentary BGM (curated viral dark-documentary track or sub-bass drone aligned so the main drop lands on Act 2's turning point; carve `900 Hz` & `2.2 kHz` vocal pocket + `sidechaincompress` ducked under raw `voiceover_tight.wav`, NEVER double-stacking BGM!) + subtle anticipatory foley whooshes (`-100ms` to `-140ms`). Lock export master `mean -17..-14 dB`, `max <= -1.0 dB` true peak, `0` clips, and listen via `read_file` before muxing!
 - **Done when:** `master_audio.wav`, `whisper_words.json`, and an original beat table covering `100%` of frames are locked and audibly verified.
+
+### Phase 1.5 — Mandatory Pre-Flight Director Blueprint Table (Before Assets or Code!)
+Before generating assets or coding `src/shots.py`, write the **10–12 row Director Blueprint Table** defined in [`references/production-parameters-spec.md`](./references/production-parameters-spec.md) Section 7, explicitly verifying:
+- `9–14` distinct beats (`<= 4.5s` max visual hold without major shift/prop/cut)
+- Alternating polarity (`>= 3` bright archival paper/editorial beats with `luma >= 185` interleaved with dark 3D dioramas)
+- Real archival subjects/faces/Esri maps/headlines (ZERO empty AI rooms stamped `ILUSTRASI`!)
+- `>= 6` dual-scene `overlaps` + `>= 5` distinct transitions + `>= 4` editorial shaders from `kind=35..41` + built-in `lens.py` helpers (`curved_paper_draw`, `arc_wipe_card`, `feathered_plane`, `yellow_tag_wipe`, `red_pen_oval`, `blur_scramble_title`, `leader_callout`, `q16`).
 
 ### Phase 2 — Multi-Plane 3D Asset Production & RGBA Layer Separation
 1. Generate or source photorealistic scene plates, dark textures (`generate_editorial_textures.py`), archival/satellite assets (`fetch_esri_satellite_map.py`), chroma-green hanging lamps/hands (`process_cutouts_and_vfx.py`), and crisp documents/newspapers.
@@ -104,10 +115,11 @@ Read [Diorama 3D Engine Bible](./references/diorama-3d-engine.md) and [Scene Var
 3. Package editable AE 2024 project headlessly (`scripts/diorama3d/ae_packager_template.jsx` via `AfterFX.com -noui -m -s`), verifying `DONE totalErrors=0`.
 - **Done when:** Final MP4 is `< 20 MB`, exact `1080x1920 @ 30/1 CFR`, `max_volume <= -1.0 dB`, and `.aep` compiles with `0` errors.
 
-### Phase 6 — Decoded Video Audit & Delivery
-1. Run `python scripts/diorama3d/render_pipeline.py check --mp4 Master_3D.mp4 --out-dir qa` (plus 8-frame layered transition strips for key transitions).
-2. Visually inspect **every decoded contact sheet and motion strip** via `read_file`.
-3. Deliver clickable `file:///` links to the master MP4, editable `.aep`, `shots.py`, audit JSON, and decoded QA sheets/strips.
+### Phase 6 — Automated Style Gate (`STYLE_GATE: PASS`), Decoded Visual QA & Delivery
+1. Run `python scripts/diorama3d/render_pipeline.py check --mp4 Master_3D.mp4 --out-dir qa --shots src/shots.py` (plus 8-frame transition motion strips + 1:1 halftone loupe).
+2. **MANDATORY AUTOMATED GATE:** `audit.json` MUST report **`"style_gate": "PASS"`** (`gate_failures: []`) — verifying `max_luma >= 155`, `luma_polarity_span >= 70`, `audio_mean_db in [-17.4, -13.5]`, `audio_max_db in [-2.6, -0.9]`, `static_slideshow_holds_gt5s == []`, `sections >= 8`, `overlaps >= 5`, and `>= 3` editorial shaders `kind=35..41`! If `FAIL`, fix EVERY reported failure and re-render before delivering.
+3. Visually inspect **every decoded contact sheet and motion strip** via `read_file`.
+4. Deliver clickable `file:///` links to the master MP4, editable `.aep`, `shots.py`, audit JSON, and decoded QA sheets/strips.
 
 ---
 

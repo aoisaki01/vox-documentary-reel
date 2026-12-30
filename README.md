@@ -1,8 +1,8 @@
-# Vox Documentary Reel (`vox-documentary-reel` v3.6)
+# Vox Documentary Reel (`vox-documentary-reel` v4.0)
 
-Agent skill for producing studio-grade **`9:16` (`1080x1920 @ 30fps`) Vox / EarnEdits vertical documentary reels** (`< 20 MB`) end-to-end — built around a **Zero-Template Uniqueness Contract**: craft quality is constant, while every reel's Cold Open, visual worlds, transition chain, infographics, and Closing Bookend MUST be 100% unique to its story!
+Agent skill for producing studio-grade **`9:16` (`1080x1920 @ 30fps`) Vox / EarnEdits vertical documentary reels** (`< 20 MB`) end-to-end with **cross-model deterministic consistency** (Claude, Gemini, ChatGPT, Codex) AND a strict **Zero-Template Uniqueness Contract**: craft parameters & optical standards are locked in code and audited automatically, while every reel's Cold Open, visual worlds, transition chain, infographics, and Closing Bookend MUST be 100% unique to its story!
 
-**Definitive Standard (v3.6 — Unified Hybrid Engine):** Combines **Real-Face Archival Priority & Panoramic 3–5 Layer 3D Character Dioramas** (`scripts/diorama3d/` + `scripts/split_diorama_layers.py`), **R6-exact floating curved paper physics (`deform.w = 4`)**, **silky `30 fps` + `4x` GPU motion-blurred transitions** (dual-scene `overlaps`, curved circular arc wipes `kind=41`, OOF roll-tilts, curved torn-paper dissolves `kind=38`), **soft UV edge-feathered wide maps (`kind=40`, zero edge cuts!)**, **global 45° `2.67 px` halftone + `±1.7 px` chromatic fringe + `16 fps` tactile print accents (`post_dhxx16.frag`)**, **beat-synced viral documentary BGM with `sidechaincompress` vocal-pocket ducking**, **Block Hammer ID 4-Engine Voice-Over**, and automatic headless **After Effects 2024 `.aep` packaging**.
+**Deterministic Hybrid Standard (v4.0):** Out-of-the-box unified 45° halftone + `±1.7 px` chromatic fringe + 16fps grain + 5 strobe modes (`scripts/diorama3d/post.frag`), built-in `lens.py` visual primitives (`curved_paper_draw` `deform.w=4`, `arc_wipe_card` `kind=41`, `feathered_plane` `kind=40`, `yellow_tag_wipe` `kind=35`, `red_pen_oval` `kind=36`, `blur_scramble_title`, `leader_callout`, `q16`), explicit numeric [`references/production-parameters-spec.md`](references/production-parameters-spec.md), automated **`STYLE_GATE: PASS/FAIL`** anti-slop auditor inside `render_pipeline.py check`, Real-Face Archival Priority & panoramic 3–5 plane 3D character dioramas, beat-synced viral documentary BGM with `sidechaincompress` vocal-pocket ducking, Block Hammer ID 4-Engine Voice-Over, and headless **After Effects 2024 `.aep` packaging**.
 
 ![Vox Documentary Reel v3.6 Cebongan V5 Showcase](examples/v5_showcase_grid.jpg)
 
@@ -76,8 +76,9 @@ python "$skill/scripts/diorama3d/render_pipeline.py" check --mp4 Master.mp4 --ou
 
 ## Skill Layout
 
-- [`SKILL.md`](SKILL.md) — Zero-Template Uniqueness Contract, Unified Hybrid v3.6 workflow & 10-point release gate
-- [`references/diorama-3d-engine.md`](references/diorama-3d-engine.md) — GPU 3D Diorama Engine Bible (`kind=0..41`, Z-planes, `overlaps`, `deform.w=4` curved paper, `post_dhxx16.frag`)
+- [`SKILL.md`](SKILL.md) — Zero-Template Uniqueness Contract, Deterministic Hybrid v4.0 workflow & 10-point release gate
+- [`references/production-parameters-spec.md`](references/production-parameters-spec.md) — **MANDATORY FIRST READ:** Exact numeric budgets, safe-zone coordinates, 4-layer Z/scale/DOF tables, polarity quotas, transition recipes, Banned AI-Slop list & Pre-Flight Blueprint Table
+- [`references/diorama-3d-engine.md`](references/diorama-3d-engine.md) — GPU 3D Diorama Engine Bible (`kind=0..41`, Z-planes, `overlaps`, `deform.w=4` curved paper, unified `post.frag`)
 - [`references/dhxxc38inw1-forensic-dna.md`](references/dhxxc38inw1-forensic-dna.md) — Per-frame forensic dissection of `DhXxC38INW1` (45° halftone, chromatic fringe, strobes, torn-paper dissolve)
 - [`references/voice-production-bible.md`](references/voice-production-bible.md) — Block Hammer ID × Vox 4-engine voice guide, viral documentary BGM drop sync & sidechain vocal-pocket mixing
 - [`references/scene-variation-cookbook.md`](references/scene-variation-cookbook.md) — 28 scene archetypes, 12 transition mechanics, 5 cadences & 6 sampled palettes
