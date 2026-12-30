@@ -27,7 +27,7 @@ float smoothnoise(vec2 v){
 }
 
 void main(){
- vec4 c = (rack > .05 && (kind == 10 || kind == 11 || kind == 23 || kind == 24 || kind == 31))
+ vec4 c = (rack > .05 && (kind == 10 || kind == 11 || kind == 23 || kind == 24 || kind == 31 || kind == 40 || kind == 41))
   ? textureLod(tex, uv, rack) * color
   : texture(tex, uv) * color;
 
@@ -406,6 +406,27 @@ void main(){
   float dashes = step(0.45, fract(ang * 14.0 / 6.283185 + time * 0.008));
   c.rgb = mix(color.rgb, vec3(0.96, 0.96, 0.98), rimRing * dashes);
   c.a = sat(max(fillA, rimRing * dashes * 0.95)) * color.a;
+ }
+
+ // kind 40: SOFT PROCEDURAL UV EDGE-FEATHERED 3D MAP / WIDE PANORAMIC BG PLANE (ZERO HARD LAYER EDGE CUTS!)
+ // strength = feather margin (default 0.085 when 0); bw = desaturation
+ if(kind == 40){
+  float fw = (strength > 0.005) ? strength : 0.085;
+  float ex = smoothstep(0.0, fw, uv.x) * smoothstep(1.0, 1.0 - fw, uv.x);
+  float ey = smoothstep(0.0, fw * 1.15, uv.y) * smoothstep(1.0, 1.0 - fw * 1.15, uv.y);
+  c.rgb = mix(c.rgb, vec3(lum(c.rgb)) * .88, bw);
+  c.a *= ex * ey;
+ }
+
+ // kind 41: CURVED CIRCULAR BOTTOM-TO-TOP ARC WIPE (Dg2JFOSIKPd & Dgm-Q8youTK organic paper sweep!)
+ // strength = progress [-0.05 .. 1.30]
+ if(kind == 41){
+  float prog = strength;
+  float arch = (1.0 - uv.y) + 0.22 * (4.0 * p.x * p.x);
+  float mask = 1.0 - smoothstep(prog - 0.030, prog + 0.015, arch);
+  float rim = exp(-pow((arch - prog) * 38.0, 2.0)) * smoothstep(0.0, 0.08, prog) * (1.0 - smoothstep(1.12, 1.28, prog));
+  c.rgb += vec3(0.24, 0.22, 0.18) * rim;
+  c.a *= mask;
  }
 
  if(c.a < .004) discard;

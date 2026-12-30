@@ -116,15 +116,25 @@ Every project defines `sections` and `overlaps` in `./src/shots.py` (reference [
 - `kind=35`: Multiply-style dry-edge yellow highlighter stroke (`strength=0..1` horizontal reveal) over official documents & memos
 - `kind=36`: Hand-drawn rough red pen 1.18-loop oval circle (`DhXxC38INW1` `Trim Paths` oval around dates/names!)
 - `kind=37`: Live animated 16fps stepped editorial audio waveform (`strength=0..1` horizontal reveal above overhead tape props!)
-- `kind=38`: Jagged torn-paper upward dissolve (`photo` = torn-paper heightmap, `strength=0..1.1` reveals live scene underneath with deckled fiber edge!)
+- `kind=38`: Jagged torn-paper upward dissolve (`photo` = torn-paper heightmap, `strength=0..1.1` reveals live scene underneath with deckled fiber edge; draw on `flex` mesh with `deform.w=4` to preserve living curved paper physics right through the tear!)
 - `kind=39`: Translucent crimson search zone circle with animated dashed white perimeter
+- `kind=40`: **Soft procedural UV edge-feathered 3D map / wide panoramic BG plane** (`strength` = feather margin, default `0.085`, supports `rack` DOF + `bw` desat — guarantees ZERO hard horizontal or diagonal layer cutoffs!)
+- `kind=41`: **Curved circular bottom-to-top arc wipe mask** (`strength = -0.05..1.30`, luminous subtle paper rim — recreates `Dg2JFOSIKPd` & `Dgm-Q8youTK` organic curved sweeps over live 3D overlaps!)
 
-## 4B. Unified Hybrid Default: 3D Character Dioramas × `DhXxC38INW1` 16 FPS Halftone (`post_dhxx16.frag` + `q16()`)
+## 4B. Unified Hybrid Default (v3.5): Silky 30fps Panoramic Real-Face 3D × R6 Curved Paper × 16fps Tactile Halftone
 
-**NEVER sacrifice 3D multi-layer characters when using the `DhXxC38INW1` halftone style** (and never drop halftone/16fps when using 3D dioramas!). Fuse BOTH (validated in [`examples/cebongan_v4_hybrid_blueprint.py`](../examples/cebongan_v4_hybrid_blueprint.py)):
-1. **Copy `scripts/diorama3d/post_dhxx16.frag` → `./src/post.frag`:** Activates global **45° / 135° `2.67 px` perpendicular (`3.77 px` diagonal) halftone dot-screen** over ALL layers & ink, **±1.7 px cyan/red analog print chromatic aberration**, **16 fps stepped film grain**, and **5 negative-`iris` 1-step strobe flashes** (`iris = -1` solarize red/cobalt, `-2` blood-red monochrome, `-3` dark negative paper invert, `-4` electric cyan `#20FFD0`, `-5` inverted white flash).
-2. **Quantize animation clock to exact `16.00 FPS` (`q16(f) = (int((round(f)*16)//30)*30.0)/16.0`):** Achieves exact bit-for-bit `1010101010101011` (`8` steps / `15` frames) stop-motion cadence across EVERY 3D character orbit, map flight, cutout, and title reveal!
-3. **Keep `>= 60%` of scenes as 3–5 Layer 3D Character & Environment Dioramas** (`layer3d` + `stage_enter` + hanging volumetric lamps + real human cutouts split via `Depth-Anything-V2`), interleaved with high-contrast tactile print worlds (creased archival paper + red pen ovals, woven felt circle on mustard paper, overhead cassette waveform, scratched 16mm serif, `CC Page Turn` newspaper + jagged torn-paper upward dissolve `kind=38` directly revealing the next live 3D character scene!).
+**NEVER sacrifice silky 3D transitions/curved paper for 16fps choppiness, and NEVER sacrifice real archival faces or halftone texture!** Fuse ALL pillars (validated in [`examples/cebongan_v5_master_blueprint.py`](../examples/cebongan_v5_master_blueprint.py)):
+1. **Copy `scripts/diorama3d/post_dhxx16.frag` → `./src/post.frag`:** Activates global **45° / 135° `2.67 px` perpendicular (`3.77 px` diagonal) halftone dot-screen** over ALL layers & ink, **±1.7 px cyan/red analog print chromatic aberration**, **16 fps stepped film grain (`tm16`)**, and **5 negative-`iris` 1-step strobe flashes** (`-1` solarize red/cobalt, `-2` blood-red monochrome, `-3` dark negative paper invert, `-4` electric cyan `#20FFD0`, `-5` inverted white flash).
+2. **Split Clock Architecture (Zero Stiff Transitions!):**
+   - Drive **ALL 3D cameras, 3D layer entrances, `overlaps` (`14–22f` across 8–9 transitions), curved arc wipes (`kind=41`), OOF roll-tilts, curved torn-paper dissolves (`kind=38`), and R6 `deform.w=4` floating papers** at **silky native `30 fps` + `4x` GPU sub-frame motion blur (`fast_windows`)**.
+   - Reserve **`q16(f)` (`16.00 FPS`)** strictly for tactile 2D editorial print accents: hand-drawn red pen ovals (`kind=36`), crinkled paper puffs (`v3_crumple_0..3`), live audio waveforms (`kind=37`), typewriter characters, and stepped film grain!
+3. **Real-Face Archival Priority & Wide Panoramic 3D Splitting:**
+   - Always search & extract real documentary faces/photos first (cleanly cropped free of corner agency logos); use silhouettes/avatars ONLY when real photos truly do not exist.
+   - Never crop `16:9`/`3:2` multi-person archival photos into skinny `9:16` strips before splitting — run `split_diorama_layers.py` at full landscape aspect and pass `aspect_w = 9.6 * (W/H), aspect_h = 9.6` to `layer3d()` so 3D cameras pan smoothly across every real face with zero exposed edges!
+4. **R6-Exact Floating Curved Paper Physics (`deform.w == 4`):**
+   - Draw floating transfer orders & newspapers on the `55×80` `flex` mesh with `deform = (curl, 0.22*wob, 0.28 + 1.38*wob, 4)` keeping persistent living `curl >= 0.20` (NEVER flat `0.0`!), UV-locked Multiply yellow highlights baked directly into `kind=14/15/38`, and R6 `lenshit()` highlight glints!
+5. **Zero Hard Layer Edge Cuts:**
+   - Pad regional Esri satellite maps generously north/south (`Kartasura` around `y = 42%` of `3200×2400`, >1,000px terrain above!) and render with `kind=40` soft UV edge-feather + `scale_mul >= 1.28` on all 3D BG planes. Stage multi-card dossiers in a crisp opaque `2×2` gallery (zero translucent card bleed!).
 
 ---
 
