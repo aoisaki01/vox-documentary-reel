@@ -1,4 +1,41 @@
-# Example: Vox Documentary Reel (`Rev07` Headless AE 2024 Master)
+# Examples: Vox Documentary Reel (`v3.1`)
+
+---
+
+## Example 1 (Approved Default — Mode A): Multi-Layer 3D Diorama (`R6` Bangladesh Bank $1B Heist)
+
+![R6 3D Diorama Showcase Grid](r6_showcase_grid.jpg)
+
+- **Rendered Master Video:** [`r6_diorama_example.mp4`](r6_diorama_example.mp4) (`18.44 MB`)
+- **Complete 14-Scene GPU Multi-Layer 3D Blueprint:** [`r6_shots_blueprint.py`](r6_shots_blueprint.py)
+- **3D Layer & Typography Reference:** `https://www.instagram.com/reel/DffBJweOo9e/` *(100% original Bangladesh Bank Heist centerpieces — zero cloned Moon scenes!)*
+
+### Verified Decoded Specs (`r6_audit.json`)
+
+| Metric | Measured Result |
+|---|---|
+| Resolution & Frame Rate | `1080x1920 @ 30/1 CFR` (`1,650` frames, `55.00s`, native silky 30 fps w/ 2x–4x motion blur) |
+| Full GPU Render Speed | **`40.7 seconds`** on NVIDIA RTX 3060 (ModernGL + NVENC) |
+| Codec & File Size | H.264 NVENC (`yuv420p`) + AAC `48 kHz` stereo — **`18.44 MB`** |
+| Audio Loudness | `mean_volume = -16.3 dB`, `max_volume = -1.6 dB`, `0` clipped samples |
+| Pixel Integrity | `dark_frames = []`, **`frozen_runs_ge12f = []`**, AE packager `totalErrors = 0` |
+
+### Key Multi-Layer 3D Diorama Techniques Demonstrated
+1. **`S01` Brushed-Steel Bank Vault Lock Rings (Zero Moon!):** 3 independent rotating metallic 3D rings entering 1-by-1 (`Z=-2.6, -1.3, -0.2`) + wide oblique `PragmaticaBlackObl` unified slam (`PERAMPOKAN / BANK / FEBRUARI 2016`).
+2. **`S02` 4-Layer Server Room (`BG → CRT → Printer → FG Desk`):** 4 RGBA layers extracted via `split_diorama_layers.py` entering 1-by-1 over a 18-frame dual-scene overlap with per-layer DOF.
+3. **`S03` 4-Layer Dhaka Night (`Sky → Skyline → Isolated Tower → FG Rooftop`):** Bangladesh Bank Tower rises independently in front of misty Dhaka skyline + `NeueHaasGrotDisp-95Black` horizontal ribbon-stretch pill (`5 Februari`) with white light-blur sweep.
+4. **`S04` 6-Layer Hooded Hacker + Curled SWIFT Orders:** Isolated hooded silhouette + 4 curved 3D SWIFT orders fanning in 1-by-1 + `35 instruksi` ribbon pill.
+5. **`S05` 90° Floor-to-Wall 3D Camera Pitch-Up (Zero Moon!):** Engraved dark bank granite floor (`kind=25`) with flat textured `FRAHV` `SENILAI / 951 JUTA / DOLAR` folding cleanly into a 3D horizon as camera pitches `76° → 6°`, revealing an upright crimson dashed card + curved SWIFT Order `REF 01/35` + `New York` ribbon pill.
+6. **`S06` 3D Blue Earth + Geodesic Flight Arc:** Realistic clouded 3D Earth orbiting smoothly from New York to Manila along a glowing orange geodesic route.
+7. **`S07` 4-Layer Manila VIP Casino + 3D Spinning Poker Chips:** Opulent lounge BG → 3 VIP players & emerald table → hanging green banker's lamp + volumetric beam → blurred foreground gambler shoulder.
+8. **`S09` & `S13` 4-Layer War Room Pull-Back + 3D Curled Newspaper:** Camera pulls back from dark-green chalkboard past 5 leaning analysts, chroma-keyed black industrial pendant lamp + volumetric cone, and foreground documents — then racks focus (`dof=2.6, bw=0.92`) while `The Financial Post` curls smoothly past with yellow highlight sweep.
+9. **`S11` Fixed-3D-World Scattered Serif Camera Fly-Back:** `Salah / ketik / menghentikan` (`timesi.ttf`) pinned at fixed staggered 3D `(X, Y, Z)` coordinates while ONLY the 3D camera flies backward & un-rolls (`-32° → -4.5°`).
+10. **`S12` Architectural Bank Vault Rotunda + 3-Row Separated 5 Investigators (Zero Moon!):** Lead (`Z=+0.65`) → Inner Pair (`Z=-0.25`) → Outer Pair (`Z=-1.15`) entering 1-by-1 with true Z-parallax in front of a golden-amber vault cyber-matrix while a textured orange `COOPBL` retro card (`JEJAK KE / LAZARUS / GROUP`) expands cleanly above their heads.
+11. **`S13 → S14` Physical Dark Curtain Wipe → `O`-Dot Portal → 3-Layer Vintage CRT Pull-Back:** Heavy dark curtain slides physically up over the live War Room (`BERAPA / YANG / LOLOS?`), blue circular iris blooms, camera pulls smoothly out of the curved blue CRT glass (`81 JUTA / DOLAR / LOLOS`) as the separated keyboard rises in foreground parallax and the green search pill types `ixtaworks|` char-by-char with a real blinking cursor.
+
+---
+
+## Example 2 (Mode B — Archival Paper-Cut Collage): Headless AE 2024 (`Rev07`)
 
 ![Showcase Grid](showcase_grid.jpg)
 
@@ -6,27 +43,12 @@
 - **Headless AE 2024 Build Script:** [`Build_R7.jsx`](Build_R7.jsx)
 - **Study Reference:** `https://www.instagram.com/reel/DhfXhSQuWc5/`
 
-## Verified Decoded Specs (`audit_r7.json`)
+### Verified Decoded Specs (`audit_r7.json`)
 
 | Metric | Measured Result |
 |---|---|
-| Resolution & Frame Rate | `1080x1920 @ 30/1 CFR` (`1292` frames, `43.0667s`) |
-| Editorial Motion Cadence | `15 fps` master (`10 fps` on 19-card dossier collage) |
+| Resolution & Frame Rate | `1080x1920 @ 30/1 CFR` (`1,292` frames, `43.07s`), `15 fps` archival cadence (`10 fps` dossier grid) |
 | Codec & File Size | H.264 NVENC (`yuv420p`) + AAC `48 kHz` stereo — **`17.11 MB`** |
 | Audio Loudness | `mean_volume = -15.1 dB`, `max_volume = -1.7 dB`, `0` clipped samples |
 | Keyframe Speed Graphs | `1,846` native Bezier keys, **`0` linear keys** (`totalErrors=0`) |
 | Pixel Integrity | `dark_mismatch = 0`, `flat_mismatch = 0`, `frozen_runs = 0` |
-
-## Techniques Demonstrated Across the 12 Scenes
-
-1. **`S01` Skyline Dive & Impact Turbulence (`0:00–0:03.8`):** Cloud curtain pull-back, real Manhattan photographic plate, L→R airliner approach, large-wavelength `ADBE Turbulent Displace` shockwave (`Size 175 / Amount 24`), crimson impact flash, tight fireball, and feathered mid-tower smoke.
-2. **`S02` Cloud Bridge (`0:03.8–0:05.0`):** Fast cool-to-warm cloud transition, glowing `9/11 ATTACK` title drop, and vertical WhipOut.
-3. **`S03` Graphite Date (`0:05.0–0:08.0`):** Rock-steady light archival paper (zero jitter), letter-by-letter stamp, and dry yellow highlighter oval.
-4. **`S04` 10fps Dossier Contact Sheet (`0:08.0–0:10.7`):** Center-out 19-card vertical Galway `ExpoOut` settle at `10 fps`, dry-brush yellow acrylic header, and `15 fps` WhipOut left.
-5. **`S05` Esri Satellite Routes (`0:10.7–0:19.3`):** Real `3200x2400` Esri World Imagery mosaic, 4 Catmull-Rom flight arcs, white-bordered aerial PiP pop-ins, blazing explosions, and 14-waypoint smooth Bezier camera with radial peripheral vignette blur.
-6. **`S06` Kinetic Counter & 1f Blue Strobe (`0:19.3–0:21.7`):** Decelerating `3000+` counter, exact `#140DFA` cobalt-blue flash, and split exit.
-7. **`S07` Galway Slit-Mask Polarity Type (`0:21.7–0:24.3`):** Yellow ↔ dark paper polarity flips with pure-vertical bottom-to-top Galway `ExpoOut` reveals emerging from an invisible baseline slit, synchronized halftone-dot shadows, and a rough ink brush underline on `again.`.
-8. **`S08` Hand Placement & Tip-Locked Marker (`0:24.3–0:27.8`):** B&W hand sweeping in a torn-paper portrait sticker followed by a selective-color yellow marker hand whose anchor is locked to the exact chisel tip painting the grease-pencil circle.
-9. **`S09` Pre-Frame Decade Timeline (`0:26.9–0:30.7`):** Overlapping top pre-frame timeline whipping across `2001 → 2011` and settling dead-calm on `2011 / 2 May 2011` while peripheral lens blur softens `2010` and `2012`.
-10. **`S10–S11` Tactical Sticker Orbit & Zero-Jump Portal Zoom (`0:30.5–0:35.5`):** 4 distinct white-outlined tactical silhouettes orbiting an aerial compound polaroid, followed by a coordinate-locked trapezoid portal zooming cleanly into a monochrome room reconstruction.
-11. **`S12a–S12b` Live AE UI Demo → Monochrome CTA (`0:35.5–0:43.1`):** Dark fade-in, green card selection + drag ghost + drop zone, cascading pastel timeline bars + live playing precomp viewport + timecode, transitioning into a left-anchored monochrome blurred CTA with `CC Light Sweep` and staggered `GET THE LINK.`.

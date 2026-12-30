@@ -1,0 +1,297 @@
+#version 330
+in vec3 pt;
+in vec2 uv;
+in float Z;
+uniform sampler2D tex, photo;
+uniform vec4 color;
+uniform int kind;
+uniform float time, focus, strength, bw, rack;
+uniform vec3 eye;
+out vec4 frag;
+
+float sat(float x){ return clamp(x, 0., 1.); }
+float hash(vec2 p){
+ vec3 q = fract(p.xyx * vec3(.1031, .1030, .0973));
+ q += dot(q, q.yzx + 33.33);
+ return fract((q.x + q.y) * q.z);
+}
+float box(vec2 a, vec2 s, float r){
+ vec2 q = abs(a) - s + r;
+ return min(max(q.x, q.y), 0.) + length(max(q, 0.)) - r;
+}
+float lum(vec3 a){ return dot(a, vec3(.299, .587, .114)); }
+float smoothnoise(vec2 v){
+ vec2 a = floor(v), b = fract(v);
+ b = b * b * (3. - 2. * b);
+ return mix(mix(hash(a), hash(a + vec2(1, 0)), b.x), mix(hash(a + vec2(0, 1)), hash(a + 1.), b.x), b.y);
+}
+
+void main(){
+ vec4 c = (rack > .05 && (kind == 10 || kind == 11 || kind == 23 || kind == 24))
+  ? textureLod(tex, uv, rack) * color
+  : texture(tex, uv) * color;
+
+ vec3 N = normalize(cross(dFdx(pt), dFdy(pt)));
+ vec3 V = normalize(eye - pt);
+ if(dot(N, V) < 0.) N = -N;
+ vec3 L = normalize(vec3(-.48, .84, .42));
+ vec2 p = uv - .5;
+ float g = hash(floor(uv * 1510.));
+
+ // kind 3: Soft radial glow / star / volumetric beam
+ if(kind == 3){
+  c.a *= exp(-4. * pow(length(p * 1.88), 2.)) * (1. - smoothstep(.41, .5, max(abs(p.x), abs(p.y))));
+ }
+
+ // kind 5: Realistic 3D Blue Earth with clouds & atmospheric rim
+ if(kind == 5){
+  float light = sat(dot(N, normalize(vec3(-.66, .51, .54))));
+  float r = 1. - sat(dot(V, N));
+  vec3 land = mix(c.rgb, vec3(lum(c.rgb)), .35);
+  vec2 q = uv * vec2(48., 28.);
+  q.y += .42 * sin(q.x * 2.) + .18 * cos(5. * q.x + 3.5 * q.y);
+  float a = smoothnoise(q);
+  float clouds = smoothstep(.45, .79, .39*a + .20*smoothnoise(q*4. + a) + .25*smoothnoise(q*10. + 2.*a) + .16*smoothnoise(q*27.));
+  land = land * 1.48 + vec3(.027, .048, .078) + .46 * clouds;
+  c.rgb = land * (.18 + 1.06 * light) + pow(r, 2.7) * vec3(.20, .49, .82) + pow(r, 6.) * vec3(.65, .83, 1.0);
+  c.rgb += pow(light, 7.) * vec3(.28, .24, .22);
+  c.rgb -= max(c.rgb - .66, vec3(0.)) * .68;
+ }
+
+ // kind 7 / 8: 3D Casino poker chip face & rim
+ if(kind == 7 || kind == 8){
+  vec2 q = uv - .5;
+  float r = length(q);
+  if(kind == 7){
+   c.rgb *= .94 + .1 * g;
+   if(r > .31 && fract(atan(p.y, p.x) * 1.273 + .07) > .58) c.rgb = vec3(.887, .832, .755);
+   if(abs(r - .306) < .016 || abs(r - .387) < .007 || abs(r - .457) < .007) c.rgb *= .6;
+   if(r < .306) c.rgb = vec3(.817, .789, .689);
+   if(abs(r - .247) < .008 || abs(r - .264) < .006) c.rgb = vec3(.53, .29, .15);
+  } else if(fract(uv.x * 8. + .07) > .58){
+   c.rgb = vec3(.90, .841, .75);
+  }
+  c.rgb *= .48 + .57 * sat(dot(N, L)) + .15 * g;
+ }
+
+ // kind 10: Scene backdrop / photo plate with DOF + desat + cinema tint
+ if(kind == 10){
+  c.rgb = mix(c.rgb, vec3(lum(c.rgb)) * .80, bw);
+  c.rgb *= vec3(.97, 1.0, 1.08);
+  c.rgb += .028 * vec3(.28, .46, .68);
+  c.rgb += strength * vec3(1., .08, .035);
+ }
+
+ // kind 11: Lit 3D cutout / investigator / layered hero with soft rim-highlight + DOF
+ if(kind == 11){
+  float l = .48 + .56 * sat(dot(N, vec3(-.28, .42, .88)));
+  c.rgb = c.rgb * l;
+  c.rgb += vec3(.82, .70, .48) * smoothstep(.24, 1., lum(c.rgb)) * .085;
+  c.rgb = mix(c.rgb, vec3(lum(c.rgb) * .72), bw);
+ }
+
+ // kind 12: Glossy 3D rounded pill (red / green / amber) with moving diagonal glass sheen & thin crisp rim!
+ if(kind == 12){
+  float d = box(p * vec2(2., 1.), vec2(.985, .485), .095);
+  c.a *= 1. - smoothstep(-.003, .003, d);
+  float light = .72 + .32 * sat(dot(N, vec3(.18, .53, .82))) + .05 * (g - .5);
+  c.rgb *= light * (.94 - .16 * p.y);
+  // Diagonal specular gloss sweep matching DffBJweOo9e 1950s pill
+  float sweepX = p.x + 1.35 * p.y - focus;
+  c.rgb += .38 * exp(-10. * abs(sweepX));
+  c.rgb += .14 * pow(abs(p.y) * 2., 4.) + .06 * pow(abs(p.x) * 2., 3.);
+  // Thin crisp white/bright rim highlight along pill edge
+  c.rgb += .52 * smoothstep(-.022, -.001, d);
+ }
+
+ // kind 13: Metallic specular title / 3D typography
+ if(kind == 13){
+  float diff = sat(dot(N, normalize(vec3(-.49, .36, .94))));
+  float gloss = pow(sat(dot(reflect(-V, N), normalize(vec3(.43, .46, .76)))), 8.);
+  float edge = abs(dot(N, V));
+  float line = exp(-pow((pt.x - .36 * pt.y - focus) * 3.1, 2.));
+  c.rgb *= .52 + .52 * diff;
+  c.rgb += vec3(1., .95, .88) * (.08 * gloss + .18 * line + .12 * pow(sat(1. - edge), 2.));
+  c.rgb *= .88 + .15 * uv.y + .05 * g;
+ }
+
+ // kind 14 / 15: 3D curved SWIFT order & newspaper with realistic paper weave & highlight sweep
+ if(kind == 14 || kind == 15){
+  if(kind == 15 && uv.x > .101 && uv.x < .899 && uv.y > .225 && uv.y < .604){
+   vec2 q = (uv - vec2(.101, .225)) / vec2(.798, .379);
+   q = q * vec2(.491, .36) + vec2(.004, .244);
+   float gg = lum(texture(photo, q).rgb);
+   c.rgb = vec3(gg * .87 + .03) * (.91 + .08 * sin(uv.x * 2420.) * sin(uv.y * 2880.));
+  }
+  float light = .72 + .28 * sat(dot(N, normalize(vec3(-.55, .68, .68))));
+  c.rgb *= light * (.94 + .08 * g);
+  c.rgb *= 1. - .09 * exp(-abs(p.y) * 200.);
+  c.rgb += .018 * sin(uv.x * 315. + sin(uv.y * 53.));
+  if(kind == 15){
+   if(uv.y > .116 && uv.y < .181 && uv.x < .055 + .9 * strength && uv.x > .05)
+    c.rgb = mix(c.rgb * vec3(1., .843, .058), c.rgb, .09);
+   c.rgb *= 1. - .05 * cos(uv.y * 840.) * sin(uv.x * 609.);
+  }
+ }
+
+ // kind 16: Glowing curved blue CRT screen glass
+ if(kind == 16){
+  float r = length(p * vec2(.6, 1.));
+  c.rgb = vec3(.072, .135, .26) + vec3(.31, .45, .66) * pow(1. - r, 2.);
+  c.rgb += .24 * exp(-2.2 * length((p + vec2(.33, .38)) * vec2(2., 1.15))) + .018 * sin(uv.y * 1285.);
+  c.a *= 1. - smoothstep(-.006, .001, box(p, vec2(.496), .038));
+ }
+
+ // kind 17 / 18: Soft bottom-fade shadow / edge feather
+ if(kind == 17) c.a *= smoothstep(.1, .94, uv.y);
+ if(kind == 18){
+  c.rgb = mix(c.rgb, vec3(lum(c.rgb)), .45);
+  c.rgb *= vec3(.95, .89, .89);
+  c.a *= smoothstep(.12, .72, uv.y);
+ }
+
+ // kind 19: Anamorphic light streak
+ if(kind == 19){
+  float r = length(p);
+  c.a *= exp(-abs(p.y) * 49.) * (1. - smoothstep(.0, .49, r));
+ }
+
+ // kind 20: Yellow highlighter sweep on FANDATION strip
+ if(kind == 20){
+  float value = dot(c.rgb, vec3(.33));
+  c.rgb = mix(c.rgb, c.rgb * vec3(1., .87, .07),
+   smoothstep(.06, .56, value) * smoothstep(0., .007, strength - uv.x) *
+   smoothstep(.362, .39, uv.x) * smoothstep(.3, .356, uv.y) * (1. - smoothstep(.637, .682, uv.y)));
+ }
+
+ // kind 22: Glowing 3D geodesic flight arc
+ if(kind == 22){
+  if(uv.x > strength) discard;
+  float s = abs(uv.y - .5) * 2.;
+  c.a *= 1. - smoothstep(.22, 1., s);
+  c.rgb += .55 * exp(-11. * s);
+ }
+
+ // kind 23: TRUE MULTI-PLANE 3D DIORAMA RGBA LAYER (clean alpha + optional DOF + cinema grade + desat!)
+ if(kind == 23){
+  // Use crisp unblurred alpha at edge while blurring RGB via rack LOD so cutout silhouettes stay clean!
+  float origA = texture(tex, uv).a * color.a;
+  c.a = mix(origA, c.a, smoothstep(0., 2.4, rack) * .65);
+  c.rgb = mix(c.rgb, vec3(lum(c.rgb)) * .78, bw);
+  c.rgb *= vec3(.98, 1.0, 1.05);
+  c.rgb += strength * vec3(1., .09, .04);
+ }
+
+ // kind 24: DffBJweOo9e-STYLE FLAT TEXTURED INK TYPOGRAPHY (paper-grit + subtle vertical sheen + optional light-blur sweep!)
+ if(kind == 24){
+  float grit = .84 + .22 * smoothnoise(uv * vec2(190., 95.)) + .10 * g;
+  c.rgb *= grit;
+  // Subtle top-to-bottom metallic/editorial sheen
+  c.rgb *= .92 + .18 * (1. - uv.y);
+  // Animated diagonal light-sweep glow (used for 1950s-style ribbon text reveal!)
+  if(strength > .01){
+   float sw = exp(-pow((uv.x - focus) * 4.5, 2.));
+   c.rgb += vec3(1., .96, .90) * sw * strength;
+  }
+ }
+
+ // kind 25: DARK ENGRAVED CENTRAL BANK LIMESTONE / GRANITE LEDGER FLOOR (replaces Moon in S05!)
+ if(kind == 25){
+  vec2 q = uv * vec2(18., 18.);
+  float n1 = smoothnoise(q);
+  float n2 = smoothnoise(q * 3.7 + n1 * 1.3);
+  float n3 = smoothnoise(q * 14. + n2);
+  // Subtle architectural grid lines engraved into dark bank stone
+  vec2 gf = abs(fract(uv * vec2(10., 16.)) - .5);
+  float gridLine = 1. - smoothstep(.475, .498, max(gf.x, gf.y));
+  float stone = .14 + .12 * n1 + .07 * n2 + .04 * n3 + .035 * g;
+  stone *= (.86 + .14 * gridLine);
+  // Warm raking overhead spotlight on stone floor
+  float spot = exp(-length(p * vec2(1.45, 1.35)) * 1.85);
+  c.rgb = vec3(stone) * vec3(.94, .95, 1.02) * (.52 + 1.25 * spot);
+  // Soft far-edge fade into deep dark horizon
+  float horizonFade = smoothstep(.0, .14, uv.y) * smoothstep(1., .86, uv.y);
+  c.a *= horizonFade;
+ }
+
+ // kind 26: 3D BRUSHED-STEEL VAULT LOCK RING / CYBER SECURITY RING (replaces Moon in S01 & S12!)
+ if(kind == 26){
+  vec2 q = uv - .5;
+  float r = length(q);
+  float ang = atan(q.y, q.x);
+  // Concentric brushed-steel vault ring with tick notches!
+  float ringBand = smoothstep(.36, .372, r) * (1. - smoothstep(.478, .49, r));
+  float innerRim = smoothstep(.368, .374, r) * (1. - smoothstep(.382, .388, r));
+  float outerRim = smoothstep(.468, .474, r) * (1. - smoothstep(.482, .488, r));
+  float ticks = smoothstep(.62, .78, sin(ang * 36. + strength * 4.)) * smoothstep(.395, .41, r) * (1. - smoothstep(.445, .46, r));
+  float brushed = .72 + .28 * sin(r * 220. + ang * 3.) * .35 + .15 * g;
+  float spec = pow(sat(dot(N, normalize(vec3(-.45, .65, .75)))), 3.);
+  c.rgb = color.rgb * brushed * (.45 + .85 * spec);
+  c.rgb += vec3(1., .82, .62) * (innerRim * .55 + outerRim * .45);
+  c.rgb += vec3(1., .22, .16) * ticks * (.65 + .35 * sin(time * .18 + ang * 4.));
+  c.a = ringBand * color.a;
+ }
+
+ // kind 27: RETRO TEXTURED ORANGE/GOLD ROUNDED CARD WITH CRISP WHITE BORDER (DffBJweOo9e INTO A NUCL*AR BILLBOARD!)
+ if(kind == 27){
+  float d = box(p * vec2(1.75, 1.), vec2(.86, .48), .075);
+  c.a *= 1. - smoothstep(-.004, .004, d);
+  float grainTex = .88 + .18 * smoothnoise(uv * vec2(140., 80.)) + .07 * g;
+  float grad = 1.06 - .24 * uv.y + .14 * exp(-length(p * 2.2));
+  c.rgb *= grainTex * grad;
+  // Crisp thin white retro card rim
+  float rim = smoothstep(-.018, -.005, d) * (1. - smoothstep(-.003, .003, d));
+  c.rgb = mix(c.rgb, vec3(1., .97, .88), rim * .88);
+ }
+
+ // kind 28: CRIMSON DASHED-BORDER CARD (DffBJweOo9e Warhead Red Card -> SWIFT New York Card!)
+ if(kind == 28){
+  float d = box(p * vec2(1.4, 1.), vec2(.68, .48), .06);
+  c.a *= 1. - smoothstep(-.004, .004, d);
+  float grainTex = .86 + .16 * smoothnoise(uv * vec2(120., 80.)) + .06 * g;
+  c.rgb *= grainTex * (.88 + .25 * exp(-length(p * 2.0)));
+  // White dashed inner border
+  float bd = abs(d + .022);
+  float dash = step(.45, fract((abs(p.x) + abs(p.y)) * 18.));
+  float line = (1. - smoothstep(.003, .007, bd)) * dash;
+  c.rgb = mix(c.rgb, vec3(1., .96, .92), line * .85);
+ }
+
+ // kind 29: VOLUMETRIC OVERHEAD LIGHT BEAM CONE (Hanging War-Room & Casino Lamps!)
+ if(kind == 29){
+  // Triangle/cone beam spreading downward from top-center (uv.y = 0 -> 1)
+  float halfW = mix(.08, .50, uv.y);
+  float horiz = 1. - smoothstep(halfW * .45, halfW, abs(p.x));
+  float vert = smoothstep(0., .08, uv.y) * pow(1. - uv.y, 1.35);
+  float dustS = .82 + .18 * smoothnoise(uv * vec2(18., 12.) + vec2(0., -time * .008));
+  c.a *= horiz * vert * dustS;
+ }
+
+ // kind 30: ARCHITECTURAL BANK VAULT CYBER-MATRIX BACKDROP (ZERO MOON — S12 Climax!)
+ if(kind == 30){
+  // Monumental dark steel vault columns + subtle rising amber-gold cyber data streams + warm lower rim halo!
+  float archR = length(vec2(p.x * 1.18, (p.y + .06) * .92));
+  // Subtle concentric architectural vault ribs (not a solid sphere — dark transparent steel arches!)
+  float ribs = smoothstep(.82, .96, cos(archR * 32.)) * smoothstep(.18, .55, archR) * (1. - smoothstep(.52, .75, archR));
+  // Vertical golden cyber-ledger data columns rising in background
+  float colId = floor(uv.x * 46.);
+  float colPhase = hash(vec2(colId, 7.1));
+  float colLine = smoothstep(.35, .49, abs(fract(uv.x * 46.) - .5));
+  float colFlow = smoothstep(.55, .95, sin(uv.y * 28. + time * (.06 + .08 * colPhase) + colPhase * 20.));
+  float colMask = smoothstep(.08, .42, abs(p.x)) * (1. - smoothstep(.42, .52, abs(p.x))) * smoothstep(.92, .35, uv.y);
+  // Warm golden-amber horizon backlighting behind the 5 investigators' shoulders
+  float halo = exp(-length(vec2(p.x * 1.35, (p.y - .16) * 1.85)) * 2.15);
+  float upperFade = smoothstep(.02, .32, uv.y);
+  vec3 base = vec3(.028, .032, .048) + vec3(.14, .11, .09) * ribs * .42;
+  base += vec3(.95, .58, .18) * halo * .58;
+  base += vec3(.95, .42, .14) * (1. - colLine) * colFlow * colMask * .24;
+  // Subtle vertical steel pillars framing outer edges
+  float pillars = smoothstep(.34, .46, abs(p.x)) * (.5 + .5 * sin(uv.x * 120.));
+  base += vec3(.08, .09, .12) * pillars * .35;
+  c.rgb = base * upperFade + vec3(.018, .020, .030) * (1. - upperFade);
+  c.rgb += .025 * g;
+ }
+
+ if(c.a < .004) discard;
+ frag = c;
+}

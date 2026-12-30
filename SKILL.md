@@ -1,99 +1,111 @@
 ---
 name: vox-documentary-reel
 description: >-
-  Produce studio-grade 9:16 vertical Vox / EarnEdits documentary-collage reels
-  end-to-end in headless Adobe After Effects 2024 (no GUI), including
-  Block Hammer ID expressive Indonesian/English voice-over generation
-  (ElevenLabs v3/v2 & Gemini 3.8 Flash TTS Puck/Charon + Whisper word sync),
-  authentic 4-path archival/satellite/cutout/VFX assets, 28 diverse scene
-  archetypes, 12 transition mechanics, 5 cadence flavors (10–20fps/30fps),
-  radial peripheral vignette blur, impact turbulence, Galway polarity type,
-  and 100% Easy Ease In/Out After Effects builds (<20 MB NVENC master).
+  Produce studio-grade 9:16 vertical Vox / EarnEdits documentary reels end-to-end.
+  Default approved style (v3.1): GPU Multi-Layer 3D Diorama Engine (Depth-Anything-V2
+  3-5 plane RGBA layer separation, 1-by-1 staggered dual-scene 3D blends, native 30fps
+  with 4x sub-frame motion blur, 90-deg floor-to-wall pitch-up, DffBJweOo9e typography
+  & animations, plus editable After Effects 2024 .aep packaging). Also includes Block
+  Hammer ID expressive voice-over generation (ElevenLabs v3/v2 & Gemini Flash TTS +
+  Whisper sync) and Mode B archival 15fps paper-cut AE collage (<20 MB NVENC master).
 ---
 
-# Vox Documentary Reel (v3.0 — True Multi-Layer 3D Diorama Engine + 7-Reel Visual Universe + Block Hammer ID Voice Engine)
+# Vox Documentary Reel (v3.1 — Approved Multi-Layer 3D Diorama Standard + Block Hammer ID Voice Engine)
 
-Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary-collage reels (`< 20 MB`) end-to-end without opening the After Effects GUI. Distilled from forensic pixel & audio-stem audits of **7 EarnEdits / Vox vertical reels** (`DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`), **7 headless AE 2024 build iterations**, our **R6 GPU Multi-Layer 3D Diorama pipeline**, and **25+ Block Hammer ID voice-over productions**.
+Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels (`< 20 MB`) end-to-end. Distilled from forensic pixel & audio-stem audits of **7 EarnEdits / Vox vertical reels** (`DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`), our **user-approved R6 GPU Multi-Layer 3D Diorama Engine**, **7 headless AE 2024 collage builds**, and **25+ Block Hammer ID voice-over productions**.
+
+## Two Production Modes (Default = Mode A!)
+
+- **Mode A — Approved Default: Multi-Layer 3D Diorama Engine (`DffBJweOo9e` × `R6` style):**
+  Use this by **default for every new documentary reel** unless the user specifically requests 15fps paper-cut collage. Every scene is split into **3–5 separated RGBA Z-depth planes** (`BG → Mid → Hero → FG Occlusion`) entering **1-by-1** over **12–20f overlapping dual-scene 3D blends** with real per-layer Camera Depth-of-Field, silky native `30 fps` + `4x` GPU sub-frame motion blur, `DffBJweOo9e`-exact typography & animations, topic-native 3D centerpieces (zero cloned moons!), and packaged into an editable AE 2024 `.aep`.
+  → **Read [`references/diorama-3d-engine.md`](./references/diorama-3d-engine.md)** and use **`scripts/diorama3d/`** + **`scripts/split_diorama_layers.py`**.
+- **Mode B — Archival Paper-Cut Collage (Pure Headless AE 2024, `15/10 fps`):**
+  Use when the user explicitly requests flat archival paper-cut, Galway slit-mask polarity flips, or tactile `15 fps` posterized documentary collage (`DhfXhSQuWc5` style).
+  → Use **`scripts/ae_motion_lib.jsxinc`** + **`references/ae-headless-guardrails.md`**.
+
+---
 
 ## Disclosed References & Production Scripts
 
 Load only the reference required by your active phase:
+- **DEFAULT — Approved R6 GPU Multi-Layer 3D Diorama Engine, Z-plane staging, dual-scene overlaps, `DffBJweOo9e` typography & shader catalog** → [Diorama 3D Engine Bible](./references/diorama-3d-engine.md)
 - **Voice-over generation (ElevenLabs v3/v2 + Gemini Flash TTS Puck/Charon), Whisper auto-trim & broadcast audio stem mixing** → [Voice Production Bible](./references/voice-production-bible.md)
 - **28 scene archetypes across 5 visual worlds, 12 transition mechanics, 5 cadence flavors & 6 sampled color palettes (Anti-Repetition Contract)** → [Scene Variation Cookbook](./references/scene-variation-cookbook.md)
 - **4-path authentic asset generation, Esri satellite stitching, VFX keying, cutouts & marker tip calibration** → [Asset Generation Bible](./references/asset-generation-bible.md)
-- **Speed-graph physics (`linear_keys = 0`), radial vignette blur, structural impact turbulence & Galway polarity typography** → [Animation & Motion Bible](./references/animation-motion-bible.md)
+- **Speed-graph physics (`linear_keys = 0`), radial vignette blur, multi-layer 3D rules & `DffBJweOo9e` typography laws** → [Animation & Motion Bible](./references/animation-motion-bible.md)
 - **AE 2024 headless CLI flags, `setParentWithJump` math, property-index traps, pure-ASCII ES3 & NVENC rules** → [AE 2024 Headless Guardrails](./references/ae-headless-guardrails.md)
 
 Reusable scripts inside `./scripts/`:
+- **`scripts/diorama3d/`** *(Default Approved Engine)* — complete GPU ModernGL 3D Diorama suite (`scene.vert`, `scene.frag`, `post.frag`, `studio.py`, `lens.py`, `type.py`, `render_pipeline.py`, `ae_packager_template.jsx`)
+- **`scripts/split_diorama_layers.py`** *(Default Layer Splitter)* — `Depth-Anything-V2` multi-plane RGBA 3D layer splitter + halo-free Navier-Stokes BG inpainter + row-relative 3-row team depth splitter (ensures BG, midground, hero, and foreground are separate Z-planes entering 1-by-1!)
 - `scripts/generate_vox_voice.py` — 4-engine Block Hammer ID × Vox voiceover generator (`elevenlabs-v3`, `elevenlabs-v2`, `gemini-puck`, `gemini-charon`), Pass-1 raw Whisper prefix-leak/tail-click auto-trimmer, `-16 LUFS` broadcast mastering (`alimiter <= -1.0 dB`), `48 kHz` WAV/MP3 + `whisper_words.json`
 - `scripts/generate_editorial_textures.py` — 12 steady substrates: light/dark/yellow paper, 45° halftones, dry brush, CRT aperture grille, `6px` radial dot-matrix, royal-blue/dark blueprint grids, ribbed woven denim, emerald baize
-- `scripts/fetch_esri_satellite_map.py` — stitches real Esri World Imagery satellite mosaics for any lon/lat bbox + labeled city `coords.json` + aerial PiP crops
-- `scripts/process_cutouts_and_vfx.py` — green-screen chroma key + despill, black-bg fireball clean, white-bg smoke RGBA, torn-paper B&W stickers, 2×2 white-outlined sticker slicer, yellow marker tip-anchor JSON detector
-- `scripts/split_diorama_layers.py` — v3.0 `Depth-Anything-V2` multi-plane RGBA 3D diorama splitter + halo-free Navier-Stokes BG inpainter + row-relative 3-tier team depth splitter (ensures BG, midground, hero, and foreground are separate 3D Z-planes entering 1-by-1!)
-- `scripts/ae_motion_lib.jsxinc` — pure-ASCII ES3 ExtendScript v2.1 2D + **True 3D Camera** motion engine (`smoothKeys` 0-linear, `setGalwayExpoOut`, `addPeripheralVignetteBlur`, `addImpactTurbulence`, `addGalwayPolarityWord`, `screenSpacePortal`, 12 v2 variation helpers, plus **6-DOF 3D Camera Suite**: `make3DCamRig`, `set3D`, `camOrbit3D`, `camHandheld3D`, `add3DCardFlip`, `camRackFocus3D`)
-- `scripts/audit_vertical_reel.py` — full `1080x1920` decoded pixel audit (`ffprobe`, `volumedetect`, dark/flat/frozen check, 6 vertical QA sheets + 8-frame motion strips)
+- `scripts/fetch_esri_satellite_map.py` — stitches real Esri World Imagery satellite mosaics + labeled city `coords.json` + aerial PiP crops
+- `scripts/process_cutouts_and_vfx.py` — green-screen chroma key + despill, black-bg fireball clean, white-bg smoke RGBA, torn-paper B&W stickers, 2×2 sticker slicer, yellow marker tip-anchor JSON detector
+- `scripts/ae_motion_lib.jsxinc` — pure-ASCII ES3 ExtendScript v2.1 2D + True 3D Camera motion engine (for Mode B pure-AE builds & AE packager)
+- `scripts/audit_vertical_reel.py` — full `1080x1920` decoded pixel & loudness auditor
 
 ---
 
-## Six-Phase Workflow
+## Six-Phase Workflow (Mode A — Approved Default 3D Diorama Standard)
 
 ### Phase 1 — Voice-Over Generation, Beat Map & Audio Lock
 1. Read [Voice Production Bible](./references/voice-production-bible.md) and generate narration via `python scripts/generate_vox_voice.py --engine <elevenlabs-v3|elevenlabs-v2|gemini-puck|gemini-charon> --text-file script.txt --out-dir ./audio`.
-   - Use **`elevenlabs-v3`** (`Liam`, `stability=0.0`, tags `[serious]`/`[whispers]`/`[excited]`/`[laughs]`) for maximum cinematic drama, **`elevenlabs-v2`** for punchy Block Hammer classic delivery, or **`gemini-puck` / `gemini-charon`** for zero-ElevenLabs-quota daily/investigative runs.
-   - Always listen to `audio/voiceover.mp3` via `read_file` to verify zero prompt leaks or tail clicks before editing!
-2. Read [Scene Variation Cookbook](./references/scene-variation-cookbook.md) and partition the reel into `10–14` high-contrast beats (`1.5–5.5s` each; zero static hold `> 5s`). Enforce the **Scene Diversity Contract**: pick from **at least 3–4 distinct Visual Worlds**, alternate surface polarity on **`>= 70%` of cuts**, and rotate **at least 3–4 distinct Transition Mechanics** (never WhipOut every cut!).
-3. Mix sub-bass-anchored documentary BGM (`75–93%` energy `< 200 Hz`, ducked `4–10 dB` under narration) + anticipatory foley whooshes (`-100ms` to `-140ms` pre-cut lead), soft camera shutters, marker strokes, and sub-hits. Lock export master `<= -1.0 dB` true peak.
-- **Done when:** `voiceover.wav`, `whisper_words.json`, and a diverse beat table covering `100%` of frames are locked and audibly verified.
+   - Always listen to `audio/voiceover.mp3` via `read_file` to verify zero prompt leaks or tail clicks before editing.
+2. Partition the reel into `10–14` high-contrast beats (`1.5–5.5s` each; zero static hold `> 5s`). Design **topic-native 3D centerpieces** (NEVER clone reference landmarks like the Moon from `DffBJweOo9e` into unrelated stories!).
+3. Mix sub-bass-anchored documentary BGM (`75–93%` energy `< 200 Hz`, ducked `4–10 dB` under narration) + anticipatory foley whooshes (`-100ms` to `-140ms` pre-cut lead), soft shutters, marker strokes, and sub-hits. Lock export master `<= -1.0 dB` true peak.
+- **Done when:** `master_audio.wav`, `whisper_words.json`, and an original beat table covering `100%` of frames are locked and audibly verified.
 
-### Phase 2 — 4-Path Authentic Asset Production
-Generate every visual plate using the strict 4-path hierarchy in [Asset Generation Bible](./references/asset-generation-bible.md):
-1. **Textures first:** Run `python scripts/generate_editorial_textures.py --out-dir <assets_dir>` to generate all 12 rock-steady substrates (paper, halftones, 6px dot-matrix, blueprint/dark grids, woven denim, emerald baize, CRT grille).
-2. **Real-world geography & archival photos:** Use `python scripts/fetch_esri_satellite_map.py` for satellite maps and aerial PiP crops (zero cartoon vector maps), plus public-domain archival photography where real events/people are shown.
-3. **Photorealistic VFX, multi-plane cutouts & UI plates:** Generate isolated plates on pure `#00FF00` chroma green (vehicles, hands, 3-depth-plane characters, foreground crowd occlusion silhouettes), pure `#000000` black (fireballs, backlit clouds), or pure `#FFFFFF` white (volumetric dark smoke, 2×2 tactical stickers), and render Retina `2x` UI/newspaper/cipher plates via Playwright. Always inspect `hand_tip.json` for marker tip anchors.
-4. **Visual asset gate:** Inspect every generated hero plate, cutout, map, and PiP via `read_file` before writing JSX. Reject cartoon vectors, visible green fringes, straight crop edges, or wrong aspect ratios.
-- **Done when:** Every asset in the beat table exists on disk and passed visual inspection via `read_file`.
+### Phase 2 — Multi-Plane 3D Asset Production & RGBA Layer Separation
+1. Generate or source photorealistic scene plates, dark textures (`generate_editorial_textures.py`), archival/satellite assets (`fetch_esri_satellite_map.py`), chroma-green hanging lamps/hands (`process_cutouts_and_vfx.py`), and crisp documents/newspapers.
+2. **MANDATORY LAYER SEPARATION:** NEVER keep background and hero objects glued onto 1 flat image! Run `scripts/split_diorama_layers.py` (`scene` for environments into 3–4 Z-planes + halo-free Navier-Stokes BG fill; `team` for multi-person cutouts into 3 staggered head-to-shoe Z-rows!) and inspect **every extracted RGBA layer on a checkerboard QA sheet** via `read_file` before writing `shots.py`.
+- **Done when:** Every scene has 3–5 clean, halo-free RGBA Z-planes verified via `read_file`.
 
-### Phase 3 — Headless AE 2024 Script Authoring & Compilation
-1. Author `Build_Master.jsx` in BOM-less pure-ASCII ES3 (`charCodeAt <= 127`) incorporating `scripts/ae_motion_lib.jsxinc` and all rules in [AE 2024 Headless Guardrails](./references/ae-headless-guardrails.md).
-2. Enforce the **Five Mandatory Craft Laws**:
-   - **Zero-Jitter Paper & Zero-Flicker Grain:** Never attach `random()` jitter expressions to paper backgrounds and omit per-frame `ADBE Noise2` flicker; rely on steady fiber textures + 45° halftone or `6px` dot-matrix + gentle slow drift.
-   - **100% Smooth Easy Ease Speed Graphs:** Route every non-HOLD keyframe through `smoothKeys()` / `setGalwayExpoOut()` (`68–92%` Easy Ease on stops, `52%` continuous flow on pass-throughs, **`linear_keys = 0`**).
-   - **Genre-Matched Editorial Cadence Inside `30 fps CFR`:** Apply `ADBE Posterize Time` (`15 fps` archival default, `18 fps` true-crime noir, `10–12 fps` collage/chalkboard, or native `30 fps` high-velocity UI whips) *after* precomps render smooth `172°` shutter motion blur.
-   - **Radial Peripheral Lens Blur Vignette:** Stack `Global_Peripheral_Lens_Blur` (`Gaussian Blur 15–24px`, inverted 4-point Bezier oval mask, feather `[245, 290]`) + `Global_Optical_Vignette` (`Exposure -0.28..-0.55 EV`) over documentary scenes so the focal center stays tack-sharp while perimeter margins melt smoothly.
-   - **True Multi-Layer 3D Dioramas & 1-by-1 Staggered Transitions (`>= 60%` of scenes):** NEVER glue BG and hero objects onto one flat image and NEVER use generic radial zoom-blur cuts! Separate scenes into **3–5 independent RGBA Z-planes** (`split_diorama_layers.py` or `#00FF00` cutouts) that enter **1-by-1 staggered (`4–6f` apart)** over **12–20f dual-scene blend overlaps** with real per-layer Camera Depth-of-Field. Include 90° Floor-to-Wall 3D camera pitch-ups, continuous 3D pull-backs out of chalkboards/CRTs past volumetric pendant lamps, fixed-3D-world scattered serif fly-backs, and 3-row separated team crane pull-backs. Always match `DffBJweOo9e` typography (`PragmaticaBlackObl`, `NeueHaasGrotDisp-95Black` ribbon-stretch pills, `FRAHV.TTF` flat textured pops, `COOPBL.TTF` retro card, `timesi.ttf` 3D space serif, blinking-cursor typing pill) and replace any reference-specific landmarks (like the Moon) with original topic-native 3D centerpieces!
-   - **Crafted Typography & Impact Optics:** Rotate Galway slit-mask vertical polarity type, downward-only `+Y` halftone cast plumes, dual-layer ghost-to-black wipes, `MULTIPLY` document highlighters, and large-wavelength structural impact turbulence (`Size 145–175`, `Amount 18–24`).
-3. Validate pure ASCII + `new Function(src)` in Node, then compile headlessly via `AfterFX.com -noui -m -s "$.evalFile('<posix_path>');"`.
-- **Done when:** Build log prints `linear_keys=0` and `DONE totalErrors=0`, and `.aep` is saved cleanly.
+### Phase 3 — Author `src/shots.py` with 1-by-1 Staggered Layers & `DffBJweOo9e` Typography
+Read [Diorama 3D Engine Bible](./references/diorama-3d-engine.md) and [`examples/r6_shots_blueprint.py`](./examples/r6_shots_blueprint.py), then author `./src/shots.py` enforcing the **Six Approved Craft Laws**:
+1. **1-by-1 Layered 3D Entry (`layer3d` + `stage_enter`):** Enter `Far BG (Z=-3.2)` → `Midground (Z=-1.0)` → `Hero (Z=+0.3, dof=0)` → `Foreground Occlusion (Z=+2.1, creamy bokeh)` staggered `4–6f` apart with quartic smooth deceleration (`dec4`) and real per-layer Camera DOF.
+2. **Dual-Scene Overlapping 3D Transitions (`overlaps`):** NEVER use hard cuts with harsh radial zoom blur (`smear > 0.06`). Overlap outgoing & incoming scenes by `12–20` frames so incoming layers blend cleanly 1-by-1 directly over the receding scene.
+3. **Signature 3D Camera Moves:** Rotate **4-Layer Staggered Diorama Pull-Backs**, **90° Floor-to-Wall 3D Camera Pitch-Up** (`kind=25` engraved floor → upright `kind=28` card), **Continuous War-Room Pull-Back past volumetric pendant lamp (`kind=29`) + 3D Curled Newspaper (`deform.w=4`)**, **Fixed-3D-World Scattered Serif Camera Fly-Back & Un-Roll**, **3-Row Separated Team Crane Pull-Back**, and **Physical Dark Curtain Slide-Up → `O`-Dot Portal → 3-Layer Vintage CRT Pull-Back**.
+4. **Reference-Exact `DffBJweOo9e` Fonts & Text Animations (Zero Skinny `Impact` Extrusions!):**
+   - `slam_lockup` (`PragmaticaBlackObl.otf`): unified wide-oblique 3D slam + tracked subtitle below.
+   - `ribbon_pill` (`NeueHaasGrotDisp-95Black`): glossy red pill stretching horizontally open + white light-blur sweep L→R.
+   - `flat_pop_word` (`FRAHV.TTF`): flat paper-grit surface-textured ink popping word-by-word (`kind=24`).
+   - `retro_card_pop` (`COOPBL.TTF`): glowing textured orange card with thin white rim (`kind=27`) expanding from tiny rect + word-by-word pop.
+   - Fixed-3D-World `timesi.ttf`: glowing italic words pinned in 3D space while ONLY the camera flies backward & un-rolls.
+   - `typing_pill` (`arialbd.ttf`): neon-green search pill typing char-by-char with real blinking `|` cursor.
+5. **Silky Native `30 fps` + `2x–4x` Sub-Frame Motion Blur:** Never chop 3D camera flights down to 15 fps.
+6. **Zero Cloned Reference Landmarks:** Replace any Moon/reference-specific props with topic-native 3D architecture (`kind=25`, `kind=26`, `kind=30`, or custom plates).
 
-### Phase 4 — Pre-Render 2-Frame Visual QA Loop
-1. Render key hero, transition, typography, map, and impact frames via `ae_render_stills` (**maximum 2 frames per sequential call**, never parallel).
-2. Inspect every rendered PNG via `read_file`.
-3. Patch any framing, blur intensity, turbulence wavelength, cutout edge, or timing mismatch in JSX, recompile (`~25s`), and re-verify changed frames before committing to a full render.
-- **Done when:** All inspected stills pass with zero clipping, zero text overlap, natural optics, and accurate timing.
+### Phase 4 — 3-Second GPU Visual QA Preview Loop
+1. Run `python scripts/diorama3d/render_pipeline.py qa <20-28 strategic frames>` (covering every scene, mid-overlap 1-by-1 entries, 90° pitch-up, pill stretches, card placement, and CRT typing).
+2. Stitch previews into 2 contact sheets and inspect **every frame** via `read_file`. Fix any text/head overlap, inpaint seam, or timing snag immediately and re-verify changed frames before full render.
+- **Done when:** All preview stills pass with zero clipping, zero text overlap, clean layer separation, and crisp optics.
 
-### Phase 5 — Full MFR Render, GPU NVENC (`< 20 MB`) & Cleanup
-1. Render `Main` headlessly via `aerender.exe -project <aep> -comp Main -s 0 -e <N-1> -RStemplate "Best Settings" -OMtemplate "High Quality" -mfr ON 100 -sound OFF -close DO_NOT_SAVE_CHANGES -v ERRORS_AND_PROGRESS -output G:\ae_turbo_tmp\<name>_raw.mov` (never pass `-mem_usage` with `-mfr ON`).
-2. Encode directly to `< 20 MB` MP4 with GPU `h264_nvenc` + broadcast peak limiter (`alimiter=limit=0.80:level=disabled:attack=0.1:release=50` so `max_volume <= -1.0 dB`).
-3. Immediately delete the intermediate ProRes `.mov` once NVENC succeeds.
-- **Done when:** Final MP4 is `< 20 MB`, exact `1080x1920 @ 30/1 CFR`, exact frame count, `max_volume <= -1.0 dB`, and temp `.mov` is deleted.
+### Phase 5 — Full GPU Render (~40s), NVENC Release (`< 20 MB`) & Editable AE 2024 Packaging
+1. Render full `1080x1920 @ 30fps` GPU master (`2x–4x` sub-frame motion blur):
+   `python scripts/diorama3d/render_pipeline.py render 0 <N> Film`
+2. Mux + GPU NVENC VBR encode (`< 20 MB`, broadcast limiter `alimiter=limit=0.80`):
+   `python scripts/diorama3d/render_pipeline.py release --film assets/Film.mp4 --audio assets/master_audio.wav --out Master_3D.mp4`
+3. Package editable AE 2024 project headlessly (`scripts/diorama3d/ae_packager_template.jsx` via `AfterFX.com -noui -m -s`), verifying `DONE totalErrors=0`.
+- **Done when:** Final MP4 is `< 20 MB`, exact `1080x1920 @ 30/1 CFR`, `max_volume <= -1.0 dB`, and `.aep` compiles with `0` errors.
 
 ### Phase 6 — Decoded Video Audit & Delivery
-1. Run `python scripts/audit_vertical_reel.py` on the final MP4 to generate decoded contact sheets, 8-frame transition/motion strips, `ffprobe`, `volumedetect`, and per-frame luma/frozen-run JSON audit.
-2. Visually inspect **every generated contact sheet and motion strip** via `read_file`.
-3. Deliver clickable `file:///` links to the master MP4, editable `.aep`, build script, voiceover MP3, audit JSON, and QA sheets.
+1. Run `python scripts/diorama3d/render_pipeline.py check --mp4 Master_3D.mp4 --out-dir qa` (plus 8-frame layered transition strips for key transitions).
+2. Visually inspect **every decoded contact sheet and motion strip** via `read_file`.
+3. Deliver clickable `file:///` links to the master MP4, editable `.aep`, `shots.py`, audit JSON, and decoded QA sheets/strips.
 
 ---
 
 ## 10-Point Release Gate
 
-Every release must verify all 10 criteria from decoded files (never assume from JSX):
-1. `totalErrors=0` and `linear_keys=0` logged in build log.
+Every release must verify all 10 criteria from decoded files (never assume from code):
+1. `totalErrors=0` in AE packaging log (and `linear_keys=0` for Mode B pure-AE builds).
 2. Exact `1080x1920 @ 30/1 CFR`, exact frame count, `< 20 MB` file size.
-3. Audio `mean_volume` between `-17` and `-14 dB`, `max_volume <= -1.0 dB`, `clipped_0db = 0`, and voiceover verified clean via `read_file` (zero prompt leak or tail click).
-4. Zero dizzy paper jitter (`random()` absent on paper layers) and zero per-frame flickering grain (`ADBE Noise2` absent on archival paper).
-5. Genre-matched editorial cadence (`15/18/10–12fps` or `30fps` UI) with zero unintended frozen runs (`frozen_runs = []`) and **>= 3 distinct transition mechanics** across the reel.
-6. Sharp center + creamy radial peripheral lens blur vignette verified visually across documentary scenes.
-7. Zero edge bleed on directional blur / wave-warp transitions (`ADBE Tile` stacked above every `ADBE Motion Blur` / `ADBE Turbulent Displace` / `ADBE Wave Warp`).
-8. Zero cut-off titles, PiP cards, or overlapping words; marker tips locked onto ink paths; `MULTIPLY` highlighters keep ink legible; seamless zero-jump portal coordinates.
-9. Impact turbulence uses large cinematic wavelength (`Size >= 140`, `Amount <= 26`) with clean decay; CRT red/green strobes ramp smoothly through 2-frame amber.
-10. Intermediate ProRes `.mov` deleted and all decoded QA sheets visually inspected via `read_file`.
+3. Audio `mean_volume` between `-17` and `-14 dB`, `max_volume <= -1.0 dB`, `clipped_0db = 0`, and voiceover audibly verified clean.
+4. Every photographic scene is separated into `>= 3` RGBA Z-depth layers entering **1-by-1** with real DOF (zero flat 1-layer zooms).
+5. Zero harsh radial zoom-blur hard cuts (`overlaps` dual-scene blends used across transitions) and `frozen_runs_ge12f = []`.
+6. Reference-exact `DffBJweOo9e` typography & animations verified visually (no skinny `Impact` extrusions, crisp ribbon pill sweeps, flat textured pops, fixed-3D space serif, blinking-cursor typing pill).
+7. Zero cloned reference landmarks (zero Moon copycat scenes on non-space topics).
+8. Zero cut-off titles, zero head/card overlaps, zero Telea triangle inpaint wedges, and tip-locked marker alignment.
+9. Native `30 fps` silky motion with `2x–4x` sub-frame motion blur (Mode A) or verified `15/10 fps` editorial cadence without jitter/flicker (Mode B).
+10. All decoded QA contact sheets & motion strips visually inspected via `read_file` before delivery.
