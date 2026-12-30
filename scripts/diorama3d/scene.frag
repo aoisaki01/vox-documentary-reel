@@ -27,7 +27,7 @@ float smoothnoise(vec2 v){
 }
 
 void main(){
- vec4 c = (rack > .05 && (kind == 10 || kind == 11 || kind == 23 || kind == 24))
+ vec4 c = (rack > .05 && (kind == 10 || kind == 11 || kind == 23 || kind == 24 || kind == 31))
   ? textureLod(tex, uv, rack) * color
   : texture(tex, uv) * color;
 
@@ -290,6 +290,68 @@ void main(){
   base += vec3(.08, .09, .12) * pillars * .35;
   c.rgb = base * upperFade + vec3(.018, .020, .030) * (1. - upperFade);
   c.rgb += .025 * g;
+ }
+
+ // kind 31: LIVE SECURITY CCTV NIGHT-VISION MONITOR FEED + SCANLINES + SIGNAL-LOST STATIC!
+ // strength = 0 -> live green phosphor CCTV; strength = 1 -> snowy TV static NO SIGNAL!
+ if(kind == 31){
+  float y = lum(c.rgb);
+  vec3 nightv = vec3(y * .32, y * 1.18 + .04, y * .55);
+  float scan = .86 + .14 * sin(uv.y * 240. + time * .4);
+  float snow = hash(floor(uv * vec2(160., 220.)) + floor(time) * 3.17);
+  float band = smoothstep(.78, .98, sin(uv.y * 22. + time * 1.8));
+  vec3 staticCol = vec3(.14 + .62 * snow) * (.75 + .45 * band);
+  c.rgb = mix(nightv * scan, staticCol, sat(strength));
+  float vig = 1. - .52 * pow(length(p * 1.45), 2.2);
+  c.rgb *= vig;
+  float rim = smoothstep(.475, .492, max(abs(p.x), abs(p.y)));
+  c.rgb = mix(c.rgb, vec3(.22, .36, .28), rim * (1. - strength * .7));
+ }
+
+ // kind 32: TACTICAL ROTATING RADAR SWEEP RING (for 3D Esri Satellite Maps & Tracking!)
+ if(kind == 32){
+  float r = length(p * 2.);
+  float ang = atan(p.y, p.x);
+  float sweepA = fract((ang / 6.283185) + time * .022);
+  float wedge = pow(sweepA, 5.5) * (1. - smoothstep(.94, 1.0, r));
+  float rings = smoothstep(.03, .0, abs(r - .95)) + smoothstep(.02, .0, abs(r - .62)) + smoothstep(.02, .0, abs(r - .30));
+  float crossL = (smoothstep(.012, .0, abs(p.x)) + smoothstep(.012, .0, abs(p.y))) * (1. - smoothstep(.95, 1.0, r)) * .35;
+  c.rgb = color.rgb * (1.25 + .6 * rings);
+  c.a = sat(wedge * .65 + rings * .85 + crossL) * color.a * (1. - smoothstep(.98, 1.02, r));
+ }
+
+ // kind 33: GLOWING 3D COMET BORDER TRAIL around Forensic Evidence Sheets!
+ // focus = phase around perimeter [0..1]
+ if(kind == 33){
+  vec2 ap = abs(p);
+  float edgeD = abs(max(ap.x, ap.y) - .482);
+  float border = 1. - smoothstep(.004, .016, edgeD);
+  float perim = 0.;
+  if(ap.y >= ap.x) perim = (p.y < 0.) ? (uv.x * .25) : (.50 + (1. - uv.x) * .25);
+  else             perim = (p.x > 0.) ? (.25 + uv.y * .25) : (.75 + (1. - uv.y) * .25);
+  float distC = fract(focus - perim);
+  float comet = pow(1. - distC, 4.2);
+  c.rgb = color.rgb * (1.1 + 1.4 * comet);
+  c.a = border * (.18 + .95 * comet) * color.a;
+ }
+
+ // kind 34: SLEEK FROSTED TRANSLUCENT GLASS PILL (Minimalist Editorial Outro / CTA!)
+ if(kind == 34){
+  float d = box(p * vec2(2.4, 1.), vec2(1.17, .47), .44);
+  c.a = (1. - smoothstep(-.005, .005, d)) * color.a;
+  float rim = smoothstep(-.038, -.004, d) * (1. - smoothstep(-.002, .005, d));
+  float sheen = .20 * exp(-5.5 * abs(p.x + p.y * 1.15 - focus));
+  float frost = .92 + .12 * smoothnoise(uv * vec2(95., 40.)) + .04 * g;
+  c.rgb = color.rgb * frost * (.76 + .26 * (1. - uv.y)) + vec3(.96, .98, 1.) * (rim * .88 + sheen);
+ }
+
+ // kind 35: MULTIPLY-STYLE YELLOW HIGHLIGHTER STROKE (tactile soft dry edges!)
+ if(kind == 35){
+  if(uv.x > strength) discard;
+  float rough = 1. - .15 * smoothnoise(uv * vec2(45., 18.));
+  float edgeY = smoothstep(0., .12, uv.y) * smoothstep(1., .88, uv.y);
+  c.rgb = color.rgb * rough;
+  c.a = color.a * edgeY;
  }
 
  if(c.a < .004) discard;

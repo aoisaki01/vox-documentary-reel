@@ -1,8 +1,26 @@
-# Approved R6 Multi-Layer 3D Diorama Engine (`scripts/diorama3d/`)
+# Approved Multi-Layer 3D Diorama Engine (`scripts/diorama3d/`)
 
-> **USER-APPROVED DEFAULT VISUAL STANDARD (v3.1):** Use this GPU ModernGL Multi-Layer 3D Diorama + After Effects 2024 Packager pipeline as the **default production standard** for all new `9:16` documentary reels unless the user explicitly asks for 2D/15fps paper-cut archival collage (`Mode B`).
+> **USER-APPROVED DEFAULT VISUAL STANDARD (v3.2 — Anti-Template Creative Diversity Law):** Use this GPU ModernGL Multi-Layer 3D Diorama + After Effects 2024 Packager pipeline as the **default craft standard** for all new `9:16` documentary reels unless the user explicitly asks for 2D/15fps paper-cut archival collage (`Mode B`). **Craft quality is the constant; scene design, visual metaphors, openings, and endings MUST be 100% unique per story!**
 
-Distilled directly from forensic dissection of `DffBJweOo9e` and validated in the user-approved master [`examples/r6_diorama_example.mp4`](../examples/r6_diorama_example.mp4) (`18.44 MB`, `1080x1920 @ 30fps CFR`, `40.7s` GPU render, `0` frozen runs, `mean -16.3 dB / max -1.6 dB`, `0` AE errors).
+Distilled from forensic dissection of **7 EarnEdits / Vox vertical reels** (`DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`) and validated across multiple distinct productions (`examples/r6_diorama_example.mp4`, `Lapas_Cebongan_V2_Master.mp4`).
+
+---
+
+## 0. Mandatory Anti-Template Creative Originality Law (CRITICAL!)
+
+**NEVER treat `examples/r6_shots_blueprint.py` as a fill-in-the-blank template!** Reusing the same opening, scene sequence, props, or outro across different topics destroys Vox editorial authenticity.
+
+- **WHAT TO KEEP CONSTANT (Craft Standard):**
+  - Every photographic scene split into **3–5 separated RGBA Z-depth planes** entering **1-by-1** (`layer3d` + `stage_enter`) with real per-layer Camera DOF.
+  - Smooth **12–20f overlapping dual-scene 3D blends** (`overlaps`) — zero harsh radial zoom-blur cuts.
+  - Silky native **`30 fps` CFR** + `2x–4x` sub-frame GPU motion blur.
+  - Crisp editorial typography & calibrated visual hierarchy (zero skinny `Impact` extrusions, zero overlapping labels).
+- **WHAT MUST BE 100% ORIGINAL EVERY VIDEO (Banned Template Recycling):**
+  1. **Unique Cold Open every time:** Never reuse spinning vault rings or the same hook gimmick twice. Invent a story-native Cold Open (e.g., 2×2 security CCTV monitor wall glitching to `SIGNAL LOST`, cloud-parting catastrophe, breaking 3-column press wall, vintage cutting-mat year fan, radar bunker alert, etc.).
+  2. **Rotate >= 5 Distinct Visual Worlds & Surface Polarities per reel:** Pull fresh combinations from the [28-Archetype Cookbook](./scene-variation-cookbook.md) — never stay on dark photographic plates all reel! Alternate dark 4-layer dioramas ↔ bright tactile archival paper ↔ emerald baize felt ↔ Esri satellite tactical radar ↔ royal-blue CAD blueprints ↔ vivid yellow/charcoal 1-frame polarity punches ↔ bold 3-column color press walls ↔ Vox data-journalism charts.
+  3. **Bespoke Topic-Native Infographics & Schematics:** Every reel must include at least **1–2 bespoke editorial visuals** designed specifically for that story's facts (e.g., live ticking digital stopwatch, rewinding horizontal date ruler + taped Polaroid, custom CAD architectural floorplan, animated horizontal Vox verdict/economic bar chart, 4-sheet forensic comet board).
+  4. **Unique Closing Bookend & Outro CTA:** Never copy-paste the beige vintage CRT PC + green typing pill onto every reel! Invent a story-resonant closing image (e.g., sweeping 3D iron-bar shadows over monochrome landmark + frosted translucent glass pill `kind=34`, woven denim typography, orbital satellite pull-out, or editorial magazine cover).
+  5. **Zero Recycled Props/People Between Topics:** Never drop cutouts, desks, rooms, or landmarks from a previous project (or from reference reels like `DffBJweOo9e`'s Moon) into an unrelated story.
 
 ---
 
@@ -31,6 +49,7 @@ python "$skill/scripts/split_diorama_layers.py" team --in investigate.png --out-
 **Critical Layer-Separation Rules (Pitfalls Already Solved!):**
 - **Never use flat depth thresholds on standing people:** `Depth-Anything-V2` slopes vertically (heads have lower uint8 depth than shoes). Always normalize depth per horizontal scanline (`split_diorama_layers.py team`) so heads, arms, and shoes stay intact on their exact Z-row.
 - **Avoid bright Telea triangular wedges in BG pockets:** Always use Navier-Stokes inpainting (`INPAINT_NS`) + heavy `45–65px` Gaussian pocket smoothing + `0.62–0.72` pocket darkening (`smooth_bg_fill`), or clean studio gradient synthesis behind isolated monitors/CRTs.
+- **Zero Frame-0 Black & Zero Hard-Cut Shutter Ghosting:** Always pre-roll the very first scene's initial layer entry (`st = -6, -2, ...`) so frame `0` opens directly on rich visuals (`dark_frames = []`). Inside any 1-frame hard polarity cut (`if fi < 943: ... elif fi < 965: ...`), branch on **`fi = int(round(f))`** (integer frame) instead of float `f` so 4x sub-frame motion-blur subsamples (`f ± 0.21`) NEVER double-expose two opposing text cards across a hard cut!
 - **Visually inspect EVERY extracted layer** on a checkerboard QA contact sheet via `read_file` before rendering!
 
 ### Step B — Place Layers on Standard Z-Depth Planes (`layer3d` + `stage_enter`)
@@ -43,14 +62,19 @@ At default camera `eye=(0, 0, 9), lens=1.875`, `layer3d(tex, z_plane, ...)` auto
 | **Layer 3: Hero Subject (Printer / Tower / Lead Person / Lamp)** | `+0.25` to `+0.85` | `+9f` to `+12f` | **`0.0` (tack sharp!)** | `z_from=+0.8..-1.3, y_from=-1.5` (or `+1.8` for ceiling lamp) |
 | **Layer 4: Extreme Foreground Occlusion (Desk / Rooftop / Gambler / Keyboard)** | `+1.45` to `+2.25` | `+14f` to `+18f` | **`1.5 – 2.0` (creamy bokeh!)** | `z_from=+1.4, y_from=-1.6` |
 
-### Step C — Author `src/shots.py` with Dual-Scene `overlaps` & 6 Signature 3D Moves
-Every project defines `sections` and `overlaps` in `./src/shots.py` (see full working blueprint in [`examples/r6_shots_blueprint.py`](../examples/r6_shots_blueprint.py)):
-1. **4-Layer Staggered Diorama Entry:** `BG → Mid → Hero → FG` entering 1-by-1 over a `14–18f` overlap window (`S02`, `S03`, `S07`, `S09`).
-2. **90° Floor-to-Wall 3D Camera Pitch-Up (`S05`):** Camera looks straight down (`pitch=76°`) onto an engraved 3D floor (`kind=25`, `R(90,0,0)`) with flat printed text (`R(-90,0,0)`), then smoothly pitches up (`76° → 6°`), folding the floor into a 3D horizon and revealing upright 3D cards (`kind=28` + `sheet`) in starry space above!
-3. **Continuous 3D War-Room Pull-Back (`S09` / `S13`):** Camera starts tight on the chalkboard wall (`eye_z=6.8`) and pulls smoothly back (`eye_z=9.2`) past isolated leaning analysts, a pure chroma-keyed hanging pendant lamp + volumetric light cone (`kind=29`), and foreground documents — then racks focus (`dof=2.6`, `bw=0.92`) while a 3D curled newspaper (`deform.w=4`, `kind=15`) flies across!
-4. **Fixed-3D-World Scattered Serif Camera Fly-Back (`S11`):** Place 3–4 editorial serif italic words (`timesi.ttf`) at **FIXED staggered 3D `(X, Y, Z)` world coordinates** (`Z=+1.95, +0.55, -0.85`). Start the 3D camera tight & rolled (`eye_z=4.8, roll=-32°`) on Word 1, then fly backward & un-roll (`eye_z=10.6, roll=-4.5°`) so ONLY the camera moves — zero jittery echo smears!
-5. **3-Row Separated Hero Team Crane Pull-Back (`S12`):** Stack Lead (`Z=+0.65`), Mid Pair (`Z=-0.25`), and Back Pair (`Z=-1.15`) entering 1-by-1 in front of a topic-native 3D centerpiece (`kind=30` vault cyber-matrix — NO cloned Moon!) while a retro card (`retro_card_pop`) expands cleanly above their heads!
-6. **Physical Curtain Slide-Up → `O`-Dot Portal → 3-Layer Vintage CRT Pull-Back (`S13 → S14`):** Heavy dark textured curtain slides physically UP directly over the live outgoing scene (`overlaps`), flat chunky words pop on, circular blue iris blooms (`iris`), and camera pulls back out of the blue CRT glass (`eye_z: 3.4 → 9.25`) while the separated keyboard rises in foreground parallax (`Z=+1.45`) and the green search pill types char-by-char with a blinking `|` cursor!
+### Step C — Author an Original `src/shots.py` with Dual-Scene `overlaps` & Story-Bespoke 3D Worlds
+Every project defines `sections` and `overlaps` in `./src/shots.py` (reference [`examples/r6_shots_blueprint.py`](../examples/r6_shots_blueprint.py) and [`examples/cebongan_v2_shots_blueprint.py`](../examples/cebongan_v2_shots_blueprint.py) ONLY as API syntax examples showing two completely different visual worlds — NEVER clone either scene sequence!). Mix and invent fresh combinations across our **12+ 3D Diorama Techniques**:
+- **4-Layer Staggered Photographic Dioramas:** `Far BG → Mid → Hero → FG Occlusion` entering 1-by-1 over a `14–18f` overlap window with real camera parallax & selective-color desaturation ramps.
+- **Multi-Monitor 3D CCTV Quad Wall (`kind=31`):** 4 staggered 3D security monitors in green phosphor night-vision glitching sequentially to snowy `SIGNAL LOST` while camera dives into the live feed.
+- **Archival Bright-Paper Rewinding Timeline + Taped Polaroid:** Hard vertical slide-up polarity flip to warm drafting paper + horizontal S-curve date-axis rewind + 3D dropping Polaroid linked by crimson pushpin & string.
+- **Emerald Baize Felt Evidence Table + 4-Dossier 3D Fan + Multiply Highlight (`kind=35`):** Asymmetric horizontal slide onto emerald felt, 4 manila dossiers fanning across Z-planes, parting cleanly for an official document swept by dry-edge yellow highlighter.
+- **3D Tilted Esri Satellite Terrain + Tactical Radar Sweep (`kind=32`) + 45° Aerial PiPs:** Full-bleed real Esri mosaic + rotating green→crimson radar rings + glowing 3D geodesic route (`kind=22`) + angled white/red-bordered aerial inset zooms.
+- **Royal-Blue 3D Architectural CAD Blueprint (`#092398`):** 3D drifting blueprint grid + floating white-line CAD schematic hovering above the grid with pulsing crimson alert beacon.
+- **1-Frame Polarity Slit-Mask Punches:** Vivid yellow paper ↔ charcoal ↔ deep oxblood hard cuts on spoken syllables with halftone offset shadows and sweeping ink underlines.
+- **3-Column Color Press Wall → 4-Sheet Forensic Comet Board (`kind=33`):** 3 vertical color-blocked columns unfolding into 4 dark-slate forensic sheets orbited by glowing perimeter comet trails.
+- **Vox Data-Journalism 3D Bar / Timeline Chart Overlay:** Selective-color desaturation ramp on a 4-layer photographic diorama behind a clean dark-card horizontal bar chart with vertical gridlines and animated proportional bars.
+- **90° Floor-to-Wall 3D Pitch-Up / War-Room Lamp Pull-Back (`kind=29`) / Fixed-3D-World Scattered Serif Fly-Back:** Available when naturally motivated by the story (use sparingly — never repeat the same signature move in back-to-back reels!).
+- **Bespoke Closing Bookends (`kind=34` Frosted Glass Pill / Sweeping Shadows / CRT Pull-Back):** Always match the ending visual world to the story's emotional thesis!
 
 ---
 
@@ -84,7 +108,12 @@ Every project defines `sections` and `overlaps` in `./src/shots.py` (see full wo
 - `kind=27`: Retro textured amber/orange rounded card with crisp thin white rim
 - `kind=28`: Crimson dashed-border retro framing card
 - `kind=29`: Volumetric downward overhead lamp light-beam cone
-- `kind=30`: Architectural bank vault cyber-matrix rotunda backdrop (topic-native climax backdrop — zero cloned Moon!)
+- `kind=30`: Architectural bank vault cyber-matrix rotunda backdrop
+- `kind=31`: Live green-phosphor night-vision CCTV monitor feed + scanlines + morphable snowy static (`strength=0..1` → `SIGNAL LOST`)
+- `kind=32`: Tactical rotating radar sweep ring + concentric range ticks & crosshair (ideal over 3D Esri satellite terrain!)
+- `kind=33`: Glowing 3D orbiting perimeter comet border trail (`focus=0..1`) for forensic evidence boards
+- `kind=34`: Sleek frosted translucent glass pill with organic frost noise, crisp highlight rim, and moving diagonal sheen (minimalist editorial CTA/outro!)
+- `kind=35`: Multiply-style dry-edge yellow highlighter stroke (`strength=0..1` horizontal reveal) over official documents & memos
 
 ---
 

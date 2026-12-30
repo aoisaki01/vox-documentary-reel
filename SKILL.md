@@ -2,17 +2,20 @@
 name: vox-documentary-reel
 description: >-
   Produce studio-grade 9:16 vertical Vox / EarnEdits documentary reels end-to-end.
-  Default approved style (v3.1): GPU Multi-Layer 3D Diorama Engine (Depth-Anything-V2
+  Default approved standard (v3.2): GPU Multi-Layer 3D Diorama Engine (Depth-Anything-V2
   3-5 plane RGBA layer separation, 1-by-1 staggered dual-scene 3D blends, native 30fps
-  with 4x sub-frame motion blur, 90-deg floor-to-wall pitch-up, DffBJweOo9e typography
-  & animations, plus editable After Effects 2024 .aep packaging). Also includes Block
-  Hammer ID expressive voice-over generation (ElevenLabs v3/v2 & Gemini Flash TTS +
-  Whisper sync) and Mode B archival 15fps paper-cut AE collage (<20 MB NVENC master).
+  with 4x sub-frame motion blur, Anti-Template Creative Diversity Law requiring 100%
+  unique openings/endings/visual worlds per story across 28 archetypes & 35 shaders,
+  plus editable After Effects 2024 .aep packaging). Also includes Block Hammer ID
+  expressive voice-over generation (ElevenLabs v3/v2 & Gemini Flash TTS + Whisper sync)
+  and Mode B archival 15fps paper-cut AE collage (<20 MB NVENC master).
 ---
 
-# Vox Documentary Reel (v3.1 — Approved Multi-Layer 3D Diorama Standard + Block Hammer ID Voice Engine)
+# Vox Documentary Reel (v3.2 — Multi-Layer 3D Diorama Standard + Anti-Template Diversity Law)
 
-Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels (`< 20 MB`) end-to-end. Distilled from forensic pixel & audio-stem audits of **7 EarnEdits / Vox vertical reels** (`DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`), our **user-approved R6 GPU Multi-Layer 3D Diorama Engine**, **7 headless AE 2024 collage builds**, and **25+ Block Hammer ID voice-over productions**.
+Build complete, studio-grade `1080x1920 @ 30fps CFR` vertical documentary reels (`< 20 MB`) end-to-end. Distilled from forensic pixel & audio-stem audits of **7 EarnEdits / Vox vertical reels** (`DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`), our **user-approved GPU Multi-Layer 3D Diorama Engine**, **7 headless AE 2024 collage builds**, and **25+ Block Hammer ID voice-over productions**.
+
+> **ANTI-TEMPLATE CREATIVE LAW (MANDATORY):** The Multi-Layer 3D Diorama craft quality (3–5 separated RGBA layers entering 1-by-1, overlapping dual-scene blends, creamy DOF, silky 30fps, clean editorial typography) is our **constant standard** — **NEVER clone the same opening, ending, scene order, or props across different videos!** Every single reel MUST invent a fresh Cold Open, alternate `>= 5` distinct visual worlds & surface polarities from our 28-archetype Cookbook, include topic-native infographics/schematics/data charts, and end with a unique story-resonant bookend.
 
 ## Two Production Modes (Default = Mode A!)
 
@@ -61,20 +64,15 @@ Reusable scripts inside `./scripts/`:
 2. **MANDATORY LAYER SEPARATION:** NEVER keep background and hero objects glued onto 1 flat image! Run `scripts/split_diorama_layers.py` (`scene` for environments into 3–4 Z-planes + halo-free Navier-Stokes BG fill; `team` for multi-person cutouts into 3 staggered head-to-shoe Z-rows!) and inspect **every extracted RGBA layer on a checkerboard QA sheet** via `read_file` before writing `shots.py`.
 - **Done when:** Every scene has 3–5 clean, halo-free RGBA Z-planes verified via `read_file`.
 
-### Phase 3 — Author `src/shots.py` with 1-by-1 Staggered Layers & `DffBJweOo9e` Typography
-Read [Diorama 3D Engine Bible](./references/diorama-3d-engine.md) and [`examples/r6_shots_blueprint.py`](./examples/r6_shots_blueprint.py), then author `./src/shots.py` enforcing the **Six Approved Craft Laws**:
+### Phase 3 — Author an Original `src/shots.py` with 1-by-1 Staggered Layers & Diverse Visual Worlds
+Read [Diorama 3D Engine Bible](./references/diorama-3d-engine.md) and [Scene Variation Cookbook](./references/scene-variation-cookbook.md) (use [`examples/r6_shots_blueprint.py`](./examples/r6_shots_blueprint.py) ONLY as API syntax reference — NEVER copy its scene structure!), then author `./src/shots.py` enforcing the **Six Approved Craft & Originality Laws**:
 1. **1-by-1 Layered 3D Entry (`layer3d` + `stage_enter`):** Enter `Far BG (Z=-3.2)` → `Midground (Z=-1.0)` → `Hero (Z=+0.3, dof=0)` → `Foreground Occlusion (Z=+2.1, creamy bokeh)` staggered `4–6f` apart with quartic smooth deceleration (`dec4`) and real per-layer Camera DOF.
-2. **Dual-Scene Overlapping 3D Transitions (`overlaps`):** NEVER use hard cuts with harsh radial zoom blur (`smear > 0.06`). Overlap outgoing & incoming scenes by `12–20` frames so incoming layers blend cleanly 1-by-1 directly over the receding scene.
-3. **Signature 3D Camera Moves:** Rotate **4-Layer Staggered Diorama Pull-Backs**, **90° Floor-to-Wall 3D Camera Pitch-Up** (`kind=25` engraved floor → upright `kind=28` card), **Continuous War-Room Pull-Back past volumetric pendant lamp (`kind=29`) + 3D Curled Newspaper (`deform.w=4`)**, **Fixed-3D-World Scattered Serif Camera Fly-Back & Un-Roll**, **3-Row Separated Team Crane Pull-Back**, and **Physical Dark Curtain Slide-Up → `O`-Dot Portal → 3-Layer Vintage CRT Pull-Back**.
-4. **Reference-Exact `DffBJweOo9e` Fonts & Text Animations (Zero Skinny `Impact` Extrusions!):**
-   - `slam_lockup` (`PragmaticaBlackObl.otf`): unified wide-oblique 3D slam + tracked subtitle below.
-   - `ribbon_pill` (`NeueHaasGrotDisp-95Black`): glossy red pill stretching horizontally open + white light-blur sweep L→R.
-   - `flat_pop_word` (`FRAHV.TTF`): flat paper-grit surface-textured ink popping word-by-word (`kind=24`).
-   - `retro_card_pop` (`COOPBL.TTF`): glowing textured orange card with thin white rim (`kind=27`) expanding from tiny rect + word-by-word pop.
-   - Fixed-3D-World `timesi.ttf`: glowing italic words pinned in 3D space while ONLY the camera flies backward & un-rolls.
-   - `typing_pill` (`arialbd.ttf`): neon-green search pill typing char-by-char with real blinking `|` cursor.
+2. **Dual-Scene Overlapping 3D Transitions (`overlaps`):** NEVER use hard cuts with harsh radial zoom blur (`smear > 0.06`). Overlap outgoing & incoming scenes by `12–20` frames so incoming layers blend cleanly 1-by-1 directly over the receding scene (or execute intentional 1-frame editorial polarity flips on spoken syllables!).
+3. **100% Original Visual Worlds & Surface Polarities (Zero Template Cloning!):** Design a unique Cold Open, unique Ending, and `>= 5` distinct visual worlds per reel — mixing 4-layer photographic dioramas, multi-cam CCTV quad walls (`kind=31`), bright archival drafting paper + rewinding timelines + Polaroids, emerald baize dossier fans + multiply highlighters (`kind=35`), 3D Esri satellite tactical radar maps (`kind=32`), royal-blue CAD blueprints, 1-frame yellow/charcoal polarity beats, 3-column color press walls, 4-sheet forensic comet boards (`kind=33`), Vox 3D bar/data charts, and frosted translucent glass outro pills (`kind=34`).
+4. **Crisp Editorial Typography & Animations (Zero Skinny `Impact` Extrusions!):**
+   - `slam_lockup` (`PragmaticaBlackObl.otf`), `ribbon_pill` (`NeueHaasGrotDisp-95Black`), `flat_pop_word` (`FRAHV.TTF` + `kind=24` paper-grit ink), `retro_card_pop` (`COOPBL.TTF` + `kind=27`), Fixed-3D-World `timesi.ttf`, frosted glass pills (`kind=34`), or typing pills (`arialbd.ttf`) — pick the exact typographic voice that fits THIS story!
 5. **Silky Native `30 fps` + `2x–4x` Sub-Frame Motion Blur:** Never chop 3D camera flights down to 15 fps.
-6. **Zero Cloned Reference Landmarks:** Replace any Moon/reference-specific props with topic-native 3D architecture (`kind=25`, `kind=26`, `kind=30`, or custom plates).
+6. **Zero Recycled Props or Reference Landmarks:** Never clone the Moon from `DffBJweOo9e`, vault rings/CRT outros from previous reels, or character cutouts from unrelated topics.
 
 ### Phase 4 — 3-Second GPU Visual QA Preview Loop
 1. Run `python scripts/diorama3d/render_pipeline.py qa <20-28 strategic frames>` (covering every scene, mid-overlap 1-by-1 entries, 90° pitch-up, pill stretches, card placement, and CRT typing).
@@ -104,8 +102,8 @@ Every release must verify all 10 criteria from decoded files (never assume from 
 3. Audio `mean_volume` between `-17` and `-14 dB`, `max_volume <= -1.0 dB`, `clipped_0db = 0`, and voiceover audibly verified clean.
 4. Every photographic scene is separated into `>= 3` RGBA Z-depth layers entering **1-by-1** with real DOF (zero flat 1-layer zooms).
 5. Zero harsh radial zoom-blur hard cuts (`overlaps` dual-scene blends used across transitions) and `frozen_runs_ge12f = []`.
-6. Reference-exact `DffBJweOo9e` typography & animations verified visually (no skinny `Impact` extrusions, crisp ribbon pill sweeps, flat textured pops, fixed-3D space serif, blinking-cursor typing pill).
-7. Zero cloned reference landmarks (zero Moon copycat scenes on non-space topics).
+6. Crisp editorial typography & animations verified visually (no skinny `Impact` extrusions, zero overlapping timeline/chart labels, generous margins inside cards/columns).
+7. **Anti-Template Creative Originality Verified:** Unique Cold Open, unique Closing Bookend, `>= 5` distinct visual worlds/surface polarities, bespoke topic-native data/schematics, and ZERO cloned scene sequences or props from prior reels or reference landmarks.
 8. Zero cut-off titles, zero head/card overlaps, zero Telea triangle inpaint wedges, and tip-locked marker alignment.
 9. Native `30 fps` silky motion with `2x–4x` sub-frame motion blur (Mode A) or verified `15/10 fps` editorial cadence without jitter/flicker (Mode B).
 10. All decoded QA contact sheets & motion strips visually inspected via `read_file` before delivery.
