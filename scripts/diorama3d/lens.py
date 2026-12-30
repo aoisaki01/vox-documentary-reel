@@ -99,30 +99,28 @@ def vol_beam(m, w, h, col='ffe2b8', a=0.22):
 # =====================================================================
 # REFERENCE-EXACT DffBJweOo9e TEXT & PILL ANIMATIONS (NO SKINNY IMPACT!)
 # =====================================================================
-def ribbon_pill(m, s, w, h, f, start_f, col=crimson, tc=white, face='pill', dur=16.):
- """DffBJweOo9e exact '1950s' glossy pill: stretches open horizontally from sliver while text sweeps left-to-right with white light blur!"""
- if f < start_f: return
+def ribbon_pill(m, s, w, h, f, start_f, col=crimson, tc=white, face='pill', dur=16., alpha=1.0):
+ """DffBJweOo9e glossy pill: stretches open horizontally from sliver while text sweeps left-to-right with white light blur!"""
+ if f < start_f or alpha <= .003: return
  u = dec4(f, start_f, start_f + dur)
- # Pill unfolds horizontally from 0.14x sliver -> 1.0x with subtle micro-tilt settle
  w_cur = w * (0.14 + 0.86 * u)
  tilt_y = 22. * (1. - u)
  tilt_z = -4.5 * (1. - u)
  mp = m @ T(0., -0.35 * h * (1. - u), 0.) @ R(0., tilt_y, tilt_z)
- glow(mp, w_cur * 2.1, h * 3.6, col, .24 * u)
+ glow(mp, w_cur * 2.1, h * 3.6, col, .24 * u * alpha)
  A['focus'].value = -0.7 + 1.65 * sm(f, start_f + 2, start_f + dur + 8)
- draw(flex, mp @ S(w_cur, h, 1.), col, 12, '', sm(u, 0., .35), (.28, .03, -.03, 1))
+ draw(flex, mp @ S(w_cur, h, 1.), col, 12, '', sm(u, 0., .35) * alpha, (.28, .03, -.03, 1))
  if s and f >= start_f + 2:
   tu = dec(f, start_f + 2, start_f + dur + 2)
-  # Horizontal light-blur sweep revealing letters left-to-right
   A['focus'].value = -0.15 + 1.35 * tu
   A['strength'].value = 0.85 * (1. - sm(tu, .45, 1.))
   A['rack'].value = 2.6 * (1. - tu)
-  text(mp @ T(0., .015, .14), s, w * .78 * (0.85 + 0.15 * tu), h * .64, tc, face, sm(tu, 0., .45), shadow=.32, kind_id=24)
+  text_fit(mp @ T(0., .015, .14), s, h * .64, max_w=w * .84, c=tc, font=face, a=sm(tu, 0., .45) * alpha, shadow=.32, kind_id=24)
   A['rack'].value = 0.; A['strength'].value = 0.
 
-def slam_lockup(m, line1, line2, sub, w1, h1, w2, h2, f, start_f, c1=crimson, c2=white):
- """DffBJweOo9e exact 'DESTROYING / THE MOON' unified wide-oblique 3D slam lockup (NO slow letter flipping!)."""
- if f < start_f: return
+def slam_lockup(m, line1, line2, sub, w1, h1, w2, h2, f, start_f, c1=crimson, c2=white, alpha=1.0):
+ """DffBJweOo9e unified wide-oblique 3D slam lockup (aspect-locked via text_fit, supports alpha!)."""
+ if f < start_f or alpha <= .003: return
  u1 = dec4(f, start_f, start_f + 13)
  u2 = dec4(f, start_f + 3, start_f + 15)
  u_sub = dec(f, start_f + 14, start_f + 26)
@@ -130,55 +128,50 @@ def slam_lockup(m, line1, line2, sub, w1, h1, w2, h2, f, start_f, c1=crimson, c2
  sc2 = 2.15 - 1.15 * u2
  m1 = m @ T(0., h1 * .62 + .18 * (1. - u1), 2.2 * (1. - u1)) @ R(0., 0., -8. * (1. - u1)) @ S(sc1)
  m2 = m @ T(0., -h2 * .52 - .12 * (1. - u2), 1.9 * (1. - u2)) @ R(0., 0., -6. * (1. - u2)) @ S(sc2)
- glow(m1, w1 * 1.85, h1 * 3.1, c1, .28 * u1)
- # Metallic light sweep across wide oblique lockup
+ glow(m1, w1 * 1.85, h1 * 3.1, c1, .28 * u1 * alpha)
  A['focus'].value = -0.3 + 1.6 * sm(f, start_f + 8, start_f + 32)
  A['strength'].value = .45 * peak(f, start_f + 18, 8)
- text(m1, line1, w1, h1, c1, 'oblique', sm(u1, 0., .35), shadow=.65, kind_id=24)
- text(m2, line2, w2, h2, c2, 'oblique', sm(u2, 0., .35), shadow=.72, kind_id=24)
+ text_fit(m1, line1, h1, max_w=max(w1, 4.1), c=c1, font='oblique', a=sm(u1, 0., .35) * alpha, shadow=.65, kind_id=24)
+ text_fit(m2, line2, h2, max_w=max(w2, 4.1), c=c2, font='oblique', a=sm(u2, 0., .35) * alpha, shadow=.72, kind_id=24)
  A['strength'].value = 0.
  if sub and u_sub > .01:
-  text(m @ T(0., -h2 * 1.28, .05), sub, w2 * .64, h2 * .26, 'd8d6dc', 'pill', u_sub * .88, shadow=.45, kind_id=24, track=18)
+  text_fit(m @ T(0., -h2 * 1.28, .05), sub, h2 * .32, max_w=4.0, c='d8d6dc', font='pill', a=u_sub * .88 * alpha, shadow=.45, kind_id=24, track=14)
 
-def flat_pop_word(m, word, w, h, c, f, start_f, face='heavy', shadow=.58):
- """DffBJweOo9e crisp flat surface-textured word pop (used on 3D floor, retro card, curtain & CRT)."""
- if f < start_f: return
+def flat_pop_word(m, word, w, h, c, f, start_f, face='heavy', shadow=.58, alpha=1.0):
+ """Crisp flat surface-textured paper-grit word pop (aspect-locked, supports alpha!)."""
+ if f < start_f or alpha <= .003: return
  u = dec4(f, start_f, start_f + 7)
  sc = 1.22 - 0.22 * u
- a = sm(f, start_f, start_f + 4)
+ a = sm(f, start_f, start_f + 4) * alpha
  A['rack'].value = 1.8 * (1. - u)
- text(m @ T(0., -.06 * h * (1. - u), .08 * (1. - u)) @ S(sc), word, w, h, c, face, a, shadow=shadow, kind_id=24)
+ text_fit(m @ T(0., -.06 * h * (1. - u), .08 * (1. - u)) @ S(sc), word, h, max_w=max(w, 4.1), c=c, font=face, a=a, shadow=shadow, kind_id=24)
  A['rack'].value = 0.
 
-def retro_card_pop(m, lines, w, h, f, start_f, card_col=amber, face='retro'):
- """DffBJweOo9e exact 'INTO A / NUCL*AR / BILLBOARD' orange textured card expanding from tiny rect + crisp word-by-word pop!"""
- if f < start_f: return
+def retro_card_pop(m, lines, w, h, f, start_f, card_col=amber, face='retro', alpha=1.0):
+ """Textured retro amber/orange rounded card expanding from tiny rect + word-by-word pop."""
+ if f < start_f or alpha <= .003: return
  k = spring_pop(f, start_f, start_f + 14, over=0.05)
  sc_x = 0.16 + 0.84 * k
  sc_y = 0.12 + 0.88 * k
  mc = m @ S(sc_x, sc_y, 1.)
- glow(mc, w * 1.9, h * 2.4, 'fe5212', .34 * min(1., k))
- card(mc, w, h, '', card_col, 27, sm(f, start_f, start_f + 5))
- # Crisp flat textured words popping 1-by-1 inside card (NO deep extruded tumbling!)
+ glow(mc, w * 1.9, h * 2.4, 'fe5212', .34 * min(1., k) * alpha)
+ card(mc, w, h, '', card_col, 27, sm(f, start_f, start_f + 5) * alpha)
  for (word, y_off, ww, hh, col, delay_f) in lines:
-  flat_pop_word(m @ T(0., y_off, .08), word, ww, hh, col, f, start_f + delay_f, face=face, shadow=.22)
+  flat_pop_word(m @ T(0., y_off, .08), word, ww, hh, col, f, start_f + delay_f, face=face, shadow=.22, alpha=alpha)
 
-def typing_pill(m, full_text, w, h, f, start_f, type_start_f, col=neon, tc='121614'):
- """DffBJweOo9e exact 'EarnEdits.com|' green search pill expanding horizontally + typing char-by-char with blinking cursor!"""
- if f < start_f: return
+def typing_pill(m, full_text, w, h, f, start_f, type_start_f, col=neon, tc='121614', alpha=1.0):
+ """Search/CTA pill expanding horizontally + typing char-by-char with blinking cursor."""
+ if f < start_f or alpha <= .003: return
  u = dec4(f, start_f, start_f + 13)
  w_cur = w * (0.18 + 0.82 * u)
- glow(m, w_cur * 2.0, h * 3.4, col, .26 * u)
+ glow(m, w_cur * 2.0, h * 3.4, col, .26 * u * alpha)
  A['focus'].value = -0.6 + 1.5 * sm(f, start_f, start_f + 22)
- draw(flex, m @ S(w_cur, h, 1.), col, 12, '', sm(u, 0., .35), (.20, .02, -.02, 1))
+ draw(flex, m @ S(w_cur, h, 1.), col, 12, '', sm(u, 0., .35) * alpha, (.20, .02, -.02, 1))
  if f >= type_start_f:
   n_chars = min(len(full_text), int((f - type_start_f) * 0.42))
   blink = '|' if ((int(f) // 6) % 2 == 0 or n_chars < len(full_text)) else ' '
   shown = full_text[:n_chars] + blink
-  # Scale width proportionally to shown characters so text doesn't stretch!
-  char_w = w * 0.72 / max(1, len(full_text) + 1)
-  tw = max(char_w * 1.1, char_w * len(shown))
-  text(m @ T(0., .01, .14), shown, tw, h * .52, tc, 'url', 1.0, shadow=0, kind_id=0)
+  text_fit(m @ T(0., .01, .14), shown, h * .52, max_w=w * .82, c=tc, font='url', a=alpha, shadow=0, kind_id=0)
 
 
 # =====================================================================
@@ -296,3 +289,99 @@ def curved_paper_draw(tex_name, w, h, f, start_f, end_f, alpha=1.0, kind_id=15,
   draw(flex, m @ S(w, h, 1.), 'fffdfa', kind_id, tex_name, pa, deform_p)
   A['strength'].value = 0.
  return m, pa
+
+
+# =====================================================================
+# v5.0 CROSS-8-REFERENCE MODE A PRIMITIVES (ALL 8 IG REELS REPRESENTED EQUALLY!)
+# =====================================================================
+def map_world_pt(coords, city, map_w, map_h, img_w=3200., img_h=2400., z=0.05):
+ """Convert pixel [x, y] from map_coords.json into exact 3D local plane coordinates
+    inside the map's transform — so pins, routes & radar circles NEVER drift off cities!"""
+ px, py = coords[city]
+ return np.array([(px / img_w - 0.5) * map_w, (0.5 - py / img_h) * map_h, z], dtype=float)
+
+def galway_slit_word(m, st, h, c, f, start_f, face='italic', max_w=4.1, alpha=1.0):
+ """DhfXhSQuWc5 S07 pure vertical bottom-to-top Galway slit-mask pop (zero scale bounce!)."""
+ if f < start_f or alpha <= .003: return
+ u = dec4(f, start_f, start_f + 7)
+ a = sm(f, start_f, start_f + 3) * alpha
+ text_fit(m @ T(0., -0.58 * h * (1. - u), 0.), st, h, max_w=max_w, c=c, font=face, a=a, shadow=.45, kind_id=24)
+
+def ghost_box_wipe(m, st, h, f, start_f, dur=16., max_w=4.1, ghost_col='a6a8ac', ink_col='141416', alpha=1.0):
+ """DhIQx3QRPie S05 blurred light-gray ghost text swept left-to-right by sharp matte box!"""
+ if f < start_f or alpha <= .003: return
+ u = dec4(f, start_f, start_f + dur)
+ A['rack'].value = 2.4
+ w_act, h_act = text_fit(m @ T(0., 0., -.02), st, h, max_w=max_w, c=ghost_col, font='heavy', a=0.55 * alpha, shadow=0, kind_id=0)
+ A['rack'].value = 0.
+ # Sharp ink text + dark highlight swipe reveals cleanly L->R
+ A['strength'].value = u
+ card(m @ T(0., 0., 0.), w_act * 1.12, h_act * 1.38, '', '141416', 35, 0.94 * alpha)
+ A['strength'].value = 0.
+ if u > 0.15:
+  text_fit(m @ T(0., 0., .04), st, h, max_w=max_w, c='f8f8f6', font='heavy', a=sm(u, 0.15, 0.85) * alpha, shadow=0, kind_id=0)
+
+def downward_plume_word(m, st, h, f, start_f, col='f6ff01', face='italic', max_w=4.1, alpha=1.0):
+ """DhDGyiqSMKD S09 neon-yellow italic serif with strictly downward (+Y) halftone cast plume (kind=46)!"""
+ if f < start_f or alpha <= .003: return
+ u = dec4(f, start_f, start_f + 8)
+ text_fit(m @ T(0., -0.35 * h * (1. - u), 0.), st, h, max_w=max_w, c=col, font=face, a=sm(u, 0., .45) * alpha, shadow=0, kind_id=46)
+
+def selective_color_layer(tex_name, z_plane, bw_ramp, alpha=1.0, hero_rad=0.34, boost=0.35,
+                          dx=0., dy=0., dz=0., scale_mul=1.18, dof=0., aspect_w=5.4, aspect_h=9.6):
+ """Dg2JFOSIKPd S04/S05 animated full-color -> selective-color surround desaturation ramp (kind=42)!"""
+ if alpha <= .003: return
+ persp = max(0.15, (9.0 - z_plane) / 9.0) * scale_mul
+ A['focus'].value = float(hero_rad)
+ A['bw'].value = float(bw_ramp)
+ A['strength'].value = float(boost)
+ A['rack'].value = float(max(0., dof))
+ card(T(dx, dy, z_plane + dz), aspect_w * persp, aspect_h * persp, tex_name, 'ffffff', 42, alpha)
+ A['focus'].value = 3.0; A['bw'].value = 0.; A['strength'].value = 0.; A['rack'].value = 0.
+
+def rim_lit_layer3d(tex_name, z_plane, rim_strength=0.85, alpha=1.0, dx=0., dy=0., dz=0.,
+                    rx=0., ry=0., rz=0., scale_mul=1.08, dof=0., bw=0.85, aspect_w=5.4, aspect_h=9.6):
+ """DhDGyiqSMKD S04/S12 3-plane chiaroscuro directional crimson rim-lit cutout (kind=43)!"""
+ if alpha <= .003: return
+ persp = max(0.15, (9.0 - z_plane) / 9.0) * scale_mul
+ A['strength'].value = float(rim_strength)
+ A['bw'].value = float(bw)
+ A['rack'].value = float(max(0., dof))
+ card(T(dx, dy, z_plane + dz) @ R(rx, ry, rz), aspect_w * persp, aspect_h * persp, tex_name, 'ffffff', 43, alpha)
+ A['strength'].value = 0.; A['bw'].value = 0.; A['rack'].value = 0.
+
+def drip_wipe_card(m, w, h, tex_name, f, start_f, end_f, alpha=1.0, tint='ffffff'):
+ """Dg2JFOSIKPd S06->S07 5-8f jagged turbulent vertical drip matte wipe (kind=44)!"""
+ if f < start_f or alpha <= .003: return
+ A['strength'].value = mix(-0.12, 1.25, ease(f, start_f, end_f))
+ card(m, w, h, tex_name, tint, 44, alpha)
+ A['strength'].value = 0.
+
+def wave_warp_card(m, w, h, tex_name, warp_u, alpha=1.0, tint='ffffff'):
+ """Dg2JFOSIKPd S07->S08 sinusoidal vertical wave-warp exposure vanish (kind=45)!"""
+ if alpha <= .003: return
+ A['strength'].value = float(max(0., min(1., warp_u)))
+ card(m, w, h, tex_name, tint, 45, alpha)
+ A['strength'].value = 0.
+
+def rgb_split_burst(f, hit_f, dur=4.0, amp=0.013):
+ """Dg2JFOSIKPd S12 / DhIQx3QRPie 4f magenta/cyan chromatic split burst."""
+ global rgb_split, flash
+ d = abs(f - hit_f)
+ if d < dur:
+  u = 1.0 - d / dur
+  rgb_split = max(rgb_split, amp * u * u)
+  flash = max(flash, 0.28 * u * u)
+
+def blur_wipe_pill(m, label, w, h, f, start_f, col=crimson, tc=white, dur=14., alpha=1.0):
+ """Dgm-Q8youTK S04/S14 glossy beveled pill expanding horizontally w/ glowing trailing white blur-bar!"""
+ if f < start_f or alpha <= .003: return
+ u = dec4(f, start_f, start_f + dur)
+ w_cur = w * (0.12 + 0.88 * u)
+ A['focus'].value = -0.6 + 1.6 * u
+ draw(flex, m @ S(w_cur, h, 1.), col, 12, '', sm(u, 0., .30) * alpha, (.22, .02, -.02, 1))
+ if u > 0.20:
+  tu = sm(u, 0.20, 0.95)
+  text_fit(m @ T(0., .01, .10), label, h * .58, max_w=w * .84, c=tc, font='pill', a=tu * alpha, shadow=.28, kind_id=24)
+  bar_x = (-0.42 + 0.86 * tu) * w
+  glow(m @ T(bar_x, 0., .14), 0.26, h * 0.95, 'ffffff', (1.0 - tu) * 0.72 * alpha)

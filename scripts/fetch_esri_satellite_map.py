@@ -49,6 +49,11 @@ def load_font(bold: bool, size: int) -> ImageFont.FreeTypeFont | ImageFont.Image
 
 def cmd_map(args: argparse.Namespace) -> None:
     lon_min, lat_min, lon_max, lat_max = [float(v.strip()) for v in args.bbox.split(",")]
+    if getattr(args, "pad_frac", 0.0) > 0.0:
+        dlon = (lon_max - lon_min) * args.pad_frac
+        dlat = (lat_max - lat_min) * args.pad_frac
+        lon_min -= dlon; lon_max += dlon
+        lat_min -= dlat; lat_max += dlat
     z = args.zoom
     x_min, y_min = lonlat_to_tile_xy(lon_min, lat_max, z)
     x_max, y_max = lonlat_to_tile_xy(lon_max, lat_min, z)
@@ -111,7 +116,7 @@ def cmd_map(args: argparse.Namespace) -> None:
     for item in cities:
         px, py = geo_to_px(float(item["lon"]), float(item["lat"]))
         coords[item["name"]] = [px, py]
-        if item.get("label", True) and 10 < px < args.width - 80 and 10 < py < args.height - 30:
+        if (not getattr(args, "no_labels", False)) and item.get("label", True) and 10 < px < args.width - 80 and 10 < py < args.height - 30:
             major = bool(item.get("major", False))
             col = (228, 228, 224) if major else (162, 164, 166)
             fnt = f_major if major else f_minor
@@ -164,6 +169,8 @@ def main() -> None:
     p_map.add_argument("--height", type=int, default=2400)
     p_map.add_argument("--cities", help="Path to JSON list of {name, lon, lat, major?, label?}")
     p_map.add_argument("--city", action="append", help="Inline pin Name:lon:lat[:major][:label]")
+    p_map.add_argument("--no-labels", action="store_true", help="Do not burn tiny Esri labels into PNG (render crisp 3D labels via map_world_pt instead!)")
+    p_map.add_argument("--pad-frac", type=float, default=0.0, help="Expand bbox on all sides by fraction (e.g. 0.35 keeps pins centered in y=38..62% -> ZERO tilted top edge cut!)")
     p_map.add_argument("--out-img", required=True)
     p_map.add_argument("--out-coords", help="Output JSON mapping city names -> [px, py]")
     p_map.set_defaults(func=cmd_map)

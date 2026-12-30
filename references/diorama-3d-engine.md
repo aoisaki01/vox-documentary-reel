@@ -1,14 +1,12 @@
-# Approved Multi-Layer 3D Diorama Engine (`scripts/diorama3d/`)
+# GPU Multi-Layer 3D Diorama Engine (`scripts/diorama3d/` — v5.0)
 
-> **USER-APPROVED DEFAULT VISUAL STANDARD (v3.2 — Anti-Template Creative Diversity Law):** Use this GPU ModernGL Multi-Layer 3D Diorama + After Effects 2024 Packager pipeline as the **default craft standard** for all new `9:16` documentary reels unless the user explicitly asks for 2D/15fps paper-cut archival collage (`Mode B`). **Craft quality is the constant; scene design, visual metaphors, openings, and endings MUST be 100% unique per story!**
-
-Distilled from forensic dissection of **7 EarnEdits / Vox vertical reels** (`DffBJweOo9e`, `DhfXhSQuWc5`, `DhIQx3QRPie`, `DhDGyiqSMKD`, `Dg2JFOSIKPd`, `DgujeppoY3a`, `Dgm-Q8youTK`) and validated across multiple distinct productions (`examples/r6_diorama_example.mp4`, `Lapas_Cebongan_V2_Master.mp4`).
+> **v5.0 UNIFIED MODE A ENGINE:** Drives **ALL 8 Instagram reference styles equally** via `47` shaders (`kind=0..46`), 4 selectable optical profiles (`opt_profile = 0..3` built directly into `post.frag`), aspect-locked `text_fit()`, and cross-8-ref `lens.py` primitives. Always read [`05-production-parameters-spec.md`](./05-production-parameters-spec.md) and [`04-lighting-camera-and-3d-bible.md`](./04-lighting-camera-and-3d-bible.md) first!
 
 ---
 
 ## 0. Mandatory Anti-Template Creative Originality Law (CRITICAL!)
 
-**NEVER treat `examples/r6_shots_blueprint.py` as a fill-in-the-blank template!** Reusing the same opening, scene sequence, props, or outro across different topics destroys Vox editorial authenticity.
+**NEVER treat any archived full reel under `examples/archive/` as a fill-in-the-blank template!** Reusing the same opening, scene sequence, props, or outro across different topics destroys Vox editorial authenticity.
 
 - **WHAT TO KEEP CONSTANT (Craft Standard):**
   - Every photographic scene split into **3–5 separated RGBA Z-depth planes** entering **1-by-1** (`layer3d` + `stage_enter`) with real per-layer Camera DOF.
@@ -63,7 +61,7 @@ At default camera `eye=(0, 0, 9), lens=1.875`, `layer3d(tex, z_plane, ...)` auto
 | **Layer 4: Extreme Foreground Occlusion (Desk / Rooftop / Gambler / Keyboard)** | `+1.45` to `+2.25` | `+14f` to `+18f` | **`1.5 – 2.0` (creamy bokeh!)** | `z_from=+1.4, y_from=-1.6` |
 
 ### Step C — Author an Original `src/shots.py` with Dual-Scene `overlaps` & Story-Bespoke 3D Worlds
-Every project defines `sections` and `overlaps` in `./src/shots.py` (reference [`examples/r6_shots_blueprint.py`](../examples/r6_shots_blueprint.py) and [`examples/cebongan_v2_shots_blueprint.py`](../examples/cebongan_v2_shots_blueprint.py) ONLY as API syntax examples showing two completely different visual worlds — NEVER clone either scene sequence!). Mix and invent fresh combinations across our **12+ 3D Diorama Techniques**:
+Every project defines `sections` and `overlaps` in `./src/shots.py` — consult [`examples/api_cookbook_snippets.py`](../examples/api_cookbook_snippets.py) for isolated 15–25 line Mode A syntax snippets covering all 8 Instagram references (NEVER clone any archived full-reel scene sequence!). Mix and invent fresh combinations across our **12+ 3D Diorama Techniques**:
 - **4-Layer Staggered Photographic Dioramas:** `Far BG → Mid → Hero → FG Occlusion` entering 1-by-1 over a `14–18f` overlap window with real camera parallax & selective-color desaturation ramps.
 - **Multi-Monitor 3D CCTV Quad Wall (`kind=31`):** 4 staggered 3D security monitors in green phosphor night-vision glitching sequentially to snowy `SIGNAL LOST` while camera dives into the live feed.
 - **Archival Bright-Paper Rewinding Timeline + Taped Polaroid:** Hard vertical slide-up polarity flip to warm drafting paper + horizontal S-curve date-axis rewind + 3D dropping Polaroid linked by crimson pushpin & string.
@@ -118,23 +116,17 @@ Every project defines `sections` and `overlaps` in `./src/shots.py` (reference [
 - `kind=37`: Live animated 16fps stepped editorial audio waveform (`strength=0..1` horizontal reveal above overhead tape props!)
 - `kind=38`: Jagged torn-paper upward dissolve (`photo` = torn-paper heightmap, `strength=0..1.1` reveals live scene underneath with deckled fiber edge; draw on `flex` mesh with `deform.w=4` to preserve living curved paper physics right through the tear!)
 - `kind=39`: Translucent crimson search zone circle with animated dashed white perimeter
-- `kind=40`: **Soft procedural UV edge-feathered 3D map / wide panoramic BG plane** (`strength` = feather margin, default `0.085`, supports `rack` DOF + `bw` desat — guarantees ZERO hard horizontal or diagonal layer cutoffs!)
-- `kind=41`: **Curved circular bottom-to-top arc wipe mask** (`strength = -0.05..1.30`, luminous subtle paper rim — recreates `Dg2JFOSIKPd` & `Dgm-Q8youTK` organic curved sweeps over live 3D overlaps!)
+- `kind=40`: Soft procedural UV edge-feathered 3D map / wide panoramic BG plane (`feathered_plane()`)
+- `kind=41`: Curved circular bottom-to-top arc wipe mask (`arc_wipe_card()`, `Dg2JFOSIKPd` & `Dgm-Q8youTK`)
+- `kind=42`: Animated selective-color surround desaturation ramp (`selective_color_layer()`, `Dg2JFOSIKPd`)
+- `kind=43`: Chiaroscuro 3-plane directional crimson/amber rim-lit cutout (`rim_lit_layer3d()`, `DhDGyiqSMKD`)
+- `kind=44`: Jagged turbulent vertical drip matte wipe (`drip_wipe_card()`, `Dg2JFOSIKPd`)
+- `kind=45`: Sinusoidal wave-warp exposure vanish (`wave_warp_card()`, `Dg2JFOSIKPd`)
+- `kind=46`: Strictly downward `+Y` halftone cast plume (`downward_plume_word()`, `DhDGyiqSMKD`)
 
-## 4B. Unified Hybrid Default (v3.5): Silky 30fps Panoramic Real-Face 3D × R6 Curved Paper × 16fps Tactile Halftone
+## 4B. Unified Parametric Optics & Split-Clock Architecture (`v5.0`)
 
-**NEVER sacrifice silky 3D transitions/curved paper for 16fps choppiness, and NEVER sacrifice real archival faces or halftone texture!** Fuse ALL pillars (validated in [`examples/cebongan_v5_master_blueprint.py`](../examples/cebongan_v5_master_blueprint.py)):
-1. **Copy `scripts/diorama3d/post_dhxx16.frag` → `./src/post.frag`:** Activates global **45° / 135° `2.67 px` perpendicular (`3.77 px` diagonal) halftone dot-screen** over ALL layers & ink, **±1.7 px cyan/red analog print chromatic aberration**, **16 fps stepped film grain (`tm16`)**, and **5 negative-`iris` 1-step strobe flashes** (`-1` solarize red/cobalt, `-2` blood-red monochrome, `-3` dark negative paper invert, `-4` electric cyan `#20FFD0`, `-5` inverted white flash).
-2. **Split Clock Architecture (Zero Stiff Transitions!):**
-   - Drive **ALL 3D cameras, 3D layer entrances, `overlaps` (`14–22f` across 8–9 transitions), curved arc wipes (`kind=41`), OOF roll-tilts, curved torn-paper dissolves (`kind=38`), and R6 `deform.w=4` floating papers** at **silky native `30 fps` + `4x` GPU sub-frame motion blur (`fast_windows`)**.
-   - Reserve **`q16(f)` (`16.00 FPS`)** strictly for tactile 2D editorial print accents: hand-drawn red pen ovals (`kind=36`), crinkled paper puffs (`v3_crumple_0..3`), live audio waveforms (`kind=37`), typewriter characters, and stepped film grain!
-3. **Real-Face Archival Priority & Wide Panoramic 3D Splitting:**
-   - Always search & extract real documentary faces/photos first (cleanly cropped free of corner agency logos); use silhouettes/avatars ONLY when real photos truly do not exist.
-   - Never crop `16:9`/`3:2` multi-person archival photos into skinny `9:16` strips before splitting — run `split_diorama_layers.py` at full landscape aspect and pass `aspect_w = 9.6 * (W/H), aspect_h = 9.6` to `layer3d()` so 3D cameras pan smoothly across every real face with zero exposed edges!
-4. **R6-Exact Floating Curved Paper Physics (`deform.w == 4`):**
-   - Draw floating transfer orders & newspapers on the `55×80` `flex` mesh with `deform = (curl, 0.22*wob, 0.28 + 1.38*wob, 4)` keeping persistent living `curl >= 0.20` (NEVER flat `0.0`!), UV-locked Multiply yellow highlights baked directly into `kind=14/15/38`, and R6 `lenshit()` highlight glints!
-5. **Zero Hard Layer Edge Cuts:**
-   - Pad regional Esri satellite maps generously north/south (`Kartasura` around `y = 42%` of `3200×2400`, >1,000px terrain above!) and render with `kind=40` soft UV edge-feather + `scale_mul >= 1.28` on all 3D BG planes. Stage multi-card dossiers in a crisp opaque `2×2` gallery (zero translucent card bleed!).
+`scripts/diorama3d/post.frag` now works **out-of-the-box with zero manual file copying**! Select your story's unifying optical profile via `opt_profile` (`0.0=clean_3d`, `1.0=halftone_45` default, `2.0=dotmatrix_6px`, `3.0=crt_grille`) and trigger `Dg2JFOSIKPd` 4f chromatic splits via `rgb_split_burst()`. Keep ALL 3D cameras, 3D layers, `overlaps`, curved `deform.w=4` papers (`curved_paper_draw`), and wipes silky at **`30 fps` + `4x` motion blur (`fast_windows`)**, reserving `q16(f)` strictly for tactile 2D print accents!
 
 ---
 
@@ -147,11 +139,10 @@ python "$skill/scripts/diorama3d/render_pipeline.py" qa 22 54 62 95 178 456 488 
 # 2. Full 1080x1920 @ 30fps GPU render with 2x-4x sub-frame motion blur (~40s on RTX 3060!)
 python "$skill/scripts/diorama3d/render_pipeline.py" render 0 1650 Film
 
-# 3. GPU NVENC VBR master (< 20 MB) + broadcast peak limiter (<= -1.0 dB) + decoded pixel/audio audit
-python "$skill/scripts/diorama3d/render_pipeline.py" release --film assets/Film.mp4 --audio assets/master_audio.wav --out Master_3D.mp4
-python "$skill/scripts/diorama3d/render_pipeline.py" check --mp4 Master_3D.mp4 --out-dir qa
+# 3. GPU NVENC VBR master (< 20 MB) + broadcast peak limiter (<= -1.0 dB) + un-gameable AST + pixel + audio audit
+python "$skill/scripts/diorama3d/render_pipeline.py" release --film assets/Film.mp4 --audio audio/master_audio.wav --out Master_3D.mp4
+python "$skill/scripts/diorama3d/render_pipeline.py" check --mp4 Master_3D.mp4 --shots src/shots.py --out-dir qa
 
-# 4. Package editable After Effects 2024 project (14 precomps + cut markers + optional caption track)
-& 'C:\Program Files\Adobe\Adobe After Effects 2024\Support Files\AfterFX.com' `
-  -noui -m -s "$.evalFile('C:/path/to/Build_Master.jsx');"
+# 4. Generate & run clean dynamic After Effects 2024 packager (zero hardcoded strings!)
+python "$skill/scripts/diorama3d/package_ae_project.py" --film assets/Film.mp4 --audio audio/master_audio.wav --shots src/shots.py --whisper audio/whisper_words.json --out-jsx Build_Master.jsx --out-aep Episode_Master.aep --run
 ```

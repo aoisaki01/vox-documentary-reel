@@ -25,14 +25,14 @@ import subprocess
 import urllib.error
 import urllib.request
 
-DEFAULT_ENV = pathlib.Path(r"C:\Users\Carlos\.gemini\config\credentials\hermes_imported.env")
+DEFAULT_ENV = pathlib.Path.home() / ".gemini" / "config" / "credentials" / "hermes_imported.env"
 LIAM_VOICE_ID = "TX3LPaxmHKxFdv7VOQHJ"
 
 GEMINI_MODELS = [
+    "gemini-2.5-flash-preview-tts",
     "gemini-3.8-flash-tts",
     "gemini-3.1-flash-tts-preview",
     "gemini-3.8-flash-lite-tts",
-    "gemini-2.5-flash-preview-tts",
 ]
 
 
@@ -40,12 +40,13 @@ def load_key(name: str, env_file: pathlib.Path | None = None) -> str:
     val = os.environ.get(name, "").strip()
     if val:
         return val
-    target = env_file if env_file else DEFAULT_ENV
-    if target and target.exists():
-        for line in target.read_text(encoding="utf-8", errors="ignore").splitlines():
-            s = line.strip()
-            if s.startswith(f"{name}="):
-                return s.split("=", 1)[1].strip().strip('"').strip("'")
+    candidates = [env_file] if env_file else [pathlib.Path(".env"), DEFAULT_ENV]
+    for target in candidates:
+        if target and target.exists():
+            for line in target.read_text(encoding="utf-8", errors="ignore").splitlines():
+                s = line.strip()
+                if s.startswith(f"{name}="):
+                    return s.split("=", 1)[1].strip().strip('"').strip("'")
     return ""
 
 
@@ -283,22 +284,23 @@ def main():
         tmp_pcm.unlink(missing_ok=True)
 
         # Pass-1 raw Whisper (initial_prompt="" to avoid prompt hallucination!) detects spoken director-prompt leaks & tail clicks
-        raw_words = whisper_words(tmp_wav, language=args.language, initial_prompt="")
-        script_tokens = [norm(w) for w in plain_text.split() if norm(w)]
-        raw_tokens = [norm(w["word"]) for w in raw_words]
         ss, to = None, None
-        if script_tokens and raw_words:
-            sm = difflib.SequenceMatcher(None, script_tokens, raw_tokens, autojunk=False)
-            matches = [(i, j, n) for (i, j, n) in sm.get_matching_blocks() if n >= 2]
-            if matches:
-                first_i, first_j, _ = matches[0]
-                est_start_idx = max(0, first_j - first_i)
-                if raw_words[est_start_idx]["start"] > 0.8:
-                    ss = max(0.0, raw_words[est_start_idx]["start"] - 0.08)
-                last_i, last_j, last_n = matches[-1]
-                rem_tail = max(0, len(script_tokens) - (last_i + last_n))
-                est_end_idx = min(len(raw_words) - 1, last_j + last_n - 1 + rem_tail)
-                to = raw_words[est_end_idx]["end"] + 0.20
+        if not args.skip_whisper:
+            raw_words = whisper_words(tmp_wav, language=args.language, initial_prompt="")
+            script_tokens = [norm(w) for w in plain_text.split() if norm(w)]
+            raw_tokens = [norm(w["word"]) for w in raw_words]
+            if script_tokens and raw_words:
+                sm = difflib.SequenceMatcher(None, script_tokens, raw_tokens, autojunk=False)
+                matches = [(i, j, n) for (i, j, n) in sm.get_matching_blocks() if n >= 2]
+                if matches:
+                    first_i, first_j, _ = matches[0]
+                    est_start_idx = max(0, first_j - first_i)
+                    if raw_words[est_start_idx]["start"] > 0.8:
+                        ss = max(0.0, raw_words[est_start_idx]["start"] - 0.08)
+                    last_i, last_j, last_n = matches[-1]
+                    rem_tail = max(0, len(script_tokens) - (last_i + last_n))
+                    est_end_idx = min(len(raw_words) - 1, last_j + last_n - 1 + rem_tail)
+                    to = raw_words[est_end_idx]["end"] + 0.20
         master_audio(tmp_wav, wav_out, mp3_out, is_pcm24k=False, tempo=args.speed, ss=ss, to=to)
         tmp_wav.unlink(missing_ok=True)
 

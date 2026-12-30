@@ -65,6 +65,51 @@ def save_rgba(path, rgb, alpha):
     Image.fromarray(np.dstack([rgb, alpha.astype(np.uint8)]), "RGBA").save(path)
 
 
+def _emit_checker_qa(out_dir, prefix, cuts):
+    """Auto-emit 2x2 checkerboard QA sheet + detect empty or watermark-banner-trapped layers!"""
+    from PIL import ImageDraw
+    paths = [os.path.join(out_dir, f"{prefix}_0_bg.png")] + [
+        os.path.join(out_dir, f"{prefix}_{i+1}_layer.png") for i in range(len(cuts))
+    ]
+    tw, th = 420, 290
+    cols = min(2, len(paths))
+    rows = (len(paths) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * tw, rows * th), (16, 18, 22))
+    dr = ImageDraw.Draw(sheet)
+    warnings = []
+    for idx, p in enumerate(paths):
+        im = Image.open(p).convert("RGBA")
+        arr = np.array(im)
+        a = arr[:, :, 3] > 24
+        cov = float(a.mean()) * 100.0
+        # Watermark-banner trap detector: >55% of non-transparent pixels concentrated in bottom 18% strip!
+        h_img = a.shape[0]
+        bot_ratio = float(a[int(h_img * 0.82):, :].sum()) / max(1.0, float(a.sum())) * 100.0
+        tag = os.path.basename(p)
+        if idx > 0 and cov < 2.0:
+            warnings.append(f"{tag}: NEARLY_EMPTY ({cov:.1f}% opaque — adjust --cuts!)")
+        if idx > 0 and bot_ratio > 55.0:
+            warnings.append(f"{tag}: WATERMARK_BANNER_TRAP ({bot_ratio:.0f}% pixels trapped in bottom 18% — crop agency banner BEFORE splitting!)")
+        bw, bh = tw - 16, th - 32
+        bg = Image.new("RGB", (bw, bh), (42, 46, 54))
+        bdr = ImageDraw.Draw(bg)
+        for yy in range(0, bh, 14):
+            for xx in range(0, bw, 14):
+                if ((xx // 14) + (yy // 14)) % 2 == 0:
+                    bdr.rectangle([xx, yy, xx + 13, yy + 13], fill=(68, 74, 84))
+        im.thumbnail((bw, bh), Image.Resampling.LANCZOS)
+        bg.paste(im, ((bw - im.width) // 2, (bh - im.height) // 2), im)
+        r, c = divmod(idx, cols)
+        sheet.paste(bg, (c * tw + 8, r * th + 26))
+        col_txt = (255, 90, 90) if (idx > 0 and (cov < 2.0 or bot_ratio > 55.0)) else (240, 244, 248)
+        dr.text((c * tw + 10, r * th + 6), f"{tag} | cov={cov:.1f}% bot18={bot_ratio:.0f}%", fill=col_txt)
+    qa_path = os.path.join(out_dir, f"{prefix}_layers_qa.jpg")
+    sheet.save(qa_path, quality=90)
+    print(f"LAYER_QA_SHEET: {qa_path}")
+    for w in warnings:
+        print(f"[LAYER_QA_WARN] {w}")
+
+
 def split_scene(in_path, out_dir, prefix, cuts):
     os.makedirs(out_dir, exist_ok=True)
     rgb = np.array(Image.open(in_path).convert("RGB"))
@@ -72,7 +117,11 @@ def split_scene(in_path, out_dir, prefix, cuts):
     dep = estimate_depth(pipe, rgb)
     cv2.imwrite(os.path.join(out_dir, f"{prefix}_depth.png"), dep)
 
-    cuts = sorted(int(c) for c in cuts)
+    if cuts == ["auto"]:
+        p30, p62, p86 = [int(v) for v in np.percentile(dep, [30, 62, 86])]
+        cuts = sorted({max(16, p30), max(p30 + 22, p62), max(p62 + 24, p86)})
+    else:
+        cuts = sorted(int(c) for c in cuts)
     # Layer 0: Clean inpainted far background behind all foreground bands
     bg_img = smooth_bg_fill(rgb, dep >= cuts[0])
     Image.fromarray(bg_img).save(os.path.join(out_dir, f"{prefix}_0_bg.png"))
@@ -82,7 +131,8 @@ def split_scene(in_path, out_dir, prefix, cuts):
         mask = dep >= lo
         feather = 3.4 if idx == len(cuts) - 1 else 2.2
         save_rgba(os.path.join(out_dir, f"{prefix}_{idx + 1}_layer.png"), rgb, soft_mask(mask, 3, 9, feather))
-    print(f"OK split_scene {prefix}: 1 BG + {len(cuts)} RGBA layers saved to {out_dir}")
+    print(f"OK split_scene {prefix}: 1 BG + {len(cuts)} RGBA layers (cuts={cuts}) saved to {out_dir}")
+    _emit_checker_qa(out_dir, prefix, cuts)
 
 
 def split_team(in_path, out_dir, prefix):

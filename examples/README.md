@@ -1,16 +1,16 @@
-# Examples: Vox Documentary Reel (`v3.6`)
+# Examples: Vox Documentary Reel (`v5.0`)
 
-> **ZERO-TEMPLATE REMINDER:** Every blueprint below demonstrates **distinct visual worlds, openings, transitions, and endings** built with the same craft engine. Use them strictly as API syntax references — NEVER recycle a blueprint's scene sequence across new stories!
+> **ZERO-TEMPLATE POLICY:** Use [`api_cookbook_snippets.py`](api_cookbook_snippets.py) (isolated 15–25 line Mode A syntax snippets across all 8 Instagram references) when coding `src/shots.py`. The historical full-reel blueprints under [`archive/`](archive/) exist strictly as proof-of-craft showcases — **NEVER clone their opening, scene sequence, or ending!**
 
 ---
 
-## Example 0 (v3.6 Definitive Hybrid): *Tragedi Lapas Cebongan 2013* (`V5`)
+## Example 0 (Historical Showcase — Hybrid 3D × 45° Halftone): *Tragedi Lapas Cebongan 2013* (`V5`)
 
 ![Cebongan V5 Showcase Grid](v5_showcase_grid.jpg)
 
-- **Complete 11-Scene Unified Hybrid Blueprint:** [`cebongan_v5_master_blueprint.py`](cebongan_v5_master_blueprint.py)
+- **Archived Blueprint (Syntax Reference Only):** [`archive/cebongan_v5_master_blueprint.py`](archive/cebongan_v5_master_blueprint.py)
 - **Verified Decoded Master Metrics:** `1080x1920 @ 30/1 CFR` (`1,470` frames, `49.00s`, `16.16 MB`), `mean_volume = -16.8 dB`, `max_volume = -1.4 dB`, `clipped_0db = 0`, `dark_frames = []`, `frozen_runs_ge12f = []`, AE 2024 `Lapas_Cebongan_V5.aep` (`DONE totalErrors = 0`).
-- **v3.6 Craft Highlights Demonstrated:**
+- **Craft Highlights Demonstrated (Historical Showcase):**
   - **Real-Face Archival Priority & Panoramic 3D Splitting:** Real 2013 photos of Dicky Ambon & Adrianus/Dedi, Hugo's Cafe CCTV, Lapas Cebongan green main gate & officers, and all 3 Mahmil II-11 defendants (Kodik, Sugeng, Ucok) separated into 4-layer panoramic RGBA Z-planes + clean opaque `2×2` real-face dossier grid.
   - **R6-Exact Floating Curved Paper (`deform.w = 4`):** Both *Berita Acara Pemindahan* (S04B) and *The Yogyakarta Chronicle* (S09) swoop and breathe with persistent sinusoidal wind-flex + UV-locked Multiply yellow highlights + curved jagged torn-paper upward dissolve (`kind=38`) directly revealing the live 3D courtroom underneath.
   - **Zero Hard Layer Edge Cuts (`kind=40`):** North-padded `3200×2400` Esri satellite map (`Kartasura` at `y = 42%`, >1,000 px mountain terrain above) with procedural UV edge feather.
@@ -23,7 +23,7 @@
 ![R6 3D Diorama Showcase Grid](r6_showcase_grid.jpg)
 
 - **Rendered Master Video:** [`r6_diorama_example.mp4`](r6_diorama_example.mp4) (`18.44 MB`)
-- **Complete 14-Scene GPU Multi-Layer 3D Blueprint:** [`r6_shots_blueprint.py`](r6_shots_blueprint.py)
+- **Archived Blueprint (Syntax Reference Only):** [`archive/r6_shots_blueprint.py`](archive/r6_shots_blueprint.py)
 - **3D Layer & Typography Reference:** `https://www.instagram.com/reel/DffBJweOo9e/` *(100% original Bangladesh Bank Heist centerpieces — zero cloned Moon scenes!)*
 
 ### Verified Decoded Specs (`r6_audit.json`)

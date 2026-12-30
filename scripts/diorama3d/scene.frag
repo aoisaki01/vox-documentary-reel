@@ -27,7 +27,7 @@ float smoothnoise(vec2 v){
 }
 
 void main(){
- vec4 c = (rack > .05 && (kind == 10 || kind == 11 || kind == 23 || kind == 24 || kind == 31 || kind == 40 || kind == 41))
+ vec4 c = (rack > .05 && (kind == 0 || kind == 10 || kind == 11 || kind == 23 || kind == 24 || kind == 31 || kind == 40 || kind == 41 || kind == 42 || kind == 43))
   ? textureLod(tex, uv, rack) * color
   : texture(tex, uv) * color;
 
@@ -115,22 +115,34 @@ void main(){
   c.rgb *= .88 + .15 * uv.y + .05 * g;
  }
 
- // kind 14 / 15: 3D curved SWIFT order & newspaper with realistic paper weave & highlight sweep
+ // kind 14 / 15: 3D R6-curved floating document / newspaper with UV-locked Multiply yellow highlights!
+ // FIXED v5.0: Removed legacy R6 photo-slot overwrite so custom newspaper PNGs render 100% intact!
+ // kind 14: 2-line Multiply yellow highlight (strength = 0..2); kind 15: 3-line Multiply yellow highlight (strength = 0..3)
  if(kind == 14 || kind == 15){
-  if(kind == 15 && uv.x > .101 && uv.x < .899 && uv.y > .225 && uv.y < .604){
-   vec2 q = (uv - vec2(.101, .225)) / vec2(.798, .379);
-   q = q * vec2(.491, .36) + vec2(.004, .244);
-   float gg = lum(texture(photo, q).rgb);
-   c.rgb = vec3(gg * .87 + .03) * (.91 + .08 * sin(uv.x * 2420.) * sin(uv.y * 2880.));
+  float light = .78 + .24 * sat(dot(N, normalize(vec3(-.55, .68, .68))));
+  c.rgb *= light * (.96 + .06 * g);
+  c.rgb *= 1. - .07 * exp(-abs(p.y) * 200.);
+  if(kind == 14 && strength > .005){
+   float s1 = sat(strength);
+   float s2 = sat(strength - 1.0);
+   bool tr1 = (uv.y > .356 && uv.y < .402 && uv.x > .075 && uv.x < .075 + .72 * s1);
+   bool tr2 = (uv.y > .468 && uv.y < .512 && uv.x > .075 && uv.x < .075 + .54 * s2);
+   if(tr1 || tr2){
+    float rough = .92 + .12 * smoothnoise(uv * vec2(80., 35.));
+    c.rgb = mix(c.rgb * vec3(1.0, .92, .10) * rough, c.rgb, .08);
+   }
   }
-  float light = .72 + .28 * sat(dot(N, normalize(vec3(-.55, .68, .68))));
-  c.rgb *= light * (.94 + .08 * g);
-  c.rgb *= 1. - .09 * exp(-abs(p.y) * 200.);
-  c.rgb += .018 * sin(uv.x * 315. + sin(uv.y * 53.));
-  if(kind == 15){
-   if(uv.y > .116 && uv.y < .181 && uv.x < .055 + .9 * strength && uv.x > .05)
-    c.rgb = mix(c.rgb * vec3(1., .843, .058), c.rgb, .09);
-   c.rgb *= 1. - .05 * cos(uv.y * 840.) * sin(uv.x * 609.);
+  if(kind == 15 && strength > .005){
+   float s1 = sat(strength);
+   float s2 = sat(strength - 1.0);
+   float s3 = sat(strength - 2.0);
+   bool row1 = (uv.y > .183 && uv.y < .217 && uv.x > .048 && uv.x < .048 + .72 * s1);
+   bool row2 = (uv.y > .228 && uv.y < .262 && uv.x > .048 && uv.x < .048 + .82 * s2);
+   bool row3 = (uv.y > .276 && uv.y < .310 && uv.x > .048 && uv.x < .048 + .76 * s3);
+   if(row1 || row2 || row3){
+    float rough = .92 + .12 * smoothnoise(uv * vec2(80., 35.));
+    c.rgb = mix(c.rgb * vec3(1.0, .92, .10) * rough, c.rgb, .08);
+   }
   }
  }
 
@@ -427,6 +439,63 @@ void main(){
   float rim = exp(-pow((arch - prog) * 38.0, 2.0)) * smoothstep(0.0, 0.08, prog) * (1.0 - smoothstep(1.12, 1.28, prog));
   c.rgb += vec3(0.24, 0.22, 0.18) * rim;
   c.a *= mask;
+ }
+
+ // kind 42: ANIMATED SELECTIVE-COLOR DESATURATION RAMP (Dg2JFOSIKPd S04/S05!)
+ // bw = outer desaturation [0..1]; focus = protected hero oval radius (default 0.34); strength = hero boost
+ if(kind == 42){
+  float rad = (focus > 0.05 && focus < 1.2) ? focus : 0.34;
+  float dHero = length(p * vec2(1.15, 0.92));
+  float outerMask = smoothstep(rad * 0.65, rad * 1.45, dHero);
+  vec3 mono = vec3(lum(c.rgb)) * .86;
+  c.rgb = mix(c.rgb, mono, bw * outerMask);
+  c.rgb += (1.0 - outerMask) * strength * vec3(0.14, 0.10, 0.04);
+ }
+
+ // kind 43: CHIAROSCURO 3-PLANE DIRECTIONAL RIM-LIT CUTOUT (DhDGyiqSMKD Petrov Bunker S04/S12!)
+ // strength = crimson/amber rim intensity [0..1] on LEFT/TOP silhouette alpha boundary only!
+ if(kind == 43){
+  float origA = texture(tex, uv).a * color.a;
+  c.a = mix(origA, c.a, smoothstep(0., 2.4, rack) * .65);
+  c.rgb = mix(c.rgb, vec3(lum(c.rgb)) * .80, bw);
+  float aLeft = texture(tex, clamp(uv - vec2(0.010, -0.006), vec2(0.0), vec2(1.0))).a;
+  float rimEdge = sat((origA - aLeft) * 2.4) * smoothstep(0.15, 0.55, origA);
+  c.rgb += rimEdge * strength * vec3(0.95, 0.12, 0.18) * 1.45;
+ }
+
+ // kind 44: JAGGED VERTICAL DRIP / WAVE MATTE WIPE (Dg2JFOSIKPd S06->S07!)
+ // strength = progress [-0.1..1.25] dripping top-to-bottom with organic finger waves!
+ if(kind == 44){
+  float fingers = 0.14 * sin(uv.x * 26.0 + 1.2) + 0.09 * smoothnoise(vec2(uv.x * 18.0, 2.3)) + 0.06 * sin(uv.x * 61.0);
+  float edge = uv.y - fingers;
+  float mask = 1.0 - smoothstep(strength - 0.025, strength + 0.018, edge);
+  c.a *= mask;
+ }
+
+ // kind 45: WAVE-WARP EXPOSURE VANISH (Dg2JFOSIKPd S07->S08!)
+ // strength = warp/flash intensity [0..1]
+ if(kind == 45){
+  vec2 wuv = clamp(uv + vec2(0.032 * strength * sin(uv.y * 28.0 + time * 0.8), 0.022 * strength * cos(uv.x * 18.0)), vec2(0.001), vec2(0.999));
+  vec4 wc = texture(tex, wuv) * color;
+  wc.rgb += vec3(0.85, 0.88, 0.94) * strength * 0.65;
+  c = wc;
+ }
+
+ // kind 46: STRICTLY DOWNWARD (+Y) HALFTONE CAST PLUME (DhDGyiqSMKD S09 'Moscow would strike back'!)
+ // Draws downward-only dotted glow strictly BELOW glyph strokes (ZERO top halo!)
+ if(kind == 46){
+  float plume = 0.0;
+  for(int k = 1; k <= 6; k++){
+   float dy = float(k) * 0.016;
+   float sampleA = texture(tex, clamp(uv - vec2(0.0, dy), vec2(0.0), vec2(1.0))).a;
+   plume += sampleA * (1.0 - float(k) / 7.2);
+  }
+  vec2 px = uv * vec2(180., 90.);
+  float dotM = smoothstep(0.45, 0.18, length(fract(px) - 0.5));
+  float castA = sat(plume * 0.34) * dotM * (1.0 - smoothstep(0.15, 0.45, c.a));
+  vec3 plumeCol = color.rgb * 0.85;
+  c.rgb = mix(plumeCol, c.rgb, smoothstep(0.1, 0.5, c.a));
+  c.a = max(c.a, castA * color.a * 0.78);
  }
 
  if(c.a < .004) discard;

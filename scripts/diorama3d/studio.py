@@ -105,7 +105,7 @@ def make(im):
 @lru_cache(None)
 def texture(n):
     if not n: return make(Image.new('RGB', (2, 2), 'white'))
-    for base in [Path('assets') / 'layers', Path('assets'), Path('../assets')]:
+    for base in [Path('assets') / 'layers', Path('assets'), Path('../assets'), _ENGINE_DIR]:
         p = base / n
         if p.exists(): return make(Image.open(p))
     raise FileNotFoundError(f"Texture not found: {n}")
@@ -126,12 +126,18 @@ FONT_MAP = {
     'plain':   ('Pragmatica Black Regular.ttf', 'FRAHV.TTF', 'arialbd.ttf'),
 }
 
+_FONT_WARNED = set()
 def _resolve_font(face, size):
     cands = FONT_MAP.get(face, ('FRAHV.TTF', 'arialbd.ttf'))
-    for name in (cands if isinstance(cands, tuple) else (cands,)):
-        p = Path('C:/Windows/Fonts') / name
-        if p.exists():
-            return ImageFont.truetype(str(p), size)
+    cands = cands if isinstance(cands, tuple) else (cands,)
+    for idx, name in enumerate(cands):
+        for root in (Path('C:/Windows/Fonts'), Path('/usr/share/fonts'), Path('/System/Library/Fonts')):
+            p = root / name
+            if p.exists():
+                if idx > 0 and face not in _FONT_WARNED:
+                    _FONT_WARNED.add(face)
+                    print(f"[FONT_FALLBACK] face='{face}' using '{name}' (preferred '{cands[0]}' not installed)", flush=True)
+                return ImageFont.truetype(str(p), size)
     return ImageFont.load_default()
 
 @lru_cache(256)
@@ -142,17 +148,38 @@ def glyph(text, face='heavy', track=0):
         im = Image.new('RGBA', (max(4, r - l + 24), max(4, b - t + 16)), (255, 255, 255, 0))
         ImageDraw.Draw(im).text((12 - l, 8 - t), text, font=f, fill='white')
         return make(im)
-    widths = [int(f.getlength(ch)) for ch in text]
-    total_w = sum(widths) + track * max(0, len(text) - 1) + 28
+    # FIXED v5.0: NEVER apply negative tracking onto space characters (prevents RSLAVALETTE / TENGAHMALAM word fusion!)
+    widths = [max(int(f.getlength(ch)), 34 if ch == ' ' else 4) for ch in text]
+    sp_track = [0 if (ch == ' ' and track < 0) else track for ch in text]
+    total_w = sum(widths) + sum(sp_track[:-1]) + 28
     l, t, r, b = f.getbbox(text)
     h = max(4, b - t + 18)
     im = Image.new('RGBA', (max(4, total_w), h), (255, 255, 255, 0))
     dr = ImageDraw.Draw(im)
     cx = 14
-    for ch, w in zip(text, widths):
+    for ch, w, tr in zip(text, widths, sp_track):
         dr.text((cx, 8 - t), ch, font=f, fill='white')
-        cx += w + track
+        cx += w + tr
     return make(im)
+
+def text_fit(m, st, h, max_w=4.15, c='ffffff', font='heavy', a=1.0, shadow=0.0, kind_id=24, track=0):
+    """Aspect-ratio-locked typography renderer (v5.0 — PREVENTS 1.7x SPAGHETTI FONT STRETCHING!).
+       Computes exact natural width from glyph pixel aspect ratio; if w > max_w, scales h down proportionally!
+       Returns (actual_w, actual_h).
+    """
+    if a <= .002 or not st: return (0.0, 0.0)
+    t = glyph(st, font, track)
+    nat_aspect = float(t.size[0]) / max(1.0, float(t.size[1]))
+    w = h * nat_aspect
+    hh = h
+    if w > max_w:
+        scale_down = max_w / w
+        w = max_w
+        hh = h * scale_down
+    if shadow > 0:
+        card(m @ T(.022, -.052, -.018), w, hh, t, '080507', 0, shadow * a)
+    card(m, w, hh, t, c, kind_id, a)
+    return (w, hh)
 
 def draw(obj, m, c='ffffff', k=0, t='', a=1, d=(0, 0, 0, 0)):
     if a <= .002: return
@@ -196,12 +223,15 @@ def peak(t, a, b): return exp(-((t - a) / b) ** 2)
 def flat(): G.disable(gl.DEPTH_TEST)
 def solid(): G.enable(gl.DEPTH_TEST)
 
+OPT_PROFILE_DEFAULT = 1.0  # 0=clean_3d, 1=halftone_45 (default), 2=dotmatrix_6px, 3=crt_grille
+
 def start(f):
-    global blur, flash, grain, smear, redcast, fall, iris
+    global blur, flash, grain, smear, redcast, fall, iris, opt_profile, rgb_split
     A['rack'].value = 0.
     ms.use(); ms.clear(.018, .022, .031, 1.)
     G.enable(gl.BLEND); flat(); cam(); A['strength'].value = 0.
     blur = .00045; flash = 0.; grain = .042; smear = 0.; redcast = 0.; fall = .90; iris = 0.
+    opt_profile = OPT_PROFILE_DEFAULT; rgb_split = 0.
     A['bw'].value = 0.; A['focus'].value = 3.0; A['time'].value = float(f)
     if 'photo' in A: A['photo'].value = 1
 
@@ -209,5 +239,7 @@ def finish(f):
     flat(); G.disable(gl.BLEND); G.copy_framebuffer(res, ms); tx.build_mipmaps(0, 4); out.use(); tx.use(0)
     B['blur'].value = blur; B['flash'].value = flash; B['tm'].value = f; B['grain'].value = grain
     B['smear'].value = smear; B['red'].value = redcast; B['fall'].value = fall; B['iris'].value = iris
+    if 'opt_profile' in B: B['opt_profile'].value = float(opt_profile)
+    if 'rgb_split' in B: B['rgb_split'].value = float(rgb_split)
     post.render()
     return out.read(components=3, alignment=1)
